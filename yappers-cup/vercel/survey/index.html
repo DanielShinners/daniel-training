@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Player survey · Yappers Cup</title>
+<meta name="theme-color" content="#101611"><meta name="robots" content="noindex">
+<meta property="og:title" content="Yappers Cup · Player survey"><meta property="og:description" content="Three minutes of yap to make next year even better.">
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@35a565f4a5766e55c753d62f607615b468d2fbf9/yappers-cup/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101611;--card:#18221a;--line:#2b3a2e;--cream:#FFF0D7;--mute:rgba(255,240,215,.62);--red:#C8361B;--green:#1E7A44;--blue:#1C3B83;--orange:#E2600F}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.bar{position:fixed;top:0;left:0;right:0;height:5px;background:#0b100c;z-index:9}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--red));transition:width .3s}
+main{max-width:640px;margin:0 auto;padding:44px 18px 80px}
+.hero{text-align:center;margin-bottom:28px}.hero img{width:min(300px,70%);display:block;margin:0 auto 18px}
+h1{font:400 clamp(40px,10vw,64px)/.95 Anton,sans-serif;letter-spacing:.01em;margin:0 0 12px;text-transform:uppercase}
+.hero p{color:var(--mute);margin:0 auto;max-width:440px}.hero .pills{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill{font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:5px 11px;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin:14px 0}
+section h2{font:400 22px/1.1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 4px}
+.q{margin:18px 0 0}.q:first-of-type{margin-top:12px}.q>label,.q>.l{display:block;font-weight:800;margin-bottom:8px}.q small{display:block;font-weight:400;color:var(--mute);margin-top:-4px;margin-bottom:8px;font-size:14px}
+input[type=text],input[type=email],textarea{width:100%;background:#0e1510;border:1px solid var(--line);border-radius:12px;color:var(--cream);font:inherit;padding:12px 14px;outline:none}
+textarea{min-height:92px;resize:vertical}input:focus,textarea:focus{border-color:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:#0e1510;color:var(--cream);border-radius:99px;padding:9px 14px;font:600 15px Archivo,sans-serif;cursor:pointer;user-select:none}
+.chip[aria-pressed=true]{background:var(--cream);color:#101611;border-color:var(--cream)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team .chip{border-radius:14px;display:flex;align-items:center;gap:10px;padding:10px;font:400 20px Anton,sans-serif;text-transform:uppercase;justify-content:center}
+.team .chip img{width:34px}.team .chip[data-v=Mudguts][aria-pressed=true]{background:#8A2412;color:var(--cream);border-color:#0E5A2C;box-shadow:inset 0 0 0 2px #0E5A2C}
+.team .chip[data-v=Pissants][aria-pressed=true]{background:var(--blue);color:var(--cream);border-color:var(--orange);box-shadow:inset 0 0 0 2px var(--orange)}
+.scale{display:grid;gap:6px}.s5{grid-template-columns:repeat(5,1fr)}.s11{grid-template-columns:repeat(11,1fr)}
+.scale button{border:1px solid var(--line);background:#0e1510;color:var(--cream);border-radius:10px;padding:11px 0;font:400 18px Anton,sans-serif;cursor:pointer}
+.s11 button{font-size:15px;padding:10px 0}.scale button[aria-pressed=true]{background:var(--cream);color:#101611;border-color:var(--cream)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.grid5 .row{display:grid;grid-template-columns:1fr;gap:6px;margin:12px 0}.grid5 .row span{font-weight:600}
+.other{margin-top:8px;display:none}.other.on{display:block}
+.go{display:block;width:100%;margin-top:22px;background:var(--red);color:var(--cream);border:0;border-radius:14px;padding:16px;font:400 24px Anton,sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.go:disabled{opacity:.6}.err{color:#ff9b85;text-align:center;margin-top:10px;min-height:1.5em}
+.done{display:none;text-align:center;padding:40px 10px}.done h1{margin-bottom:14px}.done img{width:120px;margin:0 6px}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
+</style></head>
+<body>
+<div class="bar"><i id="prog"></i></div>
+<main>
+<div id="form">
+  <div class="hero">
+    <img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@35a565f4a5766e55c753d62f607615b468d2fbf9/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
+    <h1>Post-game yap</h1>
+    <p>Thanks for pulling on the boots. Give us three minutes and tell us how to make next year even bigger.</p>
+    <div class="pills"><span class="pill">≈ 3 minutes</span><span class="pill">Nothing's compulsory</span></div>
+  </div>
+
+  <section>
+    <h2>You</h2>
+    <div class="q"><span class="l">Who did you play for?</span>
+      <div class="team chips" data-k="team" data-single>
+        <button type="button" class="chip" data-v="Mudguts"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@35a565f4a5766e55c753d62f607615b468d2fbf9/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</button>
+        <button type="button" class="chip" data-v="Pissants"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@35a565f4a5766e55c753d62f607615b468d2fbf9/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</button>
+      </div></div>
+    <div class="q"><label for="name">Your name</label><small>Optional. Leave it blank to stay anonymous.</small><input id="name" data-k="name" type="text" maxlength="80" autocomplete="name"></div>
+  </section>
+
+  <section>
+    <h2>Getting there</h2>
+    <div class="q"><span class="l">How did you hear about the Yappers Cup?</span><small>Pick any.</small>
+      <div class="chips" data-k="heard"><button type="button" class="chip">A mate</button><button type="button" class="chip">WhatsApp group</button><button type="button" class="chip">Instagram</button><button type="button" class="chip">The website</button><button type="button" class="chip">Work</button><button type="button" class="chip">My footy / sports club</button><button type="button" class="chip" data-other>Other</button></div>
+      <input class="other" data-k="heard_other" type="text" maxlength="200" placeholder="Where from?"></div>
+    <div class="q"><span class="l">Why did you sign up?</span><small>Pick any.</small>
+      <div class="chips" data-k="why"><button type="button" class="chip">My mates were playing</button><button type="button" class="chip">Raising money for Movember</button><button type="button" class="chip">Get a game of footy in again</button><button type="button" class="chip">The banter</button><button type="button" class="chip">Fitness goal</button><button type="button" class="chip">The afters</button><button type="button" class="chip" data-other>Other</button></div>
+      <input class="other" data-k="why_other" type="text" maxlength="200" placeholder="Tell us"></div>
+  </section>
+
+  <section>
+    <h2>The day</h2>
+    <div class="q"><span class="l">Overall, how was the Yappers Cup?</span>
+      <div class="scale s5" data-k="overall"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div>
+      <div class="ends"><span>Pretty ordinary</span><span>Best day of the year</span></div></div>
+    <div class="q"><label for="loved">What did you love?</label><textarea id="loved" data-k="loved" maxlength="2000"></textarea></div>
+    <div class="q"><label for="change">What would you change?</label><textarea id="change" data-k="change" maxlength="2000"></textarea></div>
+    <div class="q grid5"><span class="l">Rate each part</span><small>1 = needs work, 5 = nailed it.</small>
+      <div class="row"><span>Sign-up and website</span><div class="scale s5" data-k="rate_signup"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div></div>
+      <div class="row"><span>Comms and the WhatsApp group</span><div class="scale s5" data-k="rate_comms"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div></div>
+      <div class="row"><span>Game day organisation</span><div class="scale s5" data-k="rate_gameday"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div></div>
+      <div class="row"><span>The afters and social side</span><div class="scale s5" data-k="rate_afters"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button></div></div>
+    </div>
+    <div class="q"><label for="better">What could we do better?</label><small>Organisation, timing, the ground, food and drinks, fundraising, anything.</small><textarea id="better" data-k="better" maxlength="2000"></textarea></div>
+  </section>
+
+  <section>
+    <h2>Next year</h2>
+    <div class="q"><span class="l">Would you play again?</span>
+      <div class="chips" data-k="play_again" data-single><button type="button" class="chip">Lock me in</button><button type="button" class="chip">Probably</button><button type="button" class="chip">Maybe</button><button type="button" class="chip">Not for me</button></div></div>
+    <div class="q"><span class="l">How much would you pay to play next year?</span><small>All proceeds go to Movember.</small>
+      <div class="chips" data-k="pay" data-single><button type="button" class="chip">Under $50</button><button type="button" class="chip">$50–$80</button><button type="button" class="chip">$80–$120</button><button type="button" class="chip">$120–$150</button><button type="button" class="chip">$150+</button></div></div>
+    <div class="q"><span class="l">How likely are you to recommend the Yappers Cup to a mate, to play or come down and support?</span>
+      <div class="scale s11" data-k="nps"><button type="button">0</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button></div>
+      <div class="ends"><span>Not likely</span><span>Already told everyone</span></div></div>
+    <div class="q"><span class="l">What else would you be keen on?</span><small>Pick any.</small>
+      <div class="chips" data-k="keen"><button type="button" class="chip">A mid-year rematch</button><button type="button" class="chip">A women's or mixed game</button><button type="button" class="chip">Kids' kick-to-kick</button><button type="button" class="chip">Pre-season training</button><button type="button" class="chip">Presentation night</button><button type="button" class="chip">Merch</button></div></div>
+    <div class="q"><span class="l">Keen to help organise next year?</span>
+      <div class="chips" data-k="help" data-single><button type="button" class="chip">Yes, count me in</button><button type="button" class="chip">Happy to help on the day</button><button type="button" class="chip">Not this time</button></div></div>
+  </section>
+
+  <section>
+    <h2>Last word</h2>
+    <div class="q"><label for="other">Any other feedback to make the Yappers Cup better?</label><textarea id="other" data-k="other" maxlength="2000"></textarea></div>
+    <div class="q"><label for="email">Email for next year's sign-ups</label><small>Optional. We'll only use it for Yappers Cup news.</small><input id="email" data-k="email" type="email" maxlength="120" autocomplete="email"></div>
+    <button class="go" id="go" type="button">Send it</button>
+    <div class="err" id="err"></div>
+  </section>
+  <div class="foot">Yappers Cup · Mudguts v Pissants · Raising money for Movember</div>
+</div>
+
+<div class="done" id="done">
+  <div><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@35a565f4a5766e55c753d62f607615b468d2fbf9/yappers-cup/assets/shield-mudguts.webp" alt=""><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@35a565f4a5766e55c753d62f607615b468d2fbf9/yappers-cup/assets/shield-pissants.webp" alt=""></div>
+  <h1>Cheers, legend</h1>
+  <p>Your yap has been received. See you at the Yappers Cup next year.</p>
+  <p><a href="/" style="color:var(--cream)">Back to yapperscup.com</a></p>
+</div>
+</main>
+<script>
+const SB = 'https://dsbfhvmcxafqeawwgcrf.supabase.co', KEY = 'sb_publishable_dy0wvwCT1tU3OlyepK5I0w_jknlpVB2';
+const ans = {};
+const TOTAL = 18;
+function progress() {
+  const n = Object.values(ans).filter(v => Array.isArray(v) ? v.length : v !== '' && v != null).length;
+  document.getElementById('prog').style.width = Math.min(100, n / TOTAL * 100) + '%';
+}
+document.querySelectorAll('.chips').forEach(g => {
+  const k = g.dataset.k, single = 'single' in g.dataset;
+  g.querySelectorAll('.chip').forEach(b => {
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      const v = b.dataset.v || b.textContent.trim(), on = b.getAttribute('aria-pressed') !== 'true';
+      if (single) { g.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', String(on)); ans[k] = on ? v : ''; }
+      else { b.setAttribute('aria-pressed', String(on)); const s = new Set(ans[k] || []); on ? s.add(v) : s.delete(v); ans[k] = [...s]; }
+      if ('other' in b.dataset) { const o = g.parentElement.querySelector('.other'); o.classList.toggle('on', on); if (on) o.focus(); }
+      progress();
+    });
+  });
+});
+document.querySelectorAll('.scale').forEach(g => {
+  const k = g.dataset.k;
+  g.querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); ans[k] = Number(b.textContent); progress(); });
+  });
+});
+document.querySelectorAll('input[data-k],textarea[data-k]').forEach(el => el.addEventListener('input', () => { ans[el.dataset.k] = el.value.trim(); progress(); }));
+
+function finish() { document.getElementById('form').style.display = 'none'; document.getElementById('done').style.display = 'block'; document.getElementById('prog').style.width = '100%'; scrollTo(0, 0); }
+try { if (localStorage.getItem('yc_survey_done')) finish(); } catch (e) {}
+
+document.getElementById('go').addEventListener('click', async () => {
+  const err = document.getElementById('err'), go = document.getElementById('go');
+  const body = {}; for (const [k, v] of Object.entries(ans)) if (Array.isArray(v) ? v.length : v !== '' && v != null) body[k] = v;
+  if (body.email && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(body.email)) { err.textContent = 'That email doesn’t look right.'; return; }
+  if (!Object.keys(body).length) { err.textContent = 'Answer at least one question first.'; return; }
+  err.textContent = ''; go.disabled = true; go.textContent = 'Sending…';
+  try {
+    const r = await fetch(SB + '/rest/v1/rpc/yc_survey_submit', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_answers: body }) });
+    const j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j && j.error || 'Something went wrong.');
+    try { localStorage.setItem('yc_survey_done', '1'); } catch (e) {}
+    finish();
+  } catch (e) { err.textContent = e.message || 'Couldn’t send. Check your signal and try again.'; go.disabled = false; go.textContent = 'Send it'; }
+});
+</script>
+</body></html>
