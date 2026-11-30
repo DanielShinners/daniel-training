@@ -282,6 +282,41 @@ button.rb{cursor:pointer}
 .scopes{display:flex;gap:2px;background:var(--sunken);border-radius:999px;padding:3px}
 .scopes button{flex:1;min-height:36px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ink2)}
 .scopes button[aria-pressed="true"]{background:var(--wealth);color:#000}
+button.wrow{width:100%;text-align:left;color:inherit;font:inherit}
+button.wrow.hold{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+button.wrow.hold:hover{background:var(--sunken)}
+.hold-top{display:flex;align-items:center;gap:10px;min-width:0}
+.hold-top .t{flex:1;min-width:0;font-weight:500}
+.spark{width:72px;height:26px;display:block;color:var(--ink);flex:none}
+.worm-chev{width:16px;height:16px;display:block;color:var(--ink3);flex:none}
+.wrow[aria-expanded="false"] .worm-chev{transform:rotate(180deg)}
+.worm{display:grid;gap:14px;padding:16px 4px 4px;border-top:1px solid var(--line)}
+.worm > *{margin-top:0!important;margin-bottom:0!important}
+.worm-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.worm-sum{display:inline-block;max-width:100%;border-radius:16px;padding:8px 12px;font-size:15px;font-weight:500;letter-spacing:-.02em;line-height:1.35}
+.worm-sum.up{background:#72F476;color:#000}
+.worm-sum.down{background:#E8B4B4;color:#000}
+.worm-sum.flat{background:var(--sunken);color:var(--ink)}
+.worm-unit{flex:1 1 220px;max-width:320px}
+.worm-tip{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;min-height:22px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.worm-tip b{color:var(--ink);font-weight:500}
+.worm-svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:pointer}
+.worm-svg .dot{fill:var(--card);stroke:var(--ink)}
+.worm-svg .dot.on{fill:#72F476;stroke:#000}
+.worm-svg .guide{stroke:var(--ink3)}
+.worm-svg .axis{stroke:var(--line2)}
+.worm-labs{display:grid;grid-template-columns:repeat(var(--n,12),minmax(0,1fr));font-size:12px;font-weight:500;color:var(--ink3);text-align:center;line-height:1.2}
+.worm-labs span.on{color:var(--ink);font-weight:600}
+.worm-moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.worm-move{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:10px 10px 9px;border-radius:14px;text-align:left;background:var(--sunken);color:var(--ink)}
+.worm-move.up{background:#72F476;color:#000}
+.worm-move.down{background:#E8B4B4;color:#000}
+.worm-move .mo{font-size:12px;font-weight:500}
+.worm-move .d{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.worm-move .p{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.worm-move.on{box-shadow:inset 0 0 0 2px #1C1E24}
+@media (min-width:640px){.worm-moves{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:880px){.worm-moves{grid-template-columns:repeat(6,minmax(0,1fr))}}
 #topbar:not([hidden]) ~ #app{padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))}
 #topbar:not([hidden]) ~ #fab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 #topbar:not([hidden]) ~ #toastRoot .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
@@ -933,7 +968,7 @@ function applyGate(){
 
 const S={chat:[],weeks:{},pastweeks:{},runs:{},log:{},lifts:{},notes:[],weights:{},adjust:{},basketball:{},settings:{},db:null,loaded:false};
 function hasVdot(){const v=S.settings&&S.settings.vdot;return v!=null&&v!==""&&isFinite(+v)&&+v>0;}
-const UI={tab:"home",area:"health",sel:null,openWeek:null,recipe:4,showPast:false,budView:"plan",expMonth:"",expAvg:false,budMonth:"",invView:"holdings"};
+const UI={tab:"home",area:"health",sel:null,openWeek:null,recipe:4,showPast:false,budView:"plan",expMonth:"",expAvg:false,budMonth:"",invView:"holdings",wormOff:{},wormUnit:"aud"};
 try{const t=localStorage.getItem("dt-tab"); if(t) UI.tab=t==="today"||t==="plan"?"home":t; const a=localStorage.getItem("dt-area"); if(a==="health"||a==="wealth") UI.area=a; localStorage.removeItem("dt-scope");}catch(e){}
 
 /* utils */
@@ -3779,6 +3814,7 @@ function isLiability(a){const k=String(a&&a.kind||"").trim(); return /^liabilit/
 function accountById(id){return (wealthDoc("networth").accounts||[]).find(a=>a&&a.id===id)||null;}
 function ageDays(iso){iso=String(iso||"").slice(0,10); if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null; return dBetween(iso, melbourneToday());}
 function costKnown(v){return v!=null&&v!==""&&isFinite(+v);}
+function numOrNull(v){return costKnown(v)?+v:null;}
 const SUPER_CAP=30000;
 function normName(s){return String(s||"").trim().toLowerCase();}
 function holdGroup(type){
@@ -3826,7 +3862,8 @@ function investModel(){
     const implied=units!=null&&price!=null?units*price:null;
     const priceOff=implied!=null&&value>0&&Math.abs(implied-value)/value>0.01;
     const raw={name:h.name, platform:h.platform};
-    return {id:h.id||"", name:h.name, ticker:h.ticker||"", platform:h.platform||"", units, price, value, cost, gain:known?value-cost:null, costIsApprox:h.costIsApprox===true||h.costIsApprox==="true", funds:Array.isArray(h.funds)?h.funds:[], contribution:h.contribution||null, group:isVanguardHold(raw)?"Vanguard":holdGroup(h.type), asAt, age, stale:age!=null&&age>30, priceOff, implied, scope:h.scope||(/family/i.test(String(h.owners||""))?"family":""), linkedTo:h.linkedTo||"", excludeFromWorth:!!h.excludeFromWorth};
+    const history=Array.isArray(h.history)?h.history:null;
+    return {id:h.id||"", name:h.name, ticker:h.ticker||"", platform:h.platform||"", units, price, value, priceUsd:numOrNull(h.priceUsd), valueUsd:numOrNull(h.valueUsd), fxRate:numOrNull(h.fxRate), history, hasHistory:!!history, cost, gain:known?value-cost:null, costIsApprox:h.costIsApprox===true||h.costIsApprox==="true", funds:Array.isArray(h.funds)?h.funds:[], contribution:h.contribution||null, group:isVanguardHold(raw)?"Vanguard":holdGroup(h.type), asAt, age, stale:age!=null&&age>30, priceOff, implied, scope:h.scope||(/family/i.test(String(h.owners||""))?"family":""), linkedTo:h.linkedTo||"", excludeFromWorth:!!h.excludeFromWorth};
   });
   const properties=(doc.properties||[]).filter(p=>p&&p.name).map(p=>{
     const value=+p.value||0, mortgage=Math.abs(+p.mortgage||0), offset=Math.abs(+p.offsetBalance||0);
@@ -4410,6 +4447,138 @@ function contribLine(h){
   const every=freq==="fortnightly"?"fortnight":freq==="monthly"?"month":freq==="weekly"?"week":freq;
   return '<div class="s">'+aud(c.amount)+" / "+every+(c.split?" · "+esc(c.split):"")+'</div>';
 }
+function moneyDelta(a,b){return (Math.round((+b||0)*100)-Math.round((+a||0)*100))/100;}
+function aMoney(n){return "A$"+Math.abs(+n||0).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function aSigned(n){const v=moneyDelta(0,n); if(v>0) return "+"+aMoney(v); if(v<0) return "−"+aMoney(v); return aMoney(0);}
+function usdMoney(n){return "US$"+(+n).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function signedPct(p){
+  if(p==null||!isFinite(p)) return "";
+  const r=Math.round(p*10)/10, sign=r>0?"+":r<0?"−":"";
+  const abs=Math.abs(r);
+  const body=Math.abs(abs-Math.round(abs))<0.05?String(Math.round(abs)):abs.toFixed(1);
+  return sign+body+"%";
+}
+function fxTxt(n){
+  if(n==null||!isFinite(+n)) return "";
+  let s=(Math.round(+n*1e6)/1e6).toFixed(6).replace(/0+$/,"").replace(/\.$/,"");
+  if((s.split(".")[1]||"").length<4) s=(+n).toFixed(4);
+  return s;
+}
+function holdingPoint(src){
+  const asAt=String(src.asAt||"").slice(0,10);
+  const month=(String(src.month||"").slice(0,7))||(/^\d{4}-\d{2}-\d{2}$/.test(asAt)?asAt.slice(0,7):"");
+  if(!/^\d{4}-\d{2}$/.test(month)) return null;
+  let value=numOrNull(src.value), valueUsd=numOrNull(src.valueUsd);
+  const priceUsd=numOrNull(src.priceUsd), fxRate=numOrNull(src.fxRate), units=numOrNull(src.units);
+  if(valueUsd==null&&units!=null&&priceUsd!=null) valueUsd=Math.round(units*priceUsd*100)/100;
+  if(value==null&&valueUsd!=null&&fxRate!=null) value=Math.round(valueUsd*fxRate*100)/100;
+  if(value==null&&priceUsd==null) return null;
+  return {month, asAt:/^\d{4}-\d{2}-\d{2}$/.test(asAt)?asAt:"", priceUsd, fxRate, units, valueUsd, value};
+}
+function wormSeries(h){
+  const pts=[];
+  (Array.isArray(h.history)?h.history:[]).forEach(raw=>{
+    const p=holdingPoint(raw); if(!p) return;
+    const i=pts.findIndex(x=>x.month===p.month);
+    if(i>=0){if((p.asAt||"")>=(pts[i].asAt||"")) pts[i]=p;}
+    else pts.push(p);
+  });
+  pts.sort((a,b)=>a.month.localeCompare(b.month));
+  const cur=holdingPoint(h);
+  if(!cur) return pts;
+  const last=pts[pts.length-1];
+  if(last&&(last.asAt&&cur.asAt&&last.asAt===cur.asAt||last.month===cur.month)) return pts;
+  pts.push(cur);
+  return pts;
+}
+function wormOpen(h){return !!(h&&h.hasHistory&&!UI.wormOff[h.id||h.name]);}
+function wormId(h){return String(h.id||h.name||"holding");}
+function monthSpan(pts){
+  const a=pts[0].month.split("-").map(Number), b=pts[pts.length-1].month.split("-").map(Number);
+  return (b[0]-a[0])*12+(b[1]-a[1])+1;
+}
+function wormHeadline(pts){
+  const n=monthSpan(pts), label=n+" month"+(n===1?"":"s");
+  const a=pts[0].value, b=pts[pts.length-1].value;
+  if(a==null||b==null) return {cls:"", txt:label};
+  const d=moneyDelta(a,b), pct=a?d/a*100:null;
+  const cls=d>0?"up":d<0?"down":"flat";
+  return {cls, txt:label+": "+aSigned(d)+(pct!=null?" ("+signedPct(pct)+")":"")};
+}
+function wormTipInner(p){
+  const bits=['<b>'+esc(ymLabel(p.month))+'</b>'];
+  if(p.value!=null) bits.push('<span>'+esc(aMoney(p.value))+'</span>');
+  if(p.priceUsd!=null) bits.push('<span>'+esc(usdMoney(p.priceUsd))+'</span>');
+  if(p.fxRate!=null) bits.push('<span>FX '+esc(fxTxt(p.fxRate))+'</span>');
+  return bits.join("");
+}
+function wormSpark(h){
+  const pts=wormSeries(h).filter(p=>p.value!=null);
+  if(pts.length<2) return "";
+  const vals=pts.map(p=>p.value), lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals), span=(hi-lo)||1;
+  const W=68,H=24,p=3.5;
+  const x=i=>pts.length<2?W/2:p+(W-2*p)*i/(pts.length-1);
+  const y=v=>p+(H-2*p)*(1-(v-lo)/span);
+  const d=vals.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+  const last=vals.length-1;
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+x(last).toFixed(1)+'" cy="'+y(vals[last]).toFixed(1)+'" r="2.4" fill="#72F476" stroke="#000" stroke-width="1"/></svg>';
+}
+function wormPanel(h){
+  const pts=wormSeries(h);
+  if(pts.length<2) return '<div class="worm"><div class="empty">Not enough history yet</div></div>';
+  const id=esc(wormId(h));
+  const usdCount=pts.filter(p=>p.priceUsd!=null).length;
+  const unit=UI.wormUnit==="usd"&&usdCount>=2?"usd":"aud";
+  const head=wormHeadline(pts);
+  const vals=pts.map(p=>unit==="usd"?p.priceUsd:p.value).map(v=>v==null?null:+v);
+  const known=vals.filter(v=>v!=null);
+  if(known.length<2) return '<div class="worm"><div class="empty">Not enough history yet</div></div>';
+  let lo=Math.min.apply(null,known), hi=Math.max.apply(null,known);
+  if(hi-lo<1e-6){lo-=1; hi+=1;}
+  const pad=(hi-lo)*0.14; lo-=pad; hi+=pad;
+  const W=360,H=168,L=10,R=10,T=12,axis=112,barTop=124,barH=36;
+  const slot=(W-L-R)/pts.length;
+  const X=i=>L+slot*i+slot/2;
+  const Y=v=>T+(axis-T)*(1-(v-lo)/(hi-lo));
+  const deltas=pts.map((p,i)=>i?moneyDelta(pts[i-1].value,p.value):null);
+  const mag=Math.max.apply(null,deltas.filter(d=>d!=null).map(d=>Math.abs(d)).concat(1));
+  let g='<line class="axis" vector-effect="non-scaling-stroke" x1="'+L+'" y1="'+axis+'" x2="'+(W-R)+'" y2="'+axis+'" stroke-width="1"/>';
+  pts.forEach((p,i)=>{
+    if(i===0||deltas[i]==null) return;
+    const hgt=Math.max(4,Math.abs(deltas[i])/mag*barH);
+    const cls=deltas[i]>0?"#72F476":deltas[i]<0?"#E8B4B4":"var(--line2)";
+    const bw=Math.max(6,slot*0.46), x=X(i)-bw/2;
+    g+='<rect x="'+x.toFixed(1)+'" y="'+(barTop+barH-hgt).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+hgt.toFixed(1)+'" rx="3" fill="'+cls+'"/>';
+  });
+  let d="", pen=false;
+  pts.forEach((p,i)=>{
+    const v=vals[i];
+    if(v==null){pen=false; return;}
+    d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);
+    pen=true;
+  });
+  if(d) g+='<path d="'+d+'" fill="none" stroke="var(--ink)" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+  const last=pts.length-1;
+  pts.forEach((p,i)=>{
+    const v=vals[i];
+    if(v!=null) g+='<circle class="dot'+(i===last?" on":"")+'" data-dot="'+i+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(i===last?"4.2":"2.8")+'" stroke-width="'+(i===last?"1.5":"1.4")+'" vector-effect="non-scaling-stroke"/>';
+  });
+  g+='<line class="guide" data-guide="1" vector-effect="non-scaling-stroke" x1="'+X(last).toFixed(1)+'" x2="'+X(last).toFixed(1)+'" y1="'+T+'" y2="'+axis+'" stroke-width="1"/>';
+  pts.forEach((p,i)=>g+='<rect data-hit="'+i+'" x="'+(L+slot*i).toFixed(1)+'" y="0" width="'+slot.toFixed(1)+'" height="'+H+'" fill="transparent"/>');
+  const aria=h.name+", "+(unit==="usd"?"USD share price":"AUD value")+" by month, "+ymLabel(pts[0].month)+" to "+ymLabel(pts[pts.length-1].month)+". "+head.txt+".";
+  (UI.wormG=UI.wormG||{})[wormId(h)]={pts,X,Y,W,L,R,n:pts.length,unit,axis,T};
+  const moves=pts.map((p,i)=>{
+    if(!i||p.value==null||pts[i-1].value==null) return "";
+    const d=deltas[i], pct=pts[i-1].value?d/pts[i-1].value*100:null;
+    const cls=d>0?"up":d<0?"down":"flat";
+    return '<button type="button" class="worm-move '+cls+(i===last?" on":"")+'" data-wormi="'+i+'" data-wormfor="'+id+'" aria-pressed="'+(i===last?"true":"false")+'"><span class="mo">'+esc(monthShort(p.month))+'</span><span class="d">'+esc(aSigned(d))+'</span>'+(pct!=null?'<span class="p">'+esc(signedPct(pct))+'</span>':"")+'</button>';
+  }).join("");
+  const canUsd=pts.filter(p=>p.priceUsd!=null).length>=2;
+  const toggle=canUsd?'<div class="scopes worm-unit" role="group" aria-label="Chart unit"><button type="button" data-wormunit="aud" aria-pressed="'+(unit==="aud")+'">AUD value</button><button type="button" data-wormunit="usd" aria-pressed="'+(unit==="usd")+'">USD price</button></div>':"";
+  const labs=pts.map((p,i)=>'<span data-lab="'+i+'"'+(i===last?' class="on"':'')+'>'+esc(monthShort(p.month))+'</span>').join("");
+  const labPad=(L/W*100).toFixed(2);
+  return '<div class="worm" data-wormpanel="'+id+'"><div class="worm-top"><div class="worm-sum '+head.cls+'">'+esc(head.txt)+'</div>'+toggle+'</div><div class="worm-tip" data-wormtip="'+id+'" aria-live="polite">'+wormTipInner(pts[last])+'</div><svg class="worm-svg" data-wormid="'+id+'" data-unit="'+unit+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(aria)+'">'+g+'</svg><div class="worm-labs" data-wormfor="'+id+'" style="--n:'+pts.length+';padding:0 '+labPad+'%">'+labs+'</div><div class="worm-moves" role="group" aria-label="Monthly change">'+moves+'</div><div class="sub">AUD at month-end exchange rates; prices are month-end closes.</div></div>';
+}
 function holdingRow(h){
   const bits=[h.ticker,h.platform,h.units!=null?String(h.units)+" units":""].filter(Boolean);
   const when=h.asAt?"as at "+fD(h.asAt):"";
@@ -4417,8 +4586,56 @@ function holdingRow(h){
   const warns=[];
   if(h.priceOff) warns.push("Units × price is "+aud(h.implied));
   if(h.stale) warns.push("Valuation "+h.age+" days old");
-  const row='<div class="wrow" style="grid-template-columns:minmax(0,1fr) auto"><span><div class="t">'+esc(h.name)+'</div>'+(meta?'<div class="s">'+esc(meta)+'</div>':"")+holdingGain(h)+contribLine(h)+(warns.length?'<div class="s">'+esc(warns.join(" · "))+'</div>':"")+'</span><span class="amt">'+aud(h.value)+'</span></div>';
+  const spark=wormSpark(h);
+  const open=wormOpen(h);
+  const chev=h.hasHistory?'<svg class="worm-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 10.4 8 5.6l4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':"";
+  if(!h.hasHistory){
+    const row='<div class="wrow" style="grid-template-columns:minmax(0,1fr) auto"><span><div class="t">'+esc(h.name)+'</div>'+(meta?'<div class="s">'+esc(meta)+'</div>':"")+holdingGain(h)+contribLine(h)+(warns.length?'<div class="s">'+esc(warns.join(" · "))+'</div>':"")+'</span><span class="amt">'+aud(h.value)+'</span></div>';
+    return row+fundRows(h);
+  }
+  const row='<button type="button" class="wrow hold" data-worm="'+esc(h.id||h.name)+'" aria-expanded="'+(open?"true":"false")+'"><span class="hold-top"><span class="t">'+esc(h.name)+'</span>'+spark+'<span class="amt">'+aud(h.value)+'</span>'+chev+'</span>'+(meta?'<div class="s">'+esc(meta)+'</div>':"")+holdingGain(h)+contribLine(h)+(warns.length?'<div class="s">'+esc(warns.join(" · "))+'</div>':"")+'</button>';
   return row+fundRows(h);
+}
+function holdingBlock(h){return holdingRow(h)+(wormOpen(h)?wormPanel(h):"");}
+function showWormPoint(root, id, i){
+  const svg=root.querySelector('.worm-svg[data-wormid="'+id+'"]');
+  const G=UI.wormG&&UI.wormG[id];
+  if(!svg||!G||i<0||i>=G.n) return;
+  const p=G.pts[i], x=G.X(i);
+  const guide=svg.querySelector("[data-guide]");
+  if(guide){guide.setAttribute("x1",x); guide.setAttribute("x2",x);}
+  svg.querySelectorAll("[data-dot]").forEach(d=>{
+    const on=+d.dataset.dot===i;
+    d.classList.toggle("on",on);
+    d.setAttribute("r",on?"4.2":"2.8");
+    d.setAttribute("stroke-width",on?"1.5":"1.4");
+    if(on){const v=G.unit==="usd"?p.priceUsd:p.value; if(v!=null) d.setAttribute("cy",G.Y(v));}
+  });
+  const labs=root.querySelector('.worm-labs[data-wormfor="'+id+'"]');
+  if(labs) labs.querySelectorAll("[data-lab]").forEach(t=>t.classList.toggle("on",+t.dataset.lab===i));
+  const tip=root.querySelector('[data-wormtip="'+id+'"]');
+  if(tip) tip.innerHTML=wormTipInner(p);
+  root.querySelectorAll('.worm-move[data-wormfor="'+id+'"]').forEach(b=>{
+    const on=+b.dataset.wormi===i;
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+function bindWorm(r){
+  r.querySelectorAll("[data-worm]").forEach(b=>b.onclick=()=>{const id=b.dataset.worm; UI.wormOff[id]=!UI.wormOff[id]; render();});
+  r.querySelectorAll("[data-wormunit]").forEach(b=>b.onclick=()=>{UI.wormUnit=b.dataset.wormunit==="usd"?"usd":"aud"; render();});
+  r.querySelectorAll(".worm-svg").forEach(svg=>{
+    const id=svg.dataset.wormid;
+    const G=UI.wormG&&UI.wormG[id]; if(!G) return;
+    const idx=e=>{const box=svg.getBoundingClientRect(); const vx=(e.clientX-box.left)/Math.max(1,box.width)*G.W; const slot=(G.W-G.L-G.R)/G.n; return Math.max(0,Math.min(G.n-1,Math.floor((vx-G.L)/slot)));};
+    const show=i=>showWormPoint(r,id,i);
+    svg.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||svg._down) show(idx(e));});
+    svg.addEventListener("pointerdown",e=>{svg._down=true; show(idx(e));});
+    svg.addEventListener("pointerup",()=>{svg._down=false;});
+    svg.addEventListener("pointerleave",e=>{svg._down=false; if(e.pointerType==="mouse") show(G.n-1);});
+    svg.addEventListener("pointercancel",()=>{svg._down=false;});
+  });
+  r.querySelectorAll("[data-wormi]").forEach(b=>b.onclick=()=>showWormPoint(r,b.dataset.wormfor,+b.dataset.wormi));
 }
 function mixRows(slices){
   const sum=slices.reduce((a,s)=>a+s.v,0)||1;
@@ -4573,12 +4790,13 @@ function invSeg(){
   return '<div class="scopes" role="group" aria-label="Invest view">'+b("holdings","Holdings")+b("property","Property")+'</div>';
 }
 function vInvest(){
+  UI.wormG={};
   const inv=investModel();
   if(UI.invView==="property") return wealthHead("Property","Invest","The rental and the loan.")+invSeg()+propertyView();
   const groups=["Vanguard","ETF/fund","Shares","Other"].map(name=>{
     const items=inv.holdings.filter(h=>h.group===name); if(!items.length) return "";
     const total=items.reduce((s,h)=>s+h.value,0);
-    return '<section class="card pad"><div class="eb">'+esc(name)+'</div><h2 style="margin-bottom:12px">'+aud(total)+'</h2><div class="stack">'+items.map(holdingRow).join("")+'</div></section>';
+    return '<section class="card pad"><div class="eb">'+esc(name)+'</div><h2 style="margin-bottom:12px">'+aud(total)+'</h2><div class="stack">'+items.map(holdingBlock).join("")+'</div></section>';
   }).join("");
   const props=inv.properties.map(p=>{
     const lvr=p.value>0?pctTxt(p.mortgage/p.value*100):"—";
@@ -4872,6 +5090,7 @@ function bind(r){
   r.querySelectorAll("[data-logrun]").forEach(b=>b.onclick=()=>openQuickAdd("Run",b.dataset.logrun));
   r.querySelectorAll("[data-budview]").forEach(b=>b.onclick=()=>{UI.budView=b.dataset.budview==="expenses"?"expenses":b.dataset.budview==="income"?"income":"plan"; if(UI.tab!=="budget") setTab("budget"); else render();});
   r.querySelectorAll("[data-invview]").forEach(b=>b.onclick=()=>{UI.invView=b.dataset.invview==="property"?"property":"holdings"; if(UI.tab!=="invest") setTab("invest"); else render();});
+  bindWorm(r);
   r.querySelectorAll("[data-propval]").forEach(b=>b.onclick=()=>openPropertyValue(b.dataset.propval));
   r.querySelectorAll("[data-expm]").forEach(b=>b.onclick=()=>{if(b.disabled) return; const doc=expenseDoc(), months=expenseMonths(doc); const pick=expensePicked(months, doc); const idx=Math.max(0,Math.min(months.length-1,pick.idx+(+b.dataset.expm||0))); UI.expMonth=months[idx]?months[idx].month:""; UI.expAvg=false; render();});
   r.querySelectorAll("[data-budm]").forEach(b=>b.onclick=()=>{if(b.disabled) return; const pick=spendPick("plan"); const idx=Math.max(0,Math.min(pick.months.length-1,pick.idx+(+b.dataset.budm||0))); UI.budMonth=pick.months[idx]?pick.months[idx].month:""; render();});
