@@ -100,6 +100,7 @@ textarea{min-height:92px;resize:vertical}input:focus,textarea:focus{border-color
 
   <section>
     <h2>Last word</h2>
+    <div class="q"><label for="sponsors">Can you recommend any businesses or brands that would be keen to partner with us?</label><small>Your work, a local café, a mate's business. Names and contacts help.</small><textarea id="sponsors" data-k="sponsors" maxlength="2000"></textarea></div>
     <div class="q"><label for="other">Any other feedback to make the Yappers Cup better?</label><textarea id="other" data-k="other" maxlength="2000"></textarea></div>
     <div class="q"><label for="email">Email for next year's sign-ups</label><small>Optional. We'll only use it for Yappers Cup news.</small><input id="email" data-k="email" type="email" maxlength="120" autocomplete="email"></div>
     <button class="go" id="go" type="button">Send it</button>
@@ -118,7 +119,7 @@ textarea{min-height:92px;resize:vertical}input:focus,textarea:focus{border-color
 <script>
 const SB = 'https://dsbfhvmcxafqeawwgcrf.supabase.co', KEY = 'sb_publishable_dy0wvwCT1tU3OlyepK5I0w_jknlpVB2';
 const ans = {};
-const TOTAL = 18;
+const TOTAL = 19;
 function progress() {
   const n = Object.values(ans).filter(v => Array.isArray(v) ? v.length : v !== '' && v != null).length;
   document.getElementById('prog').style.width = Math.min(100, n / TOTAL * 100) + '%';
