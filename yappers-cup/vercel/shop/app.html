@@ -134,7 +134,7 @@ const TEAMS = {
 const IMGS = {};
 ['shield-mudguts', 'shield-pissants', 'monogram-red'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { redrawAll(); }; i.src = A + n + '.webp'; IMGS[n] = i; });
 const FONT = "Anton, Impact, 'Arial Narrow Bold', sans-serif";
-const JA = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@940b4b5dc89c719cbfe021806a63e4843d4d39ba/yappers-cup/assets/jerseys/';
+const JA = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@9060ab7e5a34f9f0a511a2c62af9fc0438055301/yappers-cup/assets/jerseys/';
 const JIMG = {}; let jReady = 0;
 ['mudguts-back', 'pissants-back', 'mudguts-front', 'pissants-front', 'mudguts-back-shade', 'pissants-back-shade'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { if (++jReady === 6) redrawAll(); }; i.src = JA + n + '.webp'; JIMG[n] = i; });
 const RATIO = 900 / 590;
