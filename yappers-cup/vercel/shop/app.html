@@ -48,6 +48,7 @@ h2.t{font:400 34px/1 var(--d);text-transform:uppercase;margin:0 0 4px}.sub{color
 .opt b{display:block;font:400 18px/1.1 var(--d);text-transform:uppercase;letter-spacing:.02em}.opt span{font-size:13px;color:var(--mute)}.opt .p{margin-left:auto;font:400 18px var(--d);white-space:nowrap}
 .opt:disabled{opacity:.45}
 .nums{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:4px 0 8px}.nums button{background:#0e1510;border:1px solid var(--line);border-radius:8px;padding:7px 0;font:400 16px var(--d)}
+.perk{background:rgba(205,42,45,.12);border:1px solid rgba(205,42,45,.45);border-radius:12px;padding:10px 14px;margin:-4px 0 4px}.perk b{display:block;font:400 18px/1.15 var(--d);text-transform:uppercase;letter-spacing:.02em}.perk span{font-size:13px;color:var(--mute)}
 .cust{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mute)}.cust input,#cn{width:96px!important;flex:none;margin:0;text-align:center;font:400 20px var(--d);padding:8px}.cust em{font-style:normal;color:#ff9b85}
 .nums button[aria-pressed=true]{background:var(--cream);color:#101611}.nums button:disabled{opacity:.25;text-decoration:line-through;cursor:default}
 .sizes{display:flex;gap:6px;flex-wrap:wrap}.sizes button{flex:1;min-width:48px;background:#0e1510;border:1px solid var(--line);border-radius:10px;padding:10px 0;font:400 17px var(--d)}.sizes button[aria-pressed=true]{background:var(--cream);color:#101611}
@@ -67,7 +68,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
   <form class="box" id="gateForm" autocomplete="off">
     <img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
     <h1>The locker room</h1>
-    <p>Jersey pre-sale. Members only for now.</p>
+    <p>Jersey pre-sale. Every guernsey locks in your spot for 2027.</p>
     <input id="pass" maxlength="12" placeholder="•••" aria-label="Passcode" autocapitalize="characters">
     <button type="submit">Let me in</button>
     <div class="err" id="gateErr"></div>
@@ -95,6 +96,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
     <div class="prev"><canvas id="pv" width="600" height="800"></canvas><button class="flip" id="flip">Show front</button></div>
     <div>
       <h2 class="t" id="sTitle">Mudguts jersey</h2><p class="sub">2026 pre-sale. Take a random number from 1 to 24, or pick any number from 0 to 99. No two on the same team.</p>
+      <div class="perk"><b>Includes your spot in Yappers Cup 2027</b><span>Buy a guernsey and you're locked in to play next year.</span></div>
       <div class="grp"><div class="l">Your number</div>
         <button class="opt" id="optPick"><span class="r"></span><div><b id="pickT">Lock in #7</b><span>Any number from 0 to 99, e.g. 69</span></div><span class="p">+$50</span></button>
         <div id="pickBox"><div class="nums" id="nums"></div><div class="cust"><span>Or any number</span><input id="cn" type="tel" inputmode="numeric" maxlength="2" placeholder="0–99" autocomplete="off"><em id="cnMsg"></em></div></div>
@@ -404,7 +406,7 @@ function sum() {
   const p = price(), nm = order.name && $('#nameSw').getAttribute('aria-pressed') === 'true';
   $('#sum').innerHTML = `<div><span>${TEAMS[team].name} jersey${order.size ? ' · ' + order.size : ''}</span><span>$100</span></div>` +
     (order.pick ? `<div><span>Lock in ${order.number != null ? '#' + order.number : 'your number'}</span><span>$50</span></div>` : `<div><span>Random number</span><span>Included</span></div>`) +
-    (nm ? `<div><span>Name: ${order.name}</span><span>$25</span></div>` : '') + `<div class="tot"><span>Total</span><span>$${p}</span></div>`;
+    (nm ? `<div><span>Name: ${order.name}</span><span>$25</span></div>` : '') + `<div><span>Spot in Yappers Cup 2027</span><span>Included</span></div>` + `<div class="tot"><span>Total</span><span>$${p}</span></div>`;
   $('#pay').textContent = `Pay $${p} · Checkout`;
 }
 function openSheet(n) {
@@ -451,7 +453,7 @@ async function afterReturn() {
     if (r.ok) {
       team = r.team; let k = 0; const spin = setInterval(() => { drawPreview(rv, k < 14 ? 1 + Math.floor(Math.random() * 24) : r.number, r.back_name || '', false, r.team); if (++k > 14) clearInterval(spin); }, 90);
       $('#rvT').textContent = `You're #${r.number}!`;
-      $('#rvS').textContent = `${TEAMS[r.team].name} jersey, size ${r.size}${r.back_name ? ', with ' + r.back_name + ' on the back' : ''}. It's locked in. Your confirmation email is on its way.`;
+      $('#rvS').textContent = `${TEAMS[r.team].name} jersey, size ${r.size}${r.back_name ? ', with ' + r.back_name + ' on the back' : ''}. It's locked in, and so is your spot in Yappers Cup 2027. Your confirmation email is on its way.`;
       loadBoard(); return;
     }
     await new Promise(res => setTimeout(res, 1500));
