@@ -14,6 +14,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 #gate h1{font:400 44px/1 var(--d);text-transform:uppercase;margin:0 0 6px}#gate p{color:var(--mute);margin:0 0 22px}
 #gate input{width:100%;text-align:center;font:400 34px/1 var(--d);letter-spacing:.3em;text-transform:uppercase;background:#0e1510;border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:14px;outline:none}
 #gate input:focus{border-color:var(--cream)}#gate button{margin-top:12px;width:100%;background:var(--red);border:0;border-radius:14px;padding:15px;font:400 22px var(--d);text-transform:uppercase;letter-spacing:.04em}
+#pick{position:fixed;inset:0;z-index:40;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#24301f 0%,#0b0f0c 70%);display:flex;justify-content:center;padding:28px 16px}
+#pick[hidden]{display:none}.pk{width:min(880px,100%);text-align:center;margin:auto 0}.pk .wm{width:170px;max-width:50%;margin-bottom:10px}
+.pk h1{font:400 clamp(30px,7vw,52px)/1 var(--d);text-transform:uppercase;margin:0 0 clamp(18px,4vh,36px)}
+.pkRow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2.5vw,40px)}
+.pkCard{background:none;border:0;padding:0;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.5vh,22px)}
+.pkJ{display:block;width:100%;padding:clamp(4px,1.5vw,30px) clamp(0px,1vw,24px) 0;border-radius:22px;background:radial-gradient(ellipse at 50% 45%,rgba(255,240,215,.08),rgba(255,240,215,0) 65%);transition:transform .3s}
+.pkJ img{display:block;width:100%;max-height:56vh;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+.pkB{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:260px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:10px 22px;font:400 clamp(16px,4.4vw,22px) var(--d);text-transform:uppercase;letter-spacing:.03em;color:var(--cream);transition:background .2s,color .2s,border-color .2s}
+.pkB img{width:clamp(24px,6vw,32px)}
+.pkCard:hover .pkJ,.pkCard:focus-visible .pkJ{transform:translateY(-6px) scale(1.02)}.pkCard:hover .pkB,.pkCard:focus-visible .pkB{background:var(--cream);color:#101611;border-color:var(--cream)}
 #gate .err{color:#ff9b85;min-height:1.5em;margin-top:10px}.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 /* layout */
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
@@ -74,6 +84,17 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
     <button type="submit">Let me in</button>
     <div class="err" id="gateErr"></div>
   </form>
+</div>
+
+<div id="pick" hidden>
+  <div class="pk">
+    <img class="wm" src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
+    <h1>Pick your locker room</h1>
+    <div class="pkRow">
+      <button class="pkCard" data-go="mudguts"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@21893055fc21d0d9859e431f8d31bad48bdf38fc/yappers-cup/assets/jerseys/mudguts-front.webp" alt="Mudguts footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</span></button>
+      <button class="pkCard" data-go="pissants"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@21893055fc21d0d9859e431f8d31bad48bdf38fc/yappers-cup/assets/jerseys/pissants-front.webp" alt="Pissants footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</span></button>
+    </div>
+  </div>
 </div>
 
 <div id="app" hidden>
@@ -510,7 +531,16 @@ $('#rvB').onclick = () => $('#reveal').classList.remove('on');
 
 /* ---------- gate ---------- */
 async function unlock(p) { try { return await rpc('yc_shop_ok', { p_pass: p }); } catch (e) { return false; } }
-function enter() { $('#gate').remove(); $('#app').hidden = false; resize(); updateBar(); requestAnimationFrame(frame); loadBoard(); setInterval(loadBoard, 15000); afterReturn(); }
+function enter() {
+  $('#gate').remove();
+  if (new URLSearchParams(location.search).get('paid')) return openRoom(JSON.parse(store.get('yc_shop_last') || '{}').team || 'mudguts');
+  $('#pick').hidden = false;
+}
+document.querySelectorAll('.pkCard').forEach(b => b.onclick = () => openRoom(b.dataset.go));
+let roomOpen = false;
+function openRoom(t) {
+  $('#pick').hidden = true; document.querySelector(`.teams [data-team=${t}]`).click();
+  if (roomOpen) return; roomOpen = true; $('#app').hidden = false; resize(); updateBar(); requestAnimationFrame(frame); loadBoard(); setInterval(loadBoard, 15000); afterReturn(); }
 $('#gateForm').onsubmit = async e => {
   e.preventDefault(); const p = $('#pass').value.trim();
   if (await unlock(p)) { store.set('yc_shop_pass', p); enter(); }
