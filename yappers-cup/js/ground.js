@@ -491,7 +491,7 @@ export async function openGround({ team, onClose } = {}) {
       }
       else if (p.state === 'taken') pill(c, cx, top - 9, p.who, '#FFF0D7', '#101611', clamp(hh * 0.2, 10, 15));
       else if (p.state === 'held') pill(c, cx, top - 9, 'RESERVED', 'rgba(16,22,17,.85)', 'rgba(255,240,215,.8)', clamp(hh * 0.18, 9, 13));
-      else if (sel || hov || h > 44) pill(c, cx, top - 9, money(PRICE[p.tier]), 'rgba(16,22,17,.85)', '#FFF0D7', clamp(hh * 0.18, 9, 13));
+      else if (sel || hov || h > 44) pill(c, cx, top - 9, 'From $100', 'rgba(16,22,17,.85)', '#FFF0D7', clamp(hh * 0.18, 9, 13));
       hits.push({ p, x0: cx - hh * 0.4, x1: cx + hh * 0.4, y0: top - 16, y1: s[1] + (both ? 24 : 4) });
     }
     placeLabels(c, labels, boxes);
@@ -570,7 +570,7 @@ export async function openGround({ team, onClose } = {}) {
     if (!p || matchMedia('(pointer: coarse)').matches) { tip.hidden = true; return; }
     tip.hidden = false; tip.style.left = x + 'px'; tip.style.top = y + 'px';
     if (curTeam === 'both') { tip.innerHTML = `<b>${TEAMS[p.team].name} · ${esc(p.label)}</b><span>${esc(p.who || 'Open')}${p.opp ? ` v ${esc(p.opp.who || 'Open')} (${esc(p.opp.label)})` : ''}</span>`; return; }
-    tip.innerHTML = `<b>${esc(p.label)}</b><span>${p.state === 'taken' ? esc(p.who) : p.state === 'held' ? 'Reserved' : money(PRICE[p.tier])}</span>`;
+    tip.innerHTML = `<b>${esc(p.label)}</b><span>${p.state === 'taken' ? esc(p.who) : p.state === 'held' ? 'Reserved' : 'From $100'}</span>`;
   }
 
   // ---------- data ----------
@@ -753,7 +753,7 @@ export async function openGround({ team, onClose } = {}) {
     mode = 'list'; const T = TEAMS[curTeam];
     showSheet(`<p class="yg-sk">${T.name} · team sheet</p><h3>All positions</h3>` + LINES.map(([line, list]) => `<div class="yg-line"><p>${line}</p>${list.map(([code]) => {
       const p = POSITIONS.find(q => q.id === `${curTeam}-${code}`);
-      return `<button type="button" class="yg-li ${p.state}" data-pos="${p.id}" ${p.state === 'free' ? '' : 'aria-disabled="true"'}><span class="yg-li-l">${p.photo && p.state !== 'free' ? `<img class="yg-av" src="${esc(p.photo)}" alt="" loading="lazy">` : ''}${esc(p.label)}</span><em>${p.state === 'taken' ? esc(p.who) : p.state === 'held' ? 'Reserved' : money(PRICE[p.tier])}</em></button>`;
+      return `<button type="button" class="yg-li ${p.state}" data-pos="${p.id}" ${p.state === 'free' ? '' : 'aria-disabled="true"'}><span class="yg-li-l">${p.photo && p.state !== 'free' ? `<img class="yg-av" src="${esc(p.photo)}" alt="" loading="lazy">` : ''}${esc(p.label)}</span><em>${p.state === 'taken' ? esc(p.who) : p.state === 'held' ? 'Reserved' : 'From $100'}</em></button>`;
     }).join('')}</div>`).join('') + `<div class="yg-btns"><button type="button" class="yg-btn ghost" data-a="field">Back to the ground</button></div>`);
   }
   function backToField() {

@@ -127,7 +127,7 @@ function profile() {
 const TOWER_TH = [0.55, Math.PI / 2, Math.PI - 0.55, Math.PI + 0.55, Math.PI * 1.5, Math.PI * 2 - 0.55];
 
 export async function openGround({ team, onClose, y27 = null } = {}) {
-  const PL = p => y27 ? 'Open' : money(PRICE[p.tier]);
+  const PL = p => y27 ? 'From $100' : money(PRICE[p.tier]);
   try { await Promise.all([document.fonts.load('40px Anton'), document.fonts.load('600 14px Archivo')]); } catch (e) {}
   const img = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   const [badge] = await Promise.all([img(ASSET('assets/badge-cream.webp'))]);
@@ -226,13 +226,13 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
   let stats = null;
   function drawBoard() {
     const c = BOARD.getContext('2d'); c.fillStyle = '#070a08'; c.fillRect(0, 0, 640, 360);
-    c.fillStyle = '#CD2A2D'; c.fillRect(0, 0, 640, 70); c.fillStyle = '#FFF0D7'; c.font = '52px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('YAPPERS CUP 2026', 320, 38);
+    c.fillStyle = '#CD2A2D'; c.fillRect(0, 0, 640, 70); c.fillStyle = '#FFF0D7'; c.font = '52px Anton'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(y27 ? 'YAPPERS CUP 2027' : 'YAPPERS CUP 2026', 320, 38);
     const taken = POSITIONS.filter(p => p.state !== 'free'), mud = taken.filter(p => p.team === 'mudguts').length, pis = taken.length - mud;
     c.font = '40px Anton'; c.fillStyle = '#6fbf83'; c.fillText('MUDGUTS', 165, 120); c.fillStyle = '#ff8a3d'; c.fillText('PISSANTS', 475, 120);
     c.font = '110px Anton'; c.fillStyle = '#FFF0D7'; c.fillText(String(mud), 165, 210); c.fillText(String(pis), 475, 210);
     c.font = '30px Anton'; c.fillStyle = 'rgba(255,240,215,.55)'; c.fillText('VS', 320, 200);
     c.font = '26px Archivo'; c.fillStyle = 'rgba(255,240,215,.75)'; c.fillText('PLAYERS SIGNED · OF 24 EACH', 320, 282);
-    c.font = '34px Anton'; c.fillStyle = '#FFF0D7'; const pt = `${money(stats ? stats.pledged : 0)} PLEDGED FOR`, tw = c.measureText(pt).width;
+    c.font = '34px Anton'; c.fillStyle = '#FFF0D7'; const pt = y27 ? 'SPOTS FROM $100 · SUPPORTING' : `${money(stats ? stats.pledged : 0)} PLEDGED FOR`, tw = c.measureText(pt).width;
     const lh = 44, lw2 = MO_LOGO.naturalWidth ? lh * MO_LOGO.naturalWidth / MO_LOGO.naturalHeight : 0, x0 = 320 - (tw + 14 + lw2) / 2;
     c.textAlign = 'left'; c.fillText(pt, x0, 330); c.textAlign = 'center';
     if (lw2) c.drawImage(MO_LOGO, x0 + tw + 14, 330 - lh * 0.62, lw2, lh);
@@ -663,7 +663,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     if (y27 && !y27.jersey) {
       showSheet(`<p class="yg-sk">Yappers Cup 2027 · ${TEAMS[p.team].name} · ${esc(line)}</p><h3>${esc(p.label)}</h3>
         <p class="yg-blurb">${esc(blurbFor(p.code))}</p>
-        <div class="yg-price"><b>Open</b><span>for Yappers Cup 2027</span></div>
+        <div class="yg-price"><b>From $100</b><span>your spot comes with a footy jumper</span></div>
         <ol class="yg-steps"><li><b>Buy a ${TEAMS[p.team].name} footy jumper</b> in the locker room. Every jumper comes with a spot in 2027.</li><li><b>Confirm your position</b> straight after you pay. Pick ${esc(p.label.toLowerCase())} if it's still open.</li><li><b>Your name goes on the 2027 team sheet.</b></li></ol>
         <div class="yg-btns"><button type="button" class="yg-btn" data-a="shop27" data-t="${p.team}">Shop now</button><button type="button" class="yg-btn ghost" data-a="field">Back</button></div>`);
       return;
@@ -771,7 +771,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     mode = 'list'; const T = TEAMS[curTeam];
     showSheet(`<p class="yg-sk">${T.name} · team sheet</p><h3>All positions</h3>` + LINES.map(([line, list]) => `<div class="yg-line"><p>${line}</p>${list.map(([code]) => {
       const p = POSITIONS.find(q => q.id === `${curTeam}-${code}`);
-      return `<button type="button" class="yg-li ${p.state}" data-pos="${p.id}" ${p.state === 'free' ? '' : 'aria-disabled="true"'}><span class="yg-li-l">${p.photo && p.state !== 'free' ? `<img class="yg-av" src="${esc(p.photo)}" alt="" loading="lazy">` : ''}${esc(p.label)}</span><em>${p.state === 'taken' ? esc(p.who) : p.state === 'held' ? 'Reserved' : money(PRICE[p.tier])}</em></button>`;
+      return `<button type="button" class="yg-li ${p.state}" data-pos="${p.id}" ${p.state === 'free' ? '' : 'aria-disabled="true"'}><span class="yg-li-l">${p.photo && p.state !== 'free' ? `<img class="yg-av" src="${esc(p.photo)}" alt="" loading="lazy">` : ''}${esc(p.label)}</span><em>${p.state === 'taken' ? esc(p.who) : p.state === 'held' ? 'Reserved' : PL(p)}</em></button>`;
     }).join('')}</div>`).join('') + `<div class="yg-btns"><button type="button" class="yg-btn ghost" data-a="field">Back to the ground</button></div>`);
   }
   async function claim27(p, btn) {
