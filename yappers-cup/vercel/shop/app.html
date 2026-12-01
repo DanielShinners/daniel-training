@@ -48,6 +48,7 @@ h2.t{font:400 34px/1 var(--d);text-transform:uppercase;margin:0 0 4px}.sub{color
 .opt b{display:block;font:400 18px/1.1 var(--d);text-transform:uppercase;letter-spacing:.02em}.opt span{font-size:13px;color:var(--mute)}.opt .p{margin-left:auto;font:400 18px var(--d);white-space:nowrap}
 .opt:disabled{opacity:.45}
 .nums{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:4px 0 8px}.nums button{background:#0e1510;border:1px solid var(--line);border-radius:8px;padding:7px 0;font:400 16px var(--d)}
+.cust{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mute)}.cust input,#cn{width:96px!important;flex:none;margin:0;text-align:center;font:400 20px var(--d);padding:8px}.cust em{font-style:normal;color:#ff9b85}
 .nums button[aria-pressed=true]{background:var(--cream);color:#101611}.nums button:disabled{opacity:.25;text-decoration:line-through;cursor:default}
 .sizes{display:flex;gap:6px;flex-wrap:wrap}.sizes button{flex:1;min-width:48px;background:#0e1510;border:1px solid var(--line);border-radius:10px;padding:10px 0;font:400 17px var(--d)}.sizes button[aria-pressed=true]{background:var(--cream);color:#101611}
 input[type=text],input[type=email],input[type=tel]{width:100%;background:#0e1510;border:1px solid var(--line);border-radius:12px;color:var(--cream);font:inherit;padding:12px 14px;outline:none;margin-bottom:8px}
@@ -79,7 +80,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
     <button data-team="mudguts" aria-pressed="true"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</button>
     <button data-team="pissants" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</button>
   </div>
-  <div id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Drag the rack · Tap a jersey</div>
+  <div id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Drag to browse · Tap a jersey</div>
     <button class="arrow l" id="prevB" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow r" id="nextB" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="bar">
     <div class="num" id="barNum">1</div>
@@ -93,10 +94,10 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
     <button class="x" data-close aria-label="Close">×</button>
     <div class="prev"><canvas id="pv" width="600" height="800"></canvas><button class="flip" id="flip">Show front</button></div>
     <div>
-      <h2 class="t" id="sTitle">Mudguts jersey</h2><p class="sub">2026 pre-sale. Every jersey has a number from 1 to 24, and no two are the same.</p>
+      <h2 class="t" id="sTitle">Mudguts jersey</h2><p class="sub">2026 pre-sale. Take a random number from 1 to 24, or pick any number from 0 to 99. No two on the same team.</p>
       <div class="grp"><div class="l">Your number</div>
-        <button class="opt" id="optPick"><span class="r"></span><div><b id="pickT">Lock in #7</b><span>Choose your number off the rack</span></div><span class="p">+$50</span></button>
-        <div class="nums" id="nums"></div>
+        <button class="opt" id="optPick"><span class="r"></span><div><b id="pickT">Lock in #7</b><span>Any number from 0 to 99, e.g. 69</span></div><span class="p">+$50</span></button>
+        <div id="pickBox"><div class="nums" id="nums"></div><div class="cust"><span>Or any number</span><input id="cn" type="tel" inputmode="numeric" maxlength="2" placeholder="0–99" autocomplete="off"><em id="cnMsg"></em></div></div>
         <button class="opt" id="optRand"><span class="r"></span><div><b>Luck of the draw</b><span>We'll hand you a number from what's left</span></div><span class="p">Included</span></button>
       </div>
       <div class="grp"><div class="l"><span>Name on the back</span><span>+$25</span></div>
@@ -294,7 +295,7 @@ function room(g, now) {
   g.fillStyle = '#2a1a0c'; g.fillRect(W * .1, by + 8, 10, H - by); g.fillRect(W * .9 - 10, by + 8, 10, H - by);
   }
   // rail
-  const ry = H * .13; gr = g.createLinearGradient(0, ry - 4, 0, ry + 6); gr.addColorStop(0, '#f2f2f2'); gr.addColorStop(.5, '#8b8f91'); gr.addColorStop(1, '#3d4144'); g.fillStyle = gr; g.fillRect(0, ry - 4, W, 9);
+  const ry = H * .09;
   return ry;
 }
 function frame(now) {
@@ -319,7 +320,6 @@ function frame(now) {
     // soft shadow on the lockers
     const sg = g.createRadialGradient(wt * .06, h * .6 + w * .13, 0, wt * .06, h * .6 + w * .13, wt * .62); sg.addColorStop(0, 'rgba(0,0,0,.32)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = sg; g.fillRect(-wt, w * .1, wt * 2.2, h * 1.2);
-    drawHanger(g, 0, -w * .02, wt);
     g.drawImage(jerseyImg(team, n, st, Math.min(4, Math.round(it.ad))), -wt / 2, w * .1, wt, h);
     if (st) { // tag
       g.rotate(-.12); g.fillStyle = st === 'sold' ? '#CD2A2D' : '#d9a441'; const tw = w * .34, th = w * .12; g.fillRect(-tw / 2, w * .5, tw, th);
@@ -351,7 +351,7 @@ function updateBar() {
   $('#barNum').textContent = n; $('#barT').textContent = `${TEAMS[team].name} #${n}`;
   $('#barS').textContent = st === 'sold' ? 'Sold. Pick another, or take a random number.' : st === 'held' ? 'On hold. Someone is checking out.' : 'Available · $150 to lock in this number';
   $('#custom').disabled = !!st; $('#custom').textContent = st ? 'Taken' : `Lock in #${n}`;
-  const left = 24 - Object.keys(board).filter(k => k.startsWith(team)).length;
+  const left = Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !board[team + n]).length;
   $('#lucky').textContent = left ? `or a random number for $100 · ${left} left` : 'Sold out';
   $('#lucky').disabled = !left;
 }
@@ -370,41 +370,49 @@ $('#sizes').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 function renderNums() {
   $('#nums').innerHTML = Array.from({ length: 24 }, (_, i) => { const n = i + 1, st = board[team + n]; return `<button type="button" data-n="${n}" ${st ? 'disabled' : ''} aria-pressed="${order.number === n}">${n}</button>`; }).join('');
 }
-$('#nums').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; order.number = +b.dataset.n; setMode(); };
+$('#nums').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; order.number = +b.dataset.n; $('#cn').value = ''; $('#cnMsg').textContent = ''; setMode(); };
+$('#cn').oninput = () => {
+  const v = $('#cn').value.replace(/\D/g, '').slice(0, 2); $('#cn').value = v; const msg = $('#cnMsg');
+  if (v === '') { msg.textContent = ''; return; }
+  const n = +v;
+  if (board[team + n]) { msg.textContent = `#${n} is taken`; order.number = null; }
+  else { msg.textContent = ''; order.number = n; }
+  setMode();
+};
 function setMode() {
-  const pick = order.number != null;
+  const pick = order.pick;
   $('#optPick').setAttribute('aria-pressed', String(pick)); $('#optRand').setAttribute('aria-pressed', String(!pick));
-  $('#pickT').textContent = pick ? `Lock in #${order.number}` : 'Pick your number';
-  $('#nums').style.display = pick ? 'grid' : 'none'; renderNums(); drawPreview(); sum();
+  $('#pickT').textContent = pick && order.number != null ? `Lock in #${order.number}` : 'Pick your number';
+  $('#pickBox').style.display = pick ? 'block' : 'none'; renderNums(); drawPreview(); sum();
 }
-$('#optPick').onclick = () => { if (order.number == null) { const free = Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !board[team + n]); order.number = free.includes(sel + 1) ? sel + 1 : free[0] ?? null; } setMode(); };
-$('#optRand').onclick = () => { order.number = null; setMode(); };
+$('#optPick').onclick = () => { order.pick = true; if (order.number == null) { const free = Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !board[team + n]); order.number = free.includes(sel + 1) ? sel + 1 : free[0] ?? null; } setMode(); };
+$('#optRand').onclick = () => { order.pick = false; order.number = null; $('#cn').value = ''; $('#cnMsg').textContent = ''; setMode(); };
 $('#nameSw').onclick = () => { const on = $('#nameSw').getAttribute('aria-pressed') !== 'true'; $('#nameSw').setAttribute('aria-pressed', String(on)); $('#bn').hidden = !on; if (on) $('#bn').focus(); else { $('#bn').value = ''; order.name = ''; } drawPreview(); sum(); };
 $('#bn').oninput = () => { const v = $('#bn').value.toUpperCase().replace(/[^A-Z .'-]/g, '').slice(0, 12); $('#bn').value = v; order.name = v.trim(); drawPreview(); sum(); };
 $('#flip').onclick = () => { order.front = !order.front; $('#flip').textContent = order.front ? 'Show back' : 'Show front'; drawPreview(); };
 function drawPreview(c = $('#pv'), num = order.number, name = ($('#nameSw').getAttribute('aria-pressed') === 'true' ? order.name : ''), front = order.front, tm = team) {
   const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
   const gr = g.createRadialGradient(300, 300, 20, 300, 340, 380); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 800);
-  g.save(); g.translate(300, 22); drawHanger(g, 0, 0, 440); g.restore();
   const jw = 455, jh = Math.round(455 * RATIO); const off = document.createElement('canvas'); off.width = jw; off.height = jh;
-  drawJersey(off.getContext('2d'), tm, { w: jw, h: jh, number: num, name: front ? '' : name, back: !front }); g.drawImage(off, 300 - jw / 2, 70);
+  drawJersey(off.getContext('2d'), tm, { w: jw, h: jh, number: num, name: front ? '' : name, back: !front }); g.drawImage(off, 300 - jw / 2, (800 - jh) / 2);
 }
-function price() { return 100 + (order.number != null ? 50 : 0) + (order.name && $('#nameSw').getAttribute('aria-pressed') === 'true' ? 25 : 0); }
+function price() { return 100 + (order.pick ? 50 : 0) + (order.name && $('#nameSw').getAttribute('aria-pressed') === 'true' ? 25 : 0); }
 function sum() {
   const p = price(), nm = order.name && $('#nameSw').getAttribute('aria-pressed') === 'true';
   $('#sum').innerHTML = `<div><span>${TEAMS[team].name} jersey${order.size ? ' · ' + order.size : ''}</span><span>$100</span></div>` +
-    (order.number != null ? `<div><span>Lock in #${order.number}</span><span>$50</span></div>` : `<div><span>Random number</span><span>Included</span></div>`) +
+    (order.pick ? `<div><span>Lock in ${order.number != null ? '#' + order.number : 'your number'}</span><span>$50</span></div>` : `<div><span>Random number</span><span>Included</span></div>`) +
     (nm ? `<div><span>Name: ${order.name}</span><span>$25</span></div>` : '') + `<div class="tot"><span>Total</span><span>$${p}</span></div>`;
   $('#pay').textContent = `Pay $${p} · Checkout`;
 }
 function openSheet(n) {
-  order.number = n; order.front = false; $('#flip').textContent = 'Show front';
+  order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cnMsg').textContent = ''; order.front = false; $('#flip').textContent = 'Show front';
   $('#sTitle').textContent = `${TEAMS[team].name} jersey`; $('#err2').textContent = '';
   setMode(); $('#sheet').classList.add('on');
 }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $('#sheet').classList.remove('on'));
 $('#pay').onclick = async () => {
   const err = $('#err2'), nm = $('#nameSw').getAttribute('aria-pressed') === 'true';
+  if (order.pick && order.number == null) return err.textContent = 'Pick your number, or choose luck of the draw.';
   if (!order.size) return err.textContent = 'Pick a size.';
   if (nm && !order.name) return err.textContent = 'Add the name for the back, or switch it off.';
   const fn = $('#fn').value.trim(), em = $('#em').value.trim(), mo = $('#mo').value.trim();
@@ -415,7 +423,7 @@ $('#pay').onclick = async () => {
   err.textContent = ''; $('#pay').disabled = true; $('#pay').textContent = 'Opening checkout…';
   store.set('yc_shop_last', JSON.stringify({ team, number: order.number, name: nm ? order.name : '' }));
   try {
-    const r = await shop({ action: 'checkout', order: { team, number: order.number, size: order.size, backName: nm ? order.name : null, fullName: fn, email: em, mobile: mo, terms: true, pass: store.get('yc_shop_pass') || '' } });
+    const r = await shop({ action: 'checkout', order: { team, number: order.pick ? order.number : null, size: order.size, backName: nm ? order.name : null, fullName: fn, email: em, mobile: mo, terms: true, pass: store.get('yc_shop_pass') || '' } });
     if (r.ok && r.url) { location.href = r.url; return; }
     err.textContent = r.error === 'not_configured' ? 'Payments are not switched on yet.' : (r.error || 'Something went wrong. Try again.');
     loadBoard();
