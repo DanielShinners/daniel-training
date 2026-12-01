@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b0f0c;--ink2:#131a14;--card:#18221a;--line:#2b3a2e;--cream:#FFF0D7;--mute:rgba(255,240,215,.62);--red:#CD2A2D;--d:Anton,Impact,'Arial Narrow Bold',sans-serif}
+:root{--ink:#0b0f0c;--ink2:#131a14;--card:#18221a;--line:#2b3a2e;--cream:#FFF0D7;--mute:rgba(255,240,215,.62);--red:#CD2A2D;--d:Anton,Impact,'Arial Narrow Bold',sans-serif;--display:var(--d);--body:Archivo,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 .d{font-family:var(--d);text-transform:uppercase;letter-spacing:.02em;font-weight:400}
@@ -13,7 +13,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #gate .box{width:min(360px,100%);text-align:center}#gate img{width:220px;max-width:70%;margin-bottom:18px}
 #gate h1{font:400 44px/1 var(--d);text-transform:uppercase;margin:0 0 6px}#gate p{color:var(--mute);margin:0 0 22px}
 #gate input{width:100%;text-align:center;font:400 34px/1 var(--d);letter-spacing:.3em;text-transform:uppercase;background:#0e1510;border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:14px;outline:none}
-#gate input:focus{border-color:var(--cream)}#gate button{margin-top:12px;width:100%;background:var(--red);border:0;border-radius:14px;padding:15px;font:400 22px var(--d);text-transform:uppercase;letter-spacing:.04em}
+#gate input:focus{border-color:var(--cream)}#gate button{margin-top:12px;width:100%;background:var(--red);color:var(--cream);border:0;border-radius:4px;padding:15px;font:400 19px/1 var(--d);text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
 #pick{position:fixed;inset:0;z-index:40;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#24301f 0%,#0b0f0c 70%);display:flex;justify-content:center;padding:28px 16px}
 #pick[hidden]{display:none}.pk{width:min(880px,100%);text-align:center;margin:auto 0}.pk .wm{width:170px;max-width:50%;margin-bottom:10px}
 .pk h1{font:400 clamp(30px,7vw,52px)/1 var(--d);text-transform:uppercase;margin:0 0 clamp(18px,4vh,36px)}
@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* layout */
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));z-index:5}
-header img{height:28px;display:block}.lineups{background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:400 15px var(--d);letter-spacing:.08em;text-transform:uppercase;color:var(--cream);cursor:pointer}.lineups:hover{background:var(--cream);color:#101611}@media(max-width:600px){header .tag{display:none}}header .tag{font:400 15px var(--d);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+header img{height:28px;display:block}.lineups{background:none;border:0;box-shadow:inset 0 0 0 2px var(--cream);border-radius:4px;padding:9px 14px;font:400 15px/1 var(--d);letter-spacing:.05em;text-transform:uppercase;color:var(--cream);cursor:pointer}.lineups:hover{background:var(--cream);color:#101611}@media(max-width:600px){header .tag{display:none}}header .tag{font:400 15px var(--d);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .teams{display:flex;gap:12px;justify-content:center;padding:0 18px 6px;z-index:5}
 .teams button{display:flex;align-items:center;justify-content:center;gap:14px;min-width:min(200px,42vw);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:10px 30px 10px 22px;font:400 18px var(--d);text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
 .teams button img{width:28px}.teams button[aria-pressed=true]{background:var(--cream);color:#101611;border-color:var(--cream)}
@@ -46,8 +46,8 @@ header img{height:28px;display:block}.lineups{background:none;border:1px solid v
 .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;padding-bottom:max(14px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(11,15,12,1),rgba(11,15,12,.85));border-top:1px solid var(--line);z-index:5}
 .bar .num{font:400 44px/1 var(--d)}.bar .meta{flex:1;min-width:0}.bar .meta b{display:block;font:400 18px/1.1 var(--d);text-transform:uppercase;letter-spacing:.03em}.bar .meta span{font-size:13px;line-height:1.35;color:var(--mute);display:block}
 @media(max-width:600px){.bar{flex-wrap:wrap;gap:8px 14px}.bar>div:last-child{width:100%;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;text-align:left!important}.bar>div:last-child br{display:none}.bar .num{font-size:38px}}
-.btn{background:var(--red);border:0;border-radius:12px;padding:14px 20px;font:400 19px/1 var(--d);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-.btn.ghost{background:transparent;border:1.5px solid var(--cream)}.btn:disabled{opacity:.45;cursor:default}.btn.soldPill,.btn.soldPill:disabled{opacity:1;border-radius:99px;padding:9px 22px;font-size:16px;background:#CD2A2D;box-shadow:0 0 0 1px rgba(255,240,215,.15)}
+.btn{background:var(--red);color:var(--cream);border:0;border-radius:4px;padding:13px 24px;font:400 19px/1 var(--d);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;cursor:pointer;transition:transform .15s,background .15s}.btn:not(:disabled):hover{background:#b52326;transform:translateY(-2px)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--cream)}.btn.ghost:not(:disabled):hover{background:var(--cream);color:#101611}.btn:disabled{opacity:.45;cursor:default}.btn.soldPill,.btn.soldPill:disabled{opacity:1;border-radius:99px;padding:9px 22px;font-size:16px;background:#CD2A2D;box-shadow:0 0 0 1px rgba(255,240,215,.15)}
 .lucky{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:4px 0 0}
 /* sheet */
 #sheet{position:fixed;inset:0;z-index:20;display:none}#sheet.on{display:block}
