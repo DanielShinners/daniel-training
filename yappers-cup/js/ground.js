@@ -622,7 +622,7 @@ export async function openGround({ team, onClose } = {}) {
     const other = id === 'mudguts' ? 'pissants' : 'mudguts';
     const crest = $('.yg-crest'); crest.src = T.shield; crest.alt = T.name; crest.hidden = false; crest.classList.remove('in'); void crest.offsetWidth; crest.classList.add('in');
     $('.yg-team').innerHTML = `<img src="${T.shield}" alt="">${T.name}<em>Switch to ${TEAMS[other].name}</em>`;
-    setHead(`2026 · ${T.name}`, '2026 team sheet', 'Who played where at the 2026 Yappers Cup. Want a spot in 2027? Grab a footy jumper in the locker room.');
+    setHead(`2026 · ${T.name}`, '2026 team sheet', 'Who played where at the 2026 Yappers Cup. Want in next year? Sign up for 2027 in the locker room.');
     placeTools();
     fly({ tx: 0, tz: 0, d: fitD() * 0.92, pitch: 1.08, yaw: homeYaw() }, 1500);
   }
@@ -662,7 +662,7 @@ export async function openGround({ team, onClose } = {}) {
       <p class="yg-blurb">${esc(blurbFor(p.code))}</p>
       <div class="yg-price"><b>2027</b><span>spots come with a footy jumper</span></div>
       <ol class="yg-steps"><li><b>Grab a footy jumper</b> in the locker room.</li><li><b>Pick your 2027 position</b> straight after.</li><li><b>Your name goes on next year's team sheet.</b></li></ol>
-      <div class="yg-btns"><button type="button" class="yg-btn" data-a="claim">Get a footy jumper for 2027</button><button type="button" class="yg-btn ghost" data-a="field">Back</button></div>`);
+      <div class="yg-btns"><button type="button" class="yg-btn" data-a="claim">Sign up for 2027</button><button type="button" class="yg-btn ghost" data-a="field">Back</button></div>`);
   }
   function claimForm(p) {
     const min = PRICE[p.tier], opts = [min, min * 2, min * 4];
