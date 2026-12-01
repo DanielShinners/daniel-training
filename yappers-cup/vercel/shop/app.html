@@ -115,7 +115,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
 <div id="sheet"><div class="scrim" data-close></div>
   <div class="panel">
     <button class="x" data-close aria-label="Close">×</button>
-    <div class="prev"><canvas id="pv" width="600" height="800"></canvas><div class="seg" id="flip" role="group" aria-label="Jumper view"><button type="button" data-v="back" aria-pressed="true">Back</button><button type="button" data-v="front" aria-pressed="false">Front</button></div></div>
+    <div class="prev"><canvas id="pv" width="600" height="800"></canvas><div class="seg" id="flip" role="group" aria-label="Jumper view"><button type="button" data-v="back" aria-pressed="true">Back</button><button type="button" data-v="front" aria-pressed="false">Front</button><button type="button" data-v="spin" aria-pressed="false">360°</button></div></div>
     <div>
       <h2 class="t" id="sTitle">Mudguts footy jumper</h2><p class="sub">2027 pre-sale. Take a random number from 1 to 24, or pick any number from 0 to 99. No two on the same team.</p>
       <div class="perk"><b>Includes your spot in Yappers Cup 2027</b><span>Buy a footy jumper and you're locked in to play next year.</span></div>
@@ -476,42 +476,17 @@ function trim(c) {
 const SIDE = {}; ['mudguts', 'pissants'].forEach(t => { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = `https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4a8ff1a3e3ea08c641ca0d28416c104b8a836beb/yappers-cup/assets/jerseys/${t}-side.webp`; SIDE[t] = i; });
 const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
 function spinPaint() {
+  // flat 2D turn: the card narrows to its edge and the other side comes round
   const c = $('#pv'), g = c.getContext('2d'), jw = 455, jh = Math.round(455 * RATIO), a = SP.a, top = (800 - jh) / 2;
   g.clearRect(0, 0, 600, 800);
   const gr = g.createRadialGradient(300, 300, 20, 300, 340, 380); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 800);
-  const cs = Math.cos(a), sn = Math.sin(a), face = cs >= 0 ? SP.B : SP.F, side = SIDE[team];
-  const sideOk = side && side.complete && side.naturalWidth, sh = jh * 852 / 900, sTop = top + jh * 24 / 900;
-  // wrap front, side, back and the other side round a rounded body and turn it, so it always spins one way
-  const D = sideOk ? sh * side.naturalWidth / side.naturalHeight : jw * .5;
-  const o = SP.o || (SP.o = document.createElement('canvas')); o.width = 600; o.height = 800; const x = o.getContext('2d');
-  // order round the body, left to right: front, side (front edge on its left), back, mirrored side
-  const P = [{ img: SP.F, w: SP.F.width, y: top, h: jh }, { img: SP.B, w: SP.B.width, y: top, h: jh }];
-  const C = P.reduce((t, p) => t + p.w, 0); let acc = 0; P.forEach(p => { p.u0 = acc; acc += p.w; });
-  const back = P.find(p => p.img === SP.B), u0 = back.u0 + back.w / 2;
-  const R = (SP.B.width + SP.F.width) / 4, N = 90;
-  for (let k = 0; k < N; k++) {
-    const t0 = -Math.PI / 2 + Math.PI * k / N, t1 = t0 + Math.PI / N, tm = (t0 + t1) / 2;
-    let u = (u0 + (tm / (2 * Math.PI)) * C - (a / (2 * Math.PI)) * C) % C; if (u < 0) u += C;
-    const p = P.find(q => u >= q.u0 && u < q.u0 + q.w) || P[0], du = (C / (2 * Math.PI)) * (Math.PI / N);
-    const X0 = 300 + R * Math.sin(t0), X1 = 300 + R * Math.sin(t1), lx = u - p.u0 - du / 2, nz = Math.cos(tm);
-    const iw = p.img.naturalWidth || p.img.width, ih = p.img.naturalHeight || p.img.height, sc = iw / p.w;
-    let sx = lx * sc; if (p.side === -1) sx = iw - (lx + du) * sc;
-    const sw = du * sc, ss = 1 + .035 * nz, dh = p.h * ss, dy = p.y - (dh - p.h) * .5;
-    const cx0 = Math.max(0, sx), cw = Math.min(iw, sx + sw) - cx0; if (cw <= 0) continue;
-    x.save();
-    if (p.side === -1) { x.translate(X0 + X1, 0); x.scale(-1, 1); }
-    x.drawImage(p.img, cx0, 0, cw, ih, X0 - .5, dy, X1 - X0 + 1, dh);
-    x.restore();
-    const k2 = .5 * (1 - nz) ** 1.4; if (k2 > .01) { x.save(); x.globalCompositeOperation = 'source-atop'; x.fillStyle = `rgba(0,0,0,${k2})`; x.fillRect(X0, 0, X1 - X0 + .5, 800); x.restore(); }
-  }
-  // near side-on, the real side profile takes over: it sits underneath at full strength while the wrapped faces fade off it
-  const ws = sideOk ? smooth(.88, .97, Math.abs(sn)) : 0;
-  if (ws > 0) { g.save(); g.translate(300, 0); if (sn < 0) g.scale(-1, 1); g.drawImage(side, -D / 2, sTop, D, sh); g.restore(); }
-  g.globalAlpha = 1 - ws; g.drawImage(o, 0, 0); g.globalAlpha = 1;
+  const cs = Math.cos(a), img = cs >= 0 ? SP.B : SP.F, w = jw * Math.abs(cs);
+  if (w < 1) return;
+  g.drawImage(img, 300 - w / 2, top, w, jh);
 }
 function spinLoop(t) {
   if (order.view !== 'spin' || !$('#sheet').classList.contains('on')) { SP.raf = 0; return; }
-  if (!SP.drag) { SP.v += (.011 - SP.v) * .03; SP.a += SP.v; }
+  if (!SP.drag) { SP.v += (.02 - SP.v) * .03; SP.a += SP.v; }
   spinPaint(); SP.raf = requestAnimationFrame(spinLoop);
 }
 const pvc = $('#pv');
@@ -522,7 +497,7 @@ pvc.addEventListener('pointerup', spinUp); pvc.addEventListener('pointercancel',
 function drawPreview(c = $('#pv'), num = order.number, name = ($('#nameSw').getAttribute('aria-pressed') === 'true' ? order.name : ''), front = order.front, tm = team) {
   if (c === $('#pv') && order.view === 'spin') {
     const jw = 455, jh = Math.round(455 * RATIO), mk = bk => { const o = document.createElement('canvas'); o.width = jw; o.height = jh; drawJersey(o.getContext('2d'), tm, { w: jw, h: jh, number: num, name: bk ? name : '', back: bk }); return o; };
-    SP.B = trim(mk(true)); SP.F = trim(mk(false)); if (!SP.raf) SP.raf = requestAnimationFrame(spinLoop); return;
+    SP.B = mk(true); SP.F = mk(false); if (!SP.raf) SP.raf = requestAnimationFrame(spinLoop); return;
   }
   const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
   const gr = g.createRadialGradient(300, 300, 20, 300, 340, 380); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 800);
@@ -539,7 +514,7 @@ function sum() {
 }
 function openSheet(n) {
   if (n != null && board[team + n]) { const nm = names[team + n]; toast(board[team + n] === 'sold' ? `#${n} is sold${nm ? ' to ' + nm : ''}. Pick another number.` : `#${n} is on hold. Pick another number.`); return; }
-  order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; setView('back');
+  order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; SP.a = 0; SP.v = .02; setView('spin');
   $('#sTitle').textContent = `${TEAMS[team].name} footy jumper`; $('#err2').textContent = '';
   setMode(); $('#sheet').classList.add('on');
 }
