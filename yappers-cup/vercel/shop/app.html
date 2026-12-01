@@ -309,7 +309,7 @@ function drawHanger(g, cx, top, w) {
 }
 
 /* ---------- locker room scene ---------- */
-const cv = $('#cv'), ctx = cv.getContext('2d');
+const cv = $('#cv'), ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
 const POSN = { FPL: 'Forward pocket', FF: 'Full forward', FPR: 'Forward pocket', HFFL: 'Half-forward flank', CHF: 'Centre half-forward', HFFR: 'Half-forward flank', WL: 'Wing', C: 'Centre', WR: 'Wing', RK: 'Ruck', RR: 'Ruck rover', R: 'Rover', HBFL: 'Half-back flank', CHB: 'Centre half-back', HBFR: 'Half-back flank', BPL: 'Back pocket', FB: 'Full back', BPR: 'Back pocket' };
 const posName = id => { if (!id) return ''; const c = id.split('-')[1] || ''; return POSN[c] || (/^I\d$/.test(c) ? 'Interchange' : c); };
 let POSS = {};
@@ -319,19 +319,21 @@ let W = 0, H = 0, DPR = 1, team = 'mudguts', board = {}, names = {}, sel = 0, po
 const cache = {};
 function jerseyImg(tm, n, state, lvl) {
   const k = tm + n + state + lvl; if (cache[k]) return cache[k];
-  const c = document.createElement('canvas'); c.width = 360; c.height = Math.round(360 * RATIO);
-  drawJersey(c.getContext('2d'), tm, { w: 360, h: c.height, number: n, name: state === 'sold' ? (names[tm + n] || '') : '', back: true, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
+  const R = lvl ? 360 : 640;   // the jumper in focus is drawn sharp; the bunched-up ones stay light
+  const c = document.createElement('canvas'); c.width = R; c.height = Math.round(R * RATIO);
+  drawJersey(c.getContext('2d'), tm, { w: R, h: c.height, number: n, name: state === 'sold' ? (names[tm + n] || '') : '', back: true, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
   return cache[k] = c;
 }
 function jerseyFront(tm, n, state, lvl) {
   const k = 'F' + tm + state + lvl; if (cache[k]) return cache[k];
-  const c = document.createElement('canvas'); c.width = 360; c.height = Math.round(360 * RATIO);
-  drawJersey(c.getContext('2d'), tm, { w: 360, h: c.height, number: n, back: false, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
+  const R = lvl ? 360 : 640;
+  const c = document.createElement('canvas'); c.width = R; c.height = Math.round(R * RATIO);
+  drawJersey(c.getContext('2d'), tm, { w: R, h: c.height, number: n, back: false, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
   return cache[k] = c;
 }
 let lastItems = [];
 function redrawAll() { for (const k in cache) delete cache[k]; drawPreview(); }
-function resize() { DPR = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; }
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; ctx.imageSmoothingQuality = 'high'; }
 addEventListener('resize', resize);
 
 function room(g, now) {
