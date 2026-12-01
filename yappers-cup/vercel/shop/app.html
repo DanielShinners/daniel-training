@@ -40,7 +40,7 @@ header img{height:28px;display:block}header .tag{font:400 15px var(--d);letter-s
 .bar .num{font:400 44px/1 var(--d)}.bar .meta{flex:1;min-width:0}.bar .meta b{display:block;font:400 18px/1.1 var(--d);text-transform:uppercase;letter-spacing:.03em}.bar .meta span{font-size:13px;line-height:1.35;color:var(--mute);display:block}
 @media(max-width:600px){.bar{flex-wrap:wrap;gap:8px 14px}.bar>div:last-child{width:100%;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;text-align:left!important}.bar>div:last-child br{display:none}.bar .num{font-size:38px}}
 .btn{background:var(--red);border:0;border-radius:12px;padding:14px 20px;font:400 19px/1 var(--d);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-.btn.ghost{background:transparent;border:1.5px solid var(--cream)}.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;border:1.5px solid var(--cream)}.btn:disabled{opacity:.45;cursor:default}.btn.soldPill,.btn.soldPill:disabled{opacity:1;border-radius:99px;padding:9px 22px;font-size:16px;background:#CD2A2D;box-shadow:0 0 0 1px rgba(255,240,215,.15)}
 .lucky{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:4px 0 0}
 /* sheet */
 #sheet{position:fixed;inset:0;z-index:20;display:none}#sheet.on{display:block}
@@ -293,12 +293,12 @@ function drawHanger(g, cx, top, w) {
 
 /* ---------- locker room scene ---------- */
 const cv = $('#cv'), ctx = cv.getContext('2d');
-let W = 0, H = 0, DPR = 1, team = 'mudguts', board = {}, sel = 0, pos = 0, vel = 0, target = 0, dragging = false, lastX = 0, lastT = 0, moved = 0, t0 = performance.now();
+let W = 0, H = 0, DPR = 1, team = 'mudguts', board = {}, names = {}, sel = 0, pos = 0, vel = 0, target = 0, dragging = false, lastX = 0, lastT = 0, moved = 0, t0 = performance.now();
 const cache = {};
 function jerseyImg(tm, n, state, lvl) {
   const k = tm + n + state + lvl; if (cache[k]) return cache[k];
   const c = document.createElement('canvas'); c.width = 360; c.height = Math.round(360 * RATIO);
-  drawJersey(c.getContext('2d'), tm, { w: 360, h: c.height, number: n, back: true, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
+  drawJersey(c.getContext('2d'), tm, { w: 360, h: c.height, number: n, name: state === 'sold' ? (names[tm + n] || '') : '', back: true, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
   return cache[k] = c;
 }
 function jerseyFront(tm, n, state, lvl) {
@@ -385,8 +385,11 @@ function frame(now) {
       g.drawImage(img, u0 * iw, 0, iw / N, ih, -pw / 2 + u0 * pw - .3, dy, pw / N + .6, dh);
     }
     if (st && it.ad < 1.5) { // tag
-      g.rotate(-.12); g.fillStyle = st === 'sold' ? '#CD2A2D' : '#d9a441'; const tw = w * .34, th = w * .12; g.fillRect(-tw / 2, w * .5, tw, th);
-      g.fillStyle = '#FFF0D7'; g.font = `${th * .62}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(st === 'sold' ? 'SOLD' : 'ON HOLD', 0, w * .5 + th / 2);
+      const lab = st === 'sold' ? 'SOLD' : 'ON HOLD', th = w * .1; g.font = `${th * .56}px ${FONT}`;
+      const tw = g.measureText(lab).width + th * 1.3, ty = w * .07 + h * .7;
+      g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = th * .4; g.shadowOffsetY = th * .12;
+      g.fillStyle = st === 'sold' ? '#CD2A2D' : '#d9a441'; g.beginPath(); g.roundRect(-tw / 2, ty, tw, th, th / 2); g.fill();
+      g.shadowColor = 'transparent'; g.fillStyle = '#FFF0D7'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lab, 0, ty + th * .54);
     }
     g.restore();
     lastItems.push({ i: it.i, x0: it.x - Math.max(pw, 14) / 2, x1: it.x + Math.max(pw, 14) / 2 });
@@ -414,8 +417,9 @@ $('#prevB').onclick = () => step(-1); $('#nextB').onclick = () => step(1);
 function updateBar() {
   const n = sel + 1, st = board[team + n];
   $('#barNum').textContent = n; $('#barT').textContent = `${TEAMS[team].name} #${n}`;
-  $('#barS').textContent = st === 'sold' ? 'Sold. Pick another, or take a random number.' : st === 'held' ? 'On hold. Someone is checking out.' : 'Available · $150 to lock in this number';
-  $('#custom').disabled = !!st; $('#custom').textContent = st ? 'Taken' : `Lock in #${n}`;
+  const nm = names[team + n];
+  $('#barS').textContent = st === 'sold' ? (nm ? `Sold · ${nm} on the back. Pick another number.` : 'Sold. Pick another number.') : st === 'held' ? 'On hold. Someone is checking out.' : 'Available · $150 to lock in this number';
+  $('#custom').disabled = !!st; $('#custom').textContent = st === 'sold' ? 'Sold' : st ? 'On hold' : `Lock in #${n}`; $('#custom').classList.toggle('soldPill', !!st);
   const left = Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !board[team + n]).length;
   $('#lucky').textContent = left ? `or a random number for $100 · ${left} left` : 'Sold out';
   $('#lucky').disabled = !left;
@@ -477,6 +481,7 @@ function sum() {
   $('#pay').textContent = `Pay $${p} · Checkout`;
 }
 function openSheet(n) {
+  if (n != null && board[team + n]) { const nm = names[team + n]; toast(board[team + n] === 'sold' ? `#${n} is sold${nm ? ' to ' + nm : ''}. Pick another number.` : `#${n} is on hold. Pick another number.`); return; }
   order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; setView(false);
   $('#sTitle').textContent = `${TEAMS[team].name} footy jumper`; $('#err2').textContent = '';
   setMode(); $('#sheet').classList.add('on');
@@ -505,7 +510,7 @@ $('#pay').onclick = async () => {
 
 /* ---------- data ---------- */
 async function loadBoard() {
-  try { const rows = await rpc('yc_jersey_board'); board = {}; (rows || []).forEach(r => board[r.team + r.number] = r.state); for (const k in cache) delete cache[k]; updateBar(); if ($('#sheet').classList.contains('on')) renderNums(); } catch (e) {}
+  try { const rows = await rpc('yc_jersey_board'); board = {}; names = {}; (rows || []).forEach(r => { board[r.team + r.number] = r.state; if (r.back_name) names[r.team + r.number] = r.back_name; }); for (const k in cache) delete cache[k]; updateBar(); if ($('#sheet').classList.contains('on')) renderNums(); } catch (e) {}
 }
 async function afterReturn() {
   const q = new URLSearchParams(location.search), s = q.get('paid');
