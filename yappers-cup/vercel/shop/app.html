@@ -138,6 +138,7 @@ const JA = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@d59d1d5df
 const JIMG = {}; let jReady = 0;
 ['mudguts-back', 'pissants-back', 'mudguts-front', 'pissants-front', 'mudguts-back-shade', 'pissants-back-shade'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { if (++jReady === 6) redrawAll(); }; i.src = JA + n + '.webp'; JIMG[n] = i; });
 const RATIO = 900 / 590;
+const LK = {}; ['mudguts', 'pissants'].forEach(t => { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@1fcce3c9027abaec267eeabf58119602ba618884/yappers-cup/assets/lockers/lockers-' + t + '.jpg'; LK[t] = i; });
 function drawJerseyPhoto(g, team, o) {
   const w = o.w, h = o.h, base = JIMG[team + (o.back ? '-back' : '-front')];
   g.drawImage(base, 0, 0, w, h);
@@ -261,6 +262,19 @@ addEventListener('resize', resize);
 function room(g, now) {
   // back wall
   let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#141a14'); gr.addColorStop(.75, '#0e130f'); gr.addColorStop(1, '#090c0a'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const bgi = LK[team];
+  if (bgi && bgi.complete && bgi.naturalWidth) {
+    // photo lockers, tiled and scrolling a little slower than the rack
+    const sc = H * 1.02 / bgi.naturalHeight, tw = bgi.naturalWidth * sc, th = bgi.naturalHeight * sc;
+    let ox = ((-pos * 26) % tw + tw) % tw - tw;
+    for (let x = ox; x < W; x += tw) g.drawImage(bgi, x, H - th, tw + .5, th);
+    g.fillStyle = 'rgba(8,10,8,.42)'; g.fillRect(0, 0, W, H);
+    gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(8,10,8,.75)'); gr.addColorStop(.3, 'rgba(8,10,8,0)'); gr.addColorStop(.8, 'rgba(8,10,8,0)'); gr.addColorStop(1, 'rgba(8,10,8,.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    gr = g.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .2, W / 2, H * .45, Math.max(W, H) * .75); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    for (const x of [.2, .5, .8]) { gr = g.createRadialGradient(W * x, 0, 0, W * x, H * .25, H * .7); gr.addColorStop(0, 'rgba(255,220,170,.16)'); gr.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+    const by = H * .93; gr = g.createLinearGradient(0, by - 10, 0, by + 10); gr.addColorStop(0, '#a87442'); gr.addColorStop(1, '#5c3a1b'); g.fillStyle = gr; g.fillRect(W * .04, by - 10, W * .92, 18);
+    g.fillStyle = '#2a1a0c'; g.fillRect(W * .1, by + 8, 10, H - by); g.fillRect(W * .9 - 10, by + 8, 10, H - by);
+  } else {
   // lockers
   const lw = Math.max(70, Math.min(110, W / 9)), top = H * .06, bot = H * .86, off = ((-pos * 18) % lw + lw) % lw;
   for (let x = -lw + off; x < W + lw; x += lw) {
@@ -278,6 +292,7 @@ function room(g, now) {
   g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, bot, W, 6);
   const by = H * .93; gr = g.createLinearGradient(0, by - 10, 0, by + 10); gr.addColorStop(0, '#a87442'); gr.addColorStop(1, '#5c3a1b'); g.fillStyle = gr; g.fillRect(W * .04, by - 10, W * .92, 18);
   g.fillStyle = '#2a1a0c'; g.fillRect(W * .1, by + 8, 10, H - by); g.fillRect(W * .9 - 10, by + 8, 10, H - by);
+  }
   // rail
   const ry = H * .13; gr = g.createLinearGradient(0, ry - 4, 0, ry + 6); gr.addColorStop(0, '#f2f2f2'); gr.addColorStop(.5, '#8b8f91'); gr.addColorStop(1, '#3d4144'); g.fillStyle = gr; g.fillRect(0, ry - 4, W, 9);
   return ry;
