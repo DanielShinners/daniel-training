@@ -98,9 +98,9 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
       <div class="grp"><div class="l">Your number</div>
         <button class="opt" id="optPick"><span class="r"></span><div><b id="pickT">Lock in #7</b><span>Any number from 0 to 99, e.g. 69</span></div><span class="p">+$50</span></button>
         <div id="pickBox"><div class="nums" id="nums"></div><div class="cust"><span>Or any number</span><input id="cn" type="tel" inputmode="numeric" maxlength="2" placeholder="0–99" autocomplete="off"><em id="cnMsg"></em></div></div>
-        <button class="opt" id="optRand"><span class="r"></span><div><b>Luck of the draw</b><span>We'll hand you a number from what's left</span></div><span class="p">Included</span></button>
+        <button class="opt" id="optRand"><span class="r"></span><div><b>Luck of the draw</b><span>A random number from 1 to 24. No customising.</span></div><span class="p">Included</span></button>
       </div>
-      <div class="grp"><div class="l"><span>Name on the back</span><span>+$25</span></div>
+      <div class="grp" id="nameGrp"><div class="l"><span>Name on the back</span><span>+$25</span></div>
         <div class="tog"><button class="sw" id="nameSw" aria-pressed="false" aria-label="Add a name"></button><span style="font-size:14px;color:var(--mute)">Add a name above the number</span></div>
         <input id="bn" type="text" maxlength="12" placeholder="Up to 12 letters" hidden autocomplete="off">
       </div>
@@ -383,7 +383,10 @@ function setMode() {
   const pick = order.pick;
   $('#optPick').setAttribute('aria-pressed', String(pick)); $('#optRand').setAttribute('aria-pressed', String(!pick));
   $('#pickT').textContent = pick && order.number != null ? `Lock in #${order.number}` : 'Pick your number';
-  $('#pickBox').style.display = pick ? 'block' : 'none'; renderNums(); drawPreview(); sum();
+  $('#pickBox').style.display = pick ? 'block' : 'none';
+  // luck of the draw is the plain jersey: no name on the back
+  $('#nameGrp').style.display = pick ? '' : 'none';
+  if (!pick && $('#nameSw').getAttribute('aria-pressed') === 'true') { $('#nameSw').setAttribute('aria-pressed', 'false'); $('#bn').hidden = true; $('#bn').value = ''; order.name = ''; } renderNums(); drawPreview(); sum();
 }
 $('#optPick').onclick = () => { order.pick = true; if (order.number == null) { const free = Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !board[team + n]); order.number = free.includes(sel + 1) ? sel + 1 : free[0] ?? null; } setMode(); };
 $('#optRand').onclick = () => { order.pick = false; order.number = null; $('#cn').value = ''; $('#cnMsg').textContent = ''; setMode(); };
