@@ -64,7 +64,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
 <body>
 <div id="gate">
   <form class="box" id="gateForm" autocomplete="off">
-    <img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
+    <img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
     <h1>The locker room</h1>
     <p>Jersey pre-sale. Members only for now.</p>
     <input id="pass" maxlength="12" placeholder="•••" aria-label="Passcode" autocapitalize="characters">
@@ -74,10 +74,10 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
 </div>
 
 <div id="app" hidden>
-  <header><a href="/"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/lockup-small.webp" alt="Yappers Cup"></a><span class="tag">Jersey pre-sale</span></header>
+  <header><a href="/"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/lockup-small.webp" alt="Yappers Cup"></a><span class="tag">Jersey pre-sale</span></header>
   <div class="teams">
-    <button data-team="mudguts" aria-pressed="true"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</button>
-    <button data-team="pissants" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</button>
+    <button data-team="mudguts" aria-pressed="true"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</button>
+    <button data-team="pissants" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</button>
   </div>
   <div id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Drag the rack · Tap a jersey</div>
     <button class="arrow l" id="prevB" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow r" id="nextB" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -119,7 +119,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
 
 <script>
 const SB = 'https://dsbfhvmcxafqeawwgcrf.supabase.co', KEY = 'sb_publishable_dy0wvwCT1tU3OlyepK5I0w_jknlpVB2';
-const A = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/';
+const A = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/';
 const $ = s => document.querySelector(s);
 const rpc = (fn, body) => fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then(r => r.json());
 const shop = body => fetch(SB + '/functions/v1/yc-shop', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
