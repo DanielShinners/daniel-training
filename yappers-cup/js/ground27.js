@@ -623,8 +623,8 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     const other = id === 'mudguts' ? 'pissants' : 'mudguts';
     const crest = $('.yg-crest'); crest.src = T.shield; crest.alt = T.name; crest.hidden = false; crest.classList.remove('in'); void crest.offsetWidth; crest.classList.add('in');
     $('.yg-team').innerHTML = `<img src="${T.shield}" alt="">${T.name}<em>Switch to ${TEAMS[other].name}</em>`;
-    setHead(`${y27 ? 'Yappers Cup 2027 · ' : ''}${T.name} · ${POSITIONS.filter(p => p.team === id && p.state === 'free').length} spots left`, y27 ? 'Reserve your position' : 'Pick your position', y27 ? `Your footy jumper comes with a spot in next year's Yappers Cup. Tap a guernsey to make it yours.` : 'Tap a guernsey on the ground. Drag to look around.');
-    if (y27) $('.yg-team').hidden = true;
+    setHead(`${y27 ? 'Yappers Cup 2027 · ' : ''}${T.name} · ${POSITIONS.filter(p => p.team === id && p.state === 'free').length} spots left`, y27 ? (y27.jersey ? 'Reserve your position' : '2027 lineups') : 'Pick your position', y27 ? (y27.jersey ? `Your footy jumper comes with a spot in next year's Yappers Cup. Tap a guernsey to make it yours.` : 'Who\'s in so far. Tap an open guernsey to see how to claim it.') : 'Tap a guernsey on the ground. Drag to look around.');
+    if (y27 && y27.jersey) $('.yg-team').hidden = true;
     placeTools();
     fly({ tx: 0, tz: 0, d: fitD() * 0.92, pitch: 1.08, yaw: homeYaw() }, 1500);
   }
@@ -658,6 +658,14 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
       showSheet(`<p class="yg-sk">${TEAMS[p.team].name} · ${esc(line)}</p>${p.photo ? `<img class="yg-face" src="${esc(p.photo)}" alt="${esc(p.who)}">` : ''}<h3>${esc(p.label)}</h3>
         <p class="yg-note">${p.state === 'taken' ? `<b>${esc(p.who)}</b> has this spot ${y27 ? 'reserved for 2027' : 'locked in'}.` : `This spot is reserved for <b>${esc(p.who)}</b> while they finish paying.`} Pick another guernsey.</p>
         <div class="yg-btns"><button type="button" class="yg-btn ghost" data-a="field">Back to the ground</button></div>`);
+      return;
+    }
+    if (y27 && !y27.jersey) {
+      showSheet(`<p class="yg-sk">Yappers Cup 2027 · ${TEAMS[p.team].name} · ${esc(line)}</p><h3>${esc(p.label)}</h3>
+        <p class="yg-blurb">${esc(blurbFor(p.code))}</p>
+        <div class="yg-price"><b>Open</b><span>for Yappers Cup 2027</span></div>
+        <ol class="yg-steps"><li><b>Buy a ${TEAMS[p.team].name} footy jumper</b> in the locker room. Every jumper comes with a spot in 2027.</li><li><b>Confirm your position</b> straight after you pay. Pick ${esc(p.label.toLowerCase())} if it's still open.</li><li><b>Your name goes on the 2027 team sheet.</b></li></ol>
+        <div class="yg-btns"><button type="button" class="yg-btn" data-a="shop27" data-team="${p.team}">Shop now</button><button type="button" class="yg-btn ghost" data-a="field">Back</button></div>`);
       return;
     }
     if (y27) {
@@ -786,12 +794,13 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     if (b.dataset.pos) { const p = POSITIONS.find(q => q.id === b.dataset.pos); if (p && p.state === 'free') { select(p); } return; }
     const a = b.dataset.a;
     if (a === 'close') close();
-    else if (a === 'switch') { if (y27) return; if (curTeam === 'both') teamPicker(); else chooseTeam(curTeam === 'mudguts' ? 'pissants' : 'mudguts'); }
+    else if (a === 'switch') { if (y27 && y27.jersey) return; if (curTeam === 'both') teamPicker(); else chooseTeam(curTeam === 'mudguts' ? 'pissants' : 'mudguts'); }
     else if (a === 'matchups' || a === 'mu-back') { if (a === 'mu-back') { hideSheet(); return; } showMatchups(); }
     else if (a === 'list') listView();
     else if (a === 'field') backToField();
     else if (a === 'claim' && picked) claimForm(picked);
     else if (a === 'claim27' && picked && y27) claim27(picked, b);
+    else if (a === 'shop27' && y27) { const t = b.dataset.team; close(); if (y27.onShop) y27.onShop(t); }
     else if (a === 'back' && picked) select(picked);
   });
   const onKey = e => { if (e.key === 'Escape') { if (!sheet.hidden && mode !== 'team') backToField(); else close(); } };
