@@ -127,7 +127,7 @@ function profile() {
 const TOWER_TH = [0.55, Math.PI / 2, Math.PI - 0.55, Math.PI + 0.55, Math.PI * 1.5, Math.PI * 2 - 0.55];
 
 export async function openGround({ team, onClose, y27 = null } = {}) {
-  const PL = p => y27 ? 'From $100' : money(PRICE[p.tier]);
+  const PL = p => y27 ? 'Available' : money(PRICE[p.tier]);
   try { await Promise.all([document.fonts.load('40px Anton'), document.fonts.load('600 14px Archivo')]); } catch (e) {}
   const img = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   const [badge] = await Promise.all([img(ASSET('assets/badge-cream.webp'))]);
@@ -492,7 +492,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
       }
       else if (p.state === 'taken') pill(c, cx, top - 9, p.who, '#FFF0D7', '#101611', clamp(hh * 0.2, 10, 15));
       else if (p.state === 'held') pill(c, cx, top - 9, 'RESERVED', 'rgba(16,22,17,.85)', 'rgba(255,240,215,.8)', clamp(hh * 0.18, 9, 13));
-      else if (sel || hov || h > 44) pill(c, cx, top - 9, PL(p), 'rgba(16,22,17,.85)', '#FFF0D7', clamp(hh * 0.18, 9, 13));
+      else if (sel || hov || h > 44) pill(c, cx, top - 9, 'AVAILABLE', 'rgba(16,22,17,.85)', '#7fd99a', clamp(hh * 0.18, 9, 13));
       hits.push({ p, x0: cx - hh * 0.4, x1: cx + hh * 0.4, y0: top - 16, y1: s[1] + (both ? 24 : 4) });
     }
     placeLabels(c, labels, boxes);
