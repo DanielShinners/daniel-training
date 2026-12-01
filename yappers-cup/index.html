@@ -163,6 +163,14 @@
   .msg{display:none;margin-top:14px;padding:12px 14px;border-radius:6px;font-weight:600}
   .msg.err{display:block;background:#fbe0dd;color:#8f1a20}
   .done{display:none;text-align:center;padding:24px 6px}
+  .result-26{margin-top:18px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.result-26 b{color:var(--cream,#FFF0D7);font-weight:800}
+  .steps27{list-style:none;counter-reset:s;margin:26px 0 0;padding:0;display:grid;gap:14px;max-width:520px}
+  .steps27 li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;border:1px solid rgba(255,240,215,.18);border-radius:10px;background:rgba(16,22,17,.45)}
+  .steps27 li::before{content:counter(s);position:absolute;left:16px;top:12px;font-family:var(--display);font-size:30px;line-height:1;color:var(--red,#CD2A2D)}
+  .steps27 b{display:block;font-family:var(--display);font-weight:400;font-size:22px;text-transform:uppercase}.steps27 span{color:var(--muted);font-size:15px}
+  .archive{padding:70px 0;text-align:center;border-top:1px solid rgba(255,240,215,.12)}.archive h2{margin-top:6px}
+  .arc-score{font-size:18px;color:var(--muted);margin:10px 0 24px}.arc-score b{color:inherit;font-weight:800}
+  .arc-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .waitlist{margin-top:26px;max-width:520px}
   .waitlist.sent > :not(.done){display:none}
   .waitlist.sent .done{display:block}
@@ -349,7 +357,7 @@
       <a href="#faq">FAQs</a>
       <a href="https://au.movember.com/events/view/id/kNxN" target="_blank" rel="noopener">Donate</a>
       <a class="ig-icon" href="https://www.instagram.com/yappers_cup" target="_blank" rel="noopener" aria-label="Yappers Cup on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-      <a class="btn" href="#take-the-field">Join the waitlist</a>
+      <a class="btn" href="/shop/">Get your 2027 spot</a>
     </div>
   </div>
 </nav>
@@ -359,16 +367,11 @@
     <h1><img src="assets/wordmark-cream.webp" alt="Yappers Cup"></h1>
     <div class="tagline">Kicking goals for men's health</div>
     <div class="sub"><a class="crest-link" href="#ground" data-ground data-team="mudguts" aria-label="See the Mudguts team sheet"><img src="assets/shield-mudguts.webp" alt="Mudguts"></a><span class="vs">vs</span><a class="crest-link" href="#ground" data-ground data-team="pissants" aria-label="See the Pissants team sheet"><img src="assets/shield-pissants.webp" alt="Pissants"></a></div>
-    <div class="date">Sunday 29 November 2026 · 1pm bounce</div>
-<div class="venue"><a href="https://www.google.com/maps/search/?api=1&amp;query=Gosch%27s+Paddock+Richmond+VIC" target="_blank" rel="noopener">Gosch's Paddock, Richmond</a><span>Arrive by 12:30pm</span></div>
-    <div class="countdown" id="countdown" aria-label="Countdown to match day">
-      <div><b id="cd-d">–</b><span>Days</span></div>
-      <div><b id="cd-h">–</b><span>Hrs</span></div>
-      <div><b id="cd-m">–</b><span>Mins</span></div>
-    </div>
+    <div class="date">Yappers Cup 2027 · Spots open now</div>
+<div class="result-26">2026 result <b>Mudguts 10.8 (68)</b> def. <b>Pissants 8.14 (62)</b></div>
     <div class="ctas">
-      <a class="btn" href="#take-the-field">Sign up to join the waitlist</a>
-      <a class="btn ghost" href="https://au.movember.com/events/view/id/kNxN" target="_blank" rel="noopener">Donate to Movember</a>
+      <a class="btn" href="/shop/">Lock in your 2027 spot</a>
+      <a class="btn ghost" href="#archive">2026 match-ups</a>
     </div>
     <div class="movember"><span>Proudly supporting</span><img class="mo" src="assets/movember-white.png" alt="Movember"></div>
   </div>
@@ -381,28 +384,34 @@
 <section class="field-cta grain" id="take-the-field">
   <div class="wrap fc-grid">
     <div>
-      <div class="eyebrow">Sunday 29 November 2026 · Teams are full</div>
-      <h2>Join the waitlist</h2>
-      <p class="intro">All 48 spots are taken. Leave your details and we'll call or text you if a spot opens up before Sunday 29 November.</p>
-      <form id="waitlist" class="waitlist" novalidate>
-        <div class="field"><label for="wl-name">Name</label><input type="text" id="wl-name" name="name" autocomplete="name" required maxlength="120"></div>
-        <div class="field"><label for="wl-mobile">Mobile</label><input type="tel" id="wl-mobile" name="mobile" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="04xx xxx xxx"></div>
-        <div class="field"><label for="wl-email">Email</label><input type="email" id="wl-email" name="email" autocomplete="email" required maxlength="200" placeholder="you@example.com"></div>
-        <button class="btn" type="submit">Sign up to join the waitlist</button>
-        <div class="msg" role="alert"></div>
-        <p class="note">We'll only use your details to contact you about a spot at the Yappers Cup.</p>
-        <div class="done" aria-live="polite">
-          <img loading="lazy" decoding="async" src="assets/monogram-red.webp" alt="">
-          <h3>You're on the waitlist</h3>
-          <p class="wl-done-text">We'll be in touch if a spot opens up.</p>
-          <p style="margin-top:22px"><a class="btn" href="https://au.movember.com/events/view/id/kNxN" target="_blank" rel="noopener">Chip in for Movember</a></p>
-        </div>
-      </form>
+      <div class="eyebrow">Yappers Cup 2027 · Spots open now</div>
+      <h2>Get your spot for 2027</h2>
+      <p class="intro">Every spot in next year's Yappers Cup comes with your own footy jumper. Two steps and you're on the team sheet.</p>
+      <ol class="steps27">
+        <li><b>Grab a footy jumper</b><span>Head into the locker room, pick Mudguts or Pissants, choose your number and put a name on the back.</span></li>
+        <li><b>Pick your 2027 position</b><span>Straight after you pay, choose where you'll line up on the ground. Your name goes on the 2027 team sheet.</span></li>
+      </ol>
+      <p style="margin-top:26px"><a class="btn" href="/shop/">Enter the locker room</a></p>
+      <p class="note">Already got a footy jumper? Use the "Pick your 2027 position" button in your confirmation email.</p>
     </div>
-    <a class="fc-preview" href="#ground" data-ground aria-label="See the team sheet on the ground">
+    <a class="fc-preview" href="/shop/" aria-label="Enter the locker room to get your footy jumper">
       <img loading="lazy" decoding="async" src="assets/ground-preview.webp" alt="The Yappers Cup ground: a stadium under lights with each position marked on the field">
-      <span class="fc-play">See the team sheet</span>
+      <span class="fc-play">Enter the locker room</span>
     </a>
+  </div>
+</section>
+
+<section class="archive" id="archive">
+  <div class="wrap">
+    <div class="eyebrow">Archive · Sunday 29 November 2026 · Gosch's Paddock</div>
+    <h2>Yappers Cup 2026</h2>
+    <p class="arc-score"><b>Mudguts 10.8 (68)</b> def. <b>Pissants 8.14 (62)</b></p>
+    <div class="arc-btns">
+      <a class="btn" href="#matchups" data-matchups>Relive the match-ups</a>
+      <a class="btn ghost" href="#ground" data-ground data-team="mudguts">Mudguts team sheet</a>
+      <a class="btn ghost" href="#ground" data-ground data-team="pissants">Pissants team sheet</a>
+      <a class="btn ghost" href="https://samuelkennycreative.pixieset.com/yapperscup/" target="_blank" rel="noopener">Game-day photos</a>
+    </div>
   </div>
 </section>
 
@@ -444,8 +453,8 @@
       <details><summary>Where do I park?</summary><div class="faq-a"><p>Park around the Tan and walk across the river to the paddock, or find a spot on the streets around Richmond.</p><p>Public transport works too: <strong>Tram 70</strong> from Flinders Street or Richmond stations stops at AAMI Park on Olympic Boulevard, or catch the <strong>train</strong> to Richmond Station and walk.</p></div></details>
       <details><summary>What should I bring?</summary><div class="faq-a"><ul><li>Footy boots or runners</li><li>A black top</li><li>A mouthguard (optional)</li><li>BYO drink bottle</li></ul><p>We'll likely head to the pub for a beer after the game.</p></div></details>
       <details><summary>What are the rules?</summary><div class="faq-a"><ul><li>Mudguts v Pissants, 24 players per side with rolling interchange.</li><li>Two 20-minute halves.</li><li>Play it like a training practice match. It's not touch footy, but we're all mates and nobody wants an injury.</li><li>No hard sling tackles.</li><li>No boundary umpires.</li><li>Lasso rule applies for the whole ground.</li><li>No arguing with the umpires.</li><li>No dickheads.</li></ul></div></details>
-      <details><summary>Who can play?</summary><div class="faq-a"><ul><li>18+ only.</li><li>All abilities welcome.</li><li>All players must sign up and pick a position on this site.</li><li>Every player plays at their own risk. See the <a href="terms.html">terms and conditions</a>.</li></ul></div></details>
-      <details><summary>How much does it cost?</summary><div class="faq-a"><p>Every position is $25. Pick your team and position on this site and pay securely by card, Apple Pay or Google Pay. Your name goes straight on the team sheet, and all proceeds go to Movember.</p></div></details>
+      <details><summary>Who can play?</summary><div class="faq-a"><ul><li>18+ only.</li><li>All abilities welcome.</li><li>All players need a footy jumper from the locker room, then pick a position on this site.</li><li>Every player plays at their own risk. See the <a href="terms.html">terms and conditions</a>.</li></ul></div></details>
+      <details><summary>How much does it cost?</summary><div class="faq-a"><p>Your spot comes with a footy jumper: $100 for a random number from 1 to 24, +$50 to pick your own number (0 to 99) and +$25 to put a name on the back. Pay securely by card, Apple Pay or Google Pay, then pick your 2027 position.</p></div></details>
       <details><summary>Can people come and watch?</summary><div class="faq-a"><p>Yes, and please do. Supporters are free. Bring a chair or a rug and cheer from the boundary, and leave your details in the supporters form so we can keep you posted.</p></div></details>
       <details><summary>What if it rains?</summary><div class="faq-a"><p>We play through the rain.</p></div></details>
     </div>
@@ -457,7 +466,7 @@
     <div>
       <div class="eyebrow">Not pulling on the boots?</div>
       <h2>Supporters &amp; partners</h2>
-      <p class="intro">Sunday 29 November at Gosch's Paddock, Richmond. Bounce at 1pm, so get there by 12:30pm. Coming down to cheer, or want your brand to be part of the day — prizes, refreshments, content and activations? Leave your details and we'll be in touch.</p>
+      <p class="intro">Yappers Cup 2027, date to be announced. Coming down to cheer, or want your brand to be part of the day — prizes, refreshments, content and activations? Leave your details and we'll be in touch.</p>
     </div>
 
     <form id="signup-form" data-role="supporter" novalidate>
@@ -485,7 +494,7 @@
       <div class="done" aria-live="polite">
         <img loading="lazy" decoding="async" id="done-img" src="assets/monogram-red.webp" alt="">
         <h3>You're in!</h3>
-        <p id="done-text">Thanks — we'll be in touch before Sunday 29 November.</p>
+        <p id="done-text">Thanks — we'll be in touch about Yappers Cup 2027.</p>
         <p style="margin-top:22px"><a class="btn" href="https://au.movember.com/events/view/id/kNxN" target="_blank" rel="noopener">Chip in for Movember</a></p>
       </div>
     </form>
@@ -530,6 +539,7 @@
   document.addEventListener('click', e => { const a = e.target.closest('[data-ground]'); if (!a) return; e.preventDefault(); history.replaceState(null,'','#ground'); enter(a.dataset.team); });
   if (location.hash === '#ground') enter();
   if (location.hash === '#matchups') enter('both');
+  document.addEventListener('click', e => { if (!e.target.closest('[data-matchups]')) return; e.preventDefault(); history.replaceState(null,'','#matchups'); enter('both'); });
   import('./js/footy.js').then(m => m.startFooty()).catch(() => {});
   {
     const sec = document.getElementById('kick');
@@ -561,7 +571,7 @@
   // ---- Countdown ----
   function tick(){
     const ms = MATCH_DAY - new Date();
-    const el = document.getElementById("countdown");
+    const el = document.getElementById("countdown"); if (!el) return;
     if (ms <= 0){ el.innerHTML = '<div><b>Match day</b><span>See you there</span></div>'; return; }
     document.getElementById("cd-d").textContent = Math.floor(ms/864e5);
     document.getElementById("cd-h").textContent = Math.floor(ms%864e5/36e5);
@@ -620,7 +630,7 @@
 
   // ---- Waitlist (teams are full) ----
   const wl = document.getElementById("waitlist");
-  wl.addEventListener("submit", async e => {
+  if (wl) wl.addEventListener("submit", async e => {
     e.preventDefault();
     const m = wl.querySelector(".msg"), b = wl.querySelector("[type=submit]");
     const bad = t => { m.textContent = t; m.className = "msg err"; };

@@ -583,11 +583,11 @@ export async function openGround({ team, onClose } = {}) {
     } catch (e) { console.warn('yc board', e); }
     drawBoard(); dirty = true; setStats(); if (mode === 'list') listView();
     if (mode === 'team') for (const el of root.querySelectorAll('.yg-tm[data-team]')) { const id = el.dataset.team, f = el.querySelector('.f'); if (f) f.textContent = `${POSITIONS.filter(p => p.team === id && p.state === 'free').length} spots left`; }
-    if (mode === 'field' && curTeam && curTeam !== 'both') $('.yg-k').textContent = `${TEAMS[curTeam].name} · ${POSITIONS.filter(p => p.team === curTeam && p.state === 'free').length} spots left`;
+    if (mode === 'field' && curTeam && curTeam !== 'both') $('.yg-k').textContent = `2026 · ${TEAMS[curTeam].name}`;
   }
   function setStats() {
     const n = POSITIONS.filter(p => p.state !== 'free').length;
-    $('.yg-stats').innerHTML = `<b>${n}</b> of ${POSITIONS.length} positions filled${stats ? ` · <b>${money(stats.pledged)}</b> pledged for Movember` : ''}`;
+    $('.yg-stats').innerHTML = `<b>${n}</b> of ${POSITIONS.length} positions filled in 2026${stats ? ` · <b>${money(stats.pledged)}</b> pledged for Movember` : ''}`;
   }
   setStats(); load(); const poll = setInterval(load, 30000);
 
@@ -622,7 +622,7 @@ export async function openGround({ team, onClose } = {}) {
     const other = id === 'mudguts' ? 'pissants' : 'mudguts';
     const crest = $('.yg-crest'); crest.src = T.shield; crest.alt = T.name; crest.hidden = false; crest.classList.remove('in'); void crest.offsetWidth; crest.classList.add('in');
     $('.yg-team').innerHTML = `<img src="${T.shield}" alt="">${T.name}<em>Switch to ${TEAMS[other].name}</em>`;
-    setHead(`${T.name} · ${POSITIONS.filter(p => p.team === id && p.state === 'free').length} spots left`, 'Pick your position', 'Tap a guernsey on the ground. Drag to look around.');
+    setHead(`2026 · ${T.name}`, '2026 team sheet', 'Who played where at the 2026 Yappers Cup. Want a spot in 2027? Grab a footy jumper in the locker room.');
     placeTools();
     fly({ tx: 0, tz: 0, d: fitD() * 0.92, pitch: 1.08, yaw: homeYaw() }, 1500);
   }
@@ -660,9 +660,9 @@ export async function openGround({ team, onClose } = {}) {
     }
     showSheet(`<p class="yg-sk">${TEAMS[p.team].name} · ${esc(line)}</p><h3>${esc(p.label)}</h3>
       <p class="yg-blurb">${esc(blurbFor(p.code))}</p>
-      <div class="yg-price"><b>${money(s)}</b><span>same for every position · all proceeds go to Movember</span></div>
-      <ol class="yg-steps"><li><b>Add your details</b> and accept the terms.</li><li><b>Pay securely</b> by card, Apple Pay or Google Pay.</li><li><b>Your name goes straight on the team sheet.</b></li></ol>
-      <div class="yg-btns"><button type="button" class="yg-btn" data-a="claim">Claim ${esc(p.label.toLowerCase())}</button><button type="button" class="yg-btn ghost" data-a="field">Back</button></div>`);
+      <div class="yg-price"><b>2027</b><span>spots come with a footy jumper</span></div>
+      <ol class="yg-steps"><li><b>Grab a footy jumper</b> in the locker room.</li><li><b>Pick your 2027 position</b> straight after.</li><li><b>Your name goes on next year's team sheet.</b></li></ol>
+      <div class="yg-btns"><button type="button" class="yg-btn" data-a="claim">Get a footy jumper for 2027</button><button type="button" class="yg-btn ghost" data-a="field">Back</button></div>`);
   }
   function claimForm(p) {
     const min = PRICE[p.tier], opts = [min, min * 2, min * 4];
@@ -771,7 +771,7 @@ export async function openGround({ team, onClose } = {}) {
     else if (a === 'matchups' || a === 'mu-back') { if (a === 'mu-back') { hideSheet(); return; } showMatchups(); }
     else if (a === 'list') listView();
     else if (a === 'field') backToField();
-    else if (a === 'claim' && picked) claimForm(picked);
+    else if (a === 'claim' && picked) location.href = '/shop/';
     else if (a === 'back' && picked) select(picked);
   });
   const onKey = e => { if (e.key === 'Escape') { if (!sheet.hidden && mode !== 'team') backToField(); else close(); } };
