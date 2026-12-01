@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Locker Room · Jersey pre-sale · Yappers Cup</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0f0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0f0c;--ink2:#131a14;--card:#18221a;--line:#2b3a2e;--cream:#FFF0D7;--mute:rgba(255,240,215,.62);--red:#CD2A2D;--d:Anton,Impact,'Arial Narrow Bold',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.d{font-family:var(--d);text-transform:uppercase;letter-spacing:.02em;font-weight:400}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#24301f 0%,#0b0f0c 70%);padding:24px}
+#gate .box{width:min(360px,100%);text-align:center}#gate img{width:220px;max-width:70%;margin-bottom:18px}
+#gate h1{font:400 44px/1 var(--d);text-transform:uppercase;margin:0 0 6px}#gate p{color:var(--mute);margin:0 0 22px}
+#gate input{width:100%;text-align:center;font:400 34px/1 var(--d);letter-spacing:.3em;text-transform:uppercase;background:#0e1510;border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:14px;outline:none}
+#gate input:focus{border-color:var(--cream)}#gate button{margin-top:12px;width:100%;background:var(--red);border:0;border-radius:14px;padding:15px;font:400 22px var(--d);text-transform:uppercase;letter-spacing:.04em}
+#gate .err{color:#ff9b85;min-height:1.5em;margin-top:10px}.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* layout */
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));z-index:5}
+header img{height:28px;display:block}header .tag{font:400 15px var(--d);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.teams{display:flex;gap:8px;justify-content:center;padding:0 18px 6px;z-index:5}
+.teams button{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:6px 16px 6px 8px;font:400 18px var(--d);text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.teams button img{width:28px}.teams button[aria-pressed=true]{background:var(--cream);color:#101611;border-color:var(--cream)}
+#stage{flex:1;position:relative;min-height:0}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#cv.drag{cursor:grabbing}
+.hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);font:800 11px Archivo,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.arrow{position:absolute;top:44%;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,240,215,.25);background:rgba(11,15,12,.55);font:400 22px var(--d);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.arrow.l{left:12px}.arrow.r{right:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;padding-bottom:max(14px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(11,15,12,1),rgba(11,15,12,.85));border-top:1px solid var(--line);z-index:5}
+.bar .num{font:400 44px/1 var(--d)}.bar .meta{flex:1;min-width:0}.bar .meta b{display:block;font:400 18px/1.1 var(--d);text-transform:uppercase;letter-spacing:.03em}.bar .meta span{font-size:13px;line-height:1.35;color:var(--mute);display:block}
+@media(max-width:600px){.bar{flex-wrap:wrap;gap:8px 14px}.bar>div:last-child{width:100%;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;text-align:left!important}.bar>div:last-child br{display:none}.bar .num{font-size:38px}}
+.btn{background:var(--red);border:0;border-radius:12px;padding:14px 20px;font:400 19px/1 var(--d);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.btn.ghost{background:transparent;border:1.5px solid var(--cream)}.btn:disabled{opacity:.45;cursor:default}
+.lucky{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:4px 0 0}
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:20;display:none}#sheet.on{display:block}
+#sheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+#sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:94%;overflow:auto;background:var(--ink2);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:900px){#sheet .panel{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:880px;max-height:92vh;border-radius:22px;border:1px solid var(--line);animation:none;display:grid;grid-template-columns:360px 1fr;gap:28px;padding:28px}}
+.x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:20px;line-height:1;z-index:2}
+.prev{display:flex;flex-direction:column;align-items:center}.prev canvas{width:min(300px,72vw);height:auto;display:block}
+.flip{margin-top:6px;background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font:800 11px Archivo,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+h2.t{font:400 34px/1 var(--d);text-transform:uppercase;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
+.grp{margin:16px 0 0}.grp>.l{font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#0e1510;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.opt .r{width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);flex:none}.opt[aria-pressed=true]{border-color:var(--cream)}.opt[aria-pressed=true] .r{border:6px solid var(--cream)}
+.opt b{display:block;font:400 18px/1.1 var(--d);text-transform:uppercase;letter-spacing:.02em}.opt span{font-size:13px;color:var(--mute)}.opt .p{margin-left:auto;font:400 18px var(--d);white-space:nowrap}
+.opt:disabled{opacity:.45}
+.nums{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:4px 0 8px}.nums button{background:#0e1510;border:1px solid var(--line);border-radius:8px;padding:7px 0;font:400 16px var(--d)}
+.nums button[aria-pressed=true]{background:var(--cream);color:#101611}.nums button:disabled{opacity:.25;text-decoration:line-through;cursor:default}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}.sizes button{flex:1;min-width:48px;background:#0e1510;border:1px solid var(--line);border-radius:10px;padding:10px 0;font:400 17px var(--d)}.sizes button[aria-pressed=true]{background:var(--cream);color:#101611}
+input[type=text],input[type=email],input[type=tel]{width:100%;background:#0e1510;border:1px solid var(--line);border-radius:12px;color:var(--cream);font:inherit;padding:12px 14px;outline:none;margin-bottom:8px}
+input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:.08em;text-transform:uppercase}
+.tog{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sw{width:46px;height:28px;border-radius:99px;background:#2b3a2e;border:0;position:relative;flex:none}.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--cream);transition:left .2s}.sw[aria-pressed=true]{background:var(--red)}.sw[aria-pressed=true]::after{left:21px}
+.terms{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);margin:8px 0}.terms input{margin-top:3px;accent-color:#CD2A2D}.terms a{color:var(--cream)}
+.sum{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mute)}.sum div{display:flex;justify-content:space-between;padding:2px 0}.sum .tot{color:var(--cream);font:400 26px var(--d);padding-top:6px}
+.pay{width:100%;margin-top:12px;padding:16px}.err2{color:#ff9b85;text-align:center;min-height:1.4em;margin-top:8px;font-size:14px}
+/* reveal */
+#reveal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at 50% 30%,#26331f 0%,#0b0f0c 70%);padding:24px}
+#reveal.on{display:flex}#reveal canvas{width:min(320px,70vw);height:auto}#reveal h1{font:400 48px/1 var(--d);text-transform:uppercase;margin:10px 0 6px}#reveal p{color:var(--mute);max-width:420px;margin:0 auto 18px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--cream);color:#101611;border-radius:99px;padding:10px 18px;font-weight:600;font-size:14px;z-index:60;display:none}
+</style></head>
+<body>
+<div id="gate">
+  <form class="box" id="gateForm" autocomplete="off">
+    <img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
+    <h1>The locker room</h1>
+    <p>Jersey pre-sale. Members only for now.</p>
+    <input id="pass" maxlength="12" placeholder="•••" aria-label="Passcode" autocapitalize="characters">
+    <button type="submit">Let me in</button>
+    <div class="err" id="gateErr"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header><a href="/"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/lockup-small.webp" alt="Yappers Cup"></a><span class="tag">Jersey pre-sale</span></header>
+  <div class="teams">
+    <button data-team="mudguts" aria-pressed="true"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</button>
+    <button data-team="pissants" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</button>
+  </div>
+  <div id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Drag the rack · Tap a jersey</div>
+    <button class="arrow l" id="prevB" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow r" id="nextB" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="bar">
+    <div class="num" id="barNum">1</div>
+    <div class="meta"><b id="barT">Mudguts #1</b><span id="barS">Available · $100, +$50 to lock in this number</span></div>
+    <div style="text-align:right"><button class="btn" id="custom">Customise</button><br><button class="lucky" id="lucky">or get a random number</button></div>
+  </div>
+</div>
+
+<div id="sheet"><div class="scrim" data-close></div>
+  <div class="panel">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div class="prev"><canvas id="pv" width="600" height="700"></canvas><button class="flip" id="flip">Show front</button></div>
+    <div>
+      <h2 class="t" id="sTitle">Mudguts jersey</h2><p class="sub">2026 pre-sale. Every jersey has a number from 1 to 24, and no two are the same.</p>
+      <div class="grp"><div class="l">Your number</div>
+        <button class="opt" id="optPick"><span class="r"></span><div><b id="pickT">Lock in #7</b><span>Choose your number off the rack</span></div><span class="p">+$50</span></button>
+        <div class="nums" id="nums"></div>
+        <button class="opt" id="optRand"><span class="r"></span><div><b>Luck of the draw</b><span>We'll hand you a number from what's left</span></div><span class="p">Included</span></button>
+      </div>
+      <div class="grp"><div class="l"><span>Name on the back</span><span>+$25</span></div>
+        <div class="tog"><button class="sw" id="nameSw" aria-pressed="false" aria-label="Add a name"></button><span style="font-size:14px;color:var(--mute)">Add a name above the number</span></div>
+        <input id="bn" type="text" maxlength="12" placeholder="Up to 12 letters" hidden autocomplete="off">
+      </div>
+      <div class="grp"><div class="l">Size</div><div class="sizes" id="sizes"></div></div>
+      <div class="grp"><div class="l">Your details</div>
+        <input id="fn" type="text" placeholder="Full name" autocomplete="name"><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="mo" type="tel" placeholder="Mobile" autocomplete="tel">
+        <label class="terms"><input type="checkbox" id="tc"><span>I accept the <a href="/terms.html" target="_blank">terms &amp; conditions</a>. Pre-sale jerseys are made to order.</span></label>
+      </div>
+      <div class="sum" id="sum"></div>
+      <button class="btn pay" id="pay">Checkout</button><div class="err2" id="err2"></div>
+    </div>
+  </div>
+</div>
+
+<div id="reveal"><canvas id="rv" width="600" height="700"></canvas><h1 id="rvT">You're in</h1><p id="rvS"></p><button class="btn ghost" id="rvB">Back to the locker room</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB = 'https://dsbfhvmcxafqeawwgcrf.supabase.co', KEY = 'sb_publishable_dy0wvwCT1tU3OlyepK5I0w_jknlpVB2';
+const A = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@af2cdb568a60d5697da9cc0f6297c3163a16434c/yappers-cup/assets/';
+const $ = s => document.querySelector(s);
+const rpc = (fn, body) => fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then(r => r.json());
+const shop = body => fetch(SB + '/functions/v1/yc-shop', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const toast = (t, ms = 3200) => { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', ms); };
+
+/* ---------- jersey artwork ---------- */
+const TEAMS = {
+  mudguts: { name: 'Mudguts', body: '#9E2B1C', bodyD: '#6E1A10', yoke: '#1F6B3A', yokeD: '#134726', trim: '#134726', num: '#FFF0D7', out: '#2a0d07' },
+  pissants: { name: 'Pissants', body: '#1D3E8C', bodyD: '#11265A', stripe: '#E2600F', stripeD: '#A8460A', trim: '#E2600F', num: '#FFF0D7', out: '#0b1633' },
+};
+const IMGS = {};
+['shield-mudguts', 'shield-pissants', 'monogram-red'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { redrawAll(); }; i.src = A + n + '.webp'; IMGS[n] = i; });
+const FONT = "Anton, Impact, 'Arial Narrow Bold', sans-serif";
+
+function guernseyPath(g, w, h) {
+  // sleeveless AFL guernsey, origin top-left of a w x h box
+  const p = new Path2D();
+  const nw = w * .17, sh = w * .5 - nw;
+  p.moveTo(w * .5 - nw, h * .03);
+  p.quadraticCurveTo(w * .5, h * .1, w * .5 + nw, h * .03);           // neck
+  p.lineTo(w * .86, h * .07); p.quadraticCurveTo(w * .95, h * .1, w * .96, h * .16);   // right shoulder
+  p.quadraticCurveTo(w * .84, h * .24, w * .86, h * .38);              // right armhole
+  p.quadraticCurveTo(w * .9, h * .7, w * .88, h * .97);                // right side
+  p.quadraticCurveTo(w * .5, h * 1.0, w * .12, h * .97);               // hem
+  p.quadraticCurveTo(w * .1, h * .7, w * .14, h * .38);                // left side
+  p.quadraticCurveTo(w * .16, h * .24, w * .04, h * .16);              // left armhole
+  p.quadraticCurveTo(w * .05, h * .1, w * .14, h * .07);
+  p.closePath();
+  return p;
+}
+function drawJersey(c, team, o) {
+  // o: { w, h, number, name, back:true, dim:0..1 }
+  const T = TEAMS[team], w = o.w, h = o.h, g = c;
+  const body = guernseyPath(g, w, h);
+  g.save(); g.clip(body);
+  // base
+  if (team === 'mudguts') {
+    g.fillStyle = T.body; g.fillRect(0, 0, w, h);
+    g.fillStyle = T.yoke;
+    g.beginPath();
+    if (o.back) { g.moveTo(0, 0); g.lineTo(w, 0); g.lineTo(w, h * .2); g.quadraticCurveTo(w * .5, h * .25, 0, h * .2); }
+    else { g.moveTo(0, 0); g.lineTo(w, 0); g.lineTo(w, h * .18); g.lineTo(w * .5, h * .5); g.lineTo(0, h * .18); }
+    g.closePath(); g.fill();
+  } else {
+    g.fillStyle = T.body; g.fillRect(0, 0, w, h);
+    g.fillStyle = T.stripe;
+    for (const x of [.27, .5, .73]) g.fillRect(w * x - w * .045, 0, w * .09, h);
+  }
+  // fabric shading: side falloff, folds, mesh
+  let gr = g.createLinearGradient(0, 0, w, 0);
+  gr.addColorStop(0, 'rgba(0,0,0,.45)'); gr.addColorStop(.18, 'rgba(0,0,0,.05)'); gr.addColorStop(.5, 'rgba(255,255,255,.07)'); gr.addColorStop(.82, 'rgba(0,0,0,.05)'); gr.addColorStop(1, 'rgba(0,0,0,.5)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,.08)'); gr.addColorStop(.6, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.35)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (const [x, a] of [[.3, .12], [.62, .1], [.45, .08]]) { gr = g.createLinearGradient(w * (x - .06), 0, w * (x + .06), 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, `rgba(0,0,0,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(w * (x - .06), h * .45, w * .12, h * .55); }
+  g.globalAlpha = .05; g.fillStyle = '#000'; const st = Math.max(3, w / 90); for (let y = 0; y < h; y += st) for (let x = (y / st) % 2 ? st / 2 : 0; x < w; x += st) g.fillRect(x, y, st * .45, st * .45); g.globalAlpha = 1;
+  // print
+  const cx = w * .5;
+  if (o.back) {
+    let ny = h * .34;
+    if (o.name) {
+      let fs = h * .075; g.font = `${fs}px ${FONT}`; while (g.measureText(o.name).width > w * .62 && fs > 10) { fs -= 1; g.font = `${fs}px ${FONT}`; }
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+      g.lineWidth = fs * .16; g.strokeStyle = T.out; g.strokeText(o.name, cx, h * .33); g.fillStyle = T.num; g.fillText(o.name, cx, h * .33);
+      ny = h * .37;
+    }
+    if (o.number != null) {
+      const fs = h * (o.name ? .38 : .42); g.font = `${fs}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.lineJoin = 'round';
+      g.lineWidth = fs * .09; g.strokeStyle = T.out; g.strokeText(String(o.number), cx, ny); g.fillStyle = T.num; g.fillText(String(o.number), cx, ny);
+    } else {
+      const fs = h * .34; g.font = `${fs}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.lineWidth = fs * .09; g.strokeStyle = T.out; g.strokeText('?', cx, ny); g.fillStyle = T.num; g.fillText('?', cx, ny);
+    }
+    // small YC at the nape
+    g.fillStyle = 'rgba(255,240,215,.55)'; g.font = `${h * .028}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('YAPPERS CUP · 2026', cx, h * .095);
+  } else {
+    const sh = IMGS['shield-' + team]; if (sh && sh.complete && sh.naturalWidth) { const sw = w * .2; g.drawImage(sh, w * .64 - sw / 2, h * .2, sw, sw * sh.naturalHeight / sh.naturalWidth); }
+    g.fillStyle = T.num; g.font = `${h * .03}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('MOVEMBER', w * .36, h * .23);
+    g.font = `${h * .17}px ${FONT}`; g.textBaseline = 'top'; g.lineWidth = h * .012; g.strokeStyle = T.out;
+    if (o.number != null) { g.strokeText(String(o.number), w * .36, h * .3); g.fillText(String(o.number), w * .36, h * .3); }
+  }
+  if (o.dim) { g.fillStyle = `rgba(6,9,7,${o.dim})`; g.fillRect(0, 0, w, h); }
+  g.restore();
+  // trim on neck & armholes
+  g.save(); g.lineWidth = Math.max(2, w * .018); g.strokeStyle = T.trim; g.stroke(body); g.restore();
+}
+function drawHanger(g, cx, top, w) {
+  g.save(); g.lineCap = 'round';
+  // hook
+  g.strokeStyle = '#b9b2a4'; g.lineWidth = Math.max(1.5, w * .018);
+  g.beginPath(); g.moveTo(cx, top + w * .1); g.lineTo(cx, top + w * .02); g.arc(cx + w * .035, top + w * .02, w * .035, Math.PI, Math.PI * 1.9); g.stroke();
+  // wooden bar
+  const gr = g.createLinearGradient(0, top + w * .08, 0, top + w * .16); gr.addColorStop(0, '#c48a52'); gr.addColorStop(1, '#7a4f26');
+  g.strokeStyle = gr; g.lineWidth = Math.max(3, w * .04);
+  g.beginPath(); g.moveTo(cx - w * .43, top + w * .2); g.quadraticCurveTo(cx, top + w * .04, cx + w * .43, top + w * .2); g.stroke();
+  g.restore();
+}
+
+/* ---------- locker room scene ---------- */
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, team = 'mudguts', board = {}, sel = 0, pos = 0, vel = 0, target = 0, dragging = false, lastX = 0, lastT = 0, moved = 0, t0 = performance.now();
+const cache = {};
+function jerseyImg(tm, n, state, lvl) {
+  const k = tm + n + state + lvl; if (cache[k]) return cache[k];
+  const c = document.createElement('canvas'); c.width = 360; c.height = 420;
+  drawJersey(c.getContext('2d'), tm, { w: 360, h: 420, number: n, back: true, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
+  return cache[k] = c;
+}
+function redrawAll() { for (const k in cache) delete cache[k]; drawPreview(); }
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; }
+addEventListener('resize', resize);
+
+function room(g, now) {
+  // back wall
+  let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#141a14'); gr.addColorStop(.75, '#0e130f'); gr.addColorStop(1, '#090c0a'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // lockers
+  const lw = Math.max(70, Math.min(110, W / 9)), top = H * .06, bot = H * .86, off = ((-pos * 18) % lw + lw) % lw;
+  for (let x = -lw + off; x < W + lw; x += lw) {
+    g.fillStyle = '#1a221b'; g.fillRect(x + 3, top, lw - 6, bot - top);
+    g.fillStyle = 'rgba(255,255,255,.025)'; g.fillRect(x + 3, top, lw - 6, 3);
+    g.fillStyle = 'rgba(0,0,0,.35)'; for (let i = 0; i < 5; i++) g.fillRect(x + lw * .25, top + 16 + i * 7, lw * .5, 2.5);
+    g.fillStyle = '#3a443b'; g.fillRect(x + lw - 18, top + (bot - top) * .45, 4, 22);
+  }
+  // team name on the wall
+  g.save(); g.globalAlpha = .07; g.fillStyle = '#FFF0D7'; g.font = `${Math.min(W * .22, H * .3)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TEAMS[team].name.toUpperCase(), W / 2, H * .5); g.restore();
+  // warm spot lights
+  for (const x of [.2, .5, .8]) { gr = g.createRadialGradient(W * x, 0, 0, W * x, H * .25, H * .7); gr.addColorStop(0, 'rgba(255,214,150,.20)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  // floor + bench
+  gr = g.createLinearGradient(0, bot, 0, H); gr.addColorStop(0, '#2a1d12'); gr.addColorStop(1, '#120c07'); g.fillStyle = gr; g.fillRect(0, bot, W, H - bot);
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, bot, W, 6);
+  const by = H * .93; gr = g.createLinearGradient(0, by - 10, 0, by + 10); gr.addColorStop(0, '#a87442'); gr.addColorStop(1, '#5c3a1b'); g.fillStyle = gr; g.fillRect(W * .04, by - 10, W * .92, 18);
+  g.fillStyle = '#2a1a0c'; g.fillRect(W * .1, by + 8, 10, H - by); g.fillRect(W * .9 - 10, by + 8, 10, H - by);
+  // rail
+  const ry = H * .13; gr = g.createLinearGradient(0, ry - 4, 0, ry + 6); gr.addColorStop(0, '#f2f2f2'); gr.addColorStop(.5, '#8b8f91'); gr.addColorStop(1, '#3d4144'); g.fillStyle = gr; g.fillRect(0, ry - 4, W, 9);
+  return ry;
+}
+function frame(now) {
+  const g = ctx; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // physics
+  if (!dragging) { vel *= .9; pos += vel; const tgt = Math.round(pos); if (Math.abs(vel) < .02) pos += (Math.max(0, Math.min(23, tgt)) - pos) * .16; if (pos < -0.4) pos += (-0.4 - pos) * .3; if (pos > 23.4) pos += (23.4 - pos) * .3; }
+  const near = Math.max(0, Math.min(23, Math.round(pos))); if (near !== sel) { sel = near; updateBar(); }
+  const ry = room(g, now);
+  const sp = Math.min(W * .3, 200), baseW = Math.min(W < 600 ? W * .64 : W * .46, H * .7 / 1.17, 320), t = (now - t0) / 1000;
+  const items = [];
+  for (let i = 0; i < 24; i++) {
+    const d = i - pos; if (Math.abs(d) > 7) continue;
+    const ad = Math.abs(d), s = 1 / (1 + ad * .28), x = W / 2 + Math.sign(d) * (1 - Math.exp(-ad * .55)) * sp * 2.4, turn = Math.max(.32, Math.cos(Math.min(1.2, ad * .55)));
+    items.push({ i, d, ad, s, x, turn });
+  }
+  items.sort((a, b) => b.ad - a.ad);
+  for (const it of items) {
+    const n = it.i + 1, st = board[team + n] || '', w = baseW * it.s, h = w * 1.17, wt = w * it.turn;
+    const sway = Math.sin(t * 1.3 + it.i) * .015 + Math.max(-.12, Math.min(.12, -vel * .5)) * (1 - Math.min(1, it.ad * .3));
+    g.save(); g.translate(it.x, ry); g.rotate(sway);
+    g.globalAlpha = Math.max(0, 1 - it.ad * .12);
+    // soft shadow on the lockers
+    const sg = g.createRadialGradient(wt * .06, h * .6 + w * .13, 0, wt * .06, h * .6 + w * .13, wt * .62); sg.addColorStop(0, 'rgba(0,0,0,.32)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = sg; g.fillRect(-wt, w * .1, wt * 2.2, h * 1.2);
+    drawHanger(g, 0, -w * .02, wt);
+    g.drawImage(jerseyImg(team, n, st, Math.min(4, Math.round(it.ad))), -wt / 2, w * .13, wt, h);
+    if (st) { // tag
+      g.rotate(-.12); g.fillStyle = st === 'sold' ? '#CD2A2D' : '#d9a441'; const tw = w * .34, th = w * .12; g.fillRect(-tw / 2, w * .5, tw, th);
+      g.fillStyle = '#FFF0D7'; g.font = `${th * .62}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(st === 'sold' ? 'SOLD' : 'ON HOLD', 0, w * .5 + th / 2);
+    }
+    g.restore();
+  }
+  requestAnimationFrame(frame);
+}
+
+/* input */
+function px(e) { return e.touches ? e.touches[0].clientX : e.clientX; }
+cv.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); $('#hint').style.opacity = 0; });
+cv.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX, now = performance.now(); moved += Math.abs(dx); const k = -dx / Math.min(W * .3, 200) * .45; pos += k; vel = k / Math.max(1, now - lastT) * 16; lastX = e.clientX; lastT = now; });
+cv.addEventListener('pointerup', e => {
+  dragging = false; cv.classList.remove('drag');
+  if (moved < 6) { // tap: centre jersey opens, side jersey slides in
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, dx = x - W / 2;
+    if (Math.abs(dx) < Math.min(W < 600 ? W * .64 : W * .46, 320) * .32) openSheet(sel + 1); else { vel = 0; pos = Math.max(0, Math.min(23, Math.round(pos) + Math.sign(dx))); }
+  }
+});
+cv.addEventListener('wheel', e => { e.preventDefault(); vel += (e.deltaY + e.deltaX) * .0009; }, { passive: false });
+addEventListener('keydown', e => { if ($('#sheet').classList.contains('on') || $('#app').hidden) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'Enter') openSheet(sel + 1); });
+function step(d) { vel = 0; pos = Math.max(0, Math.min(23, Math.round(pos) + d)); }
+$('#prevB').onclick = () => step(-1); $('#nextB').onclick = () => step(1);
+
+function updateBar() {
+  const n = sel + 1, st = board[team + n];
+  $('#barNum').textContent = n; $('#barT').textContent = `${TEAMS[team].name} #${n}`;
+  $('#barS').textContent = st === 'sold' ? 'Sold. Pick another, or take a random number.' : st === 'held' ? 'On hold. Someone is checking out.' : 'Available · $150 to lock in this number';
+  $('#custom').disabled = !!st; $('#custom').textContent = st ? 'Taken' : `Lock in #${n}`;
+  const left = 24 - Object.keys(board).filter(k => k.startsWith(team)).length;
+  $('#lucky').textContent = left ? `or a random number for $100 · ${left} left` : 'Sold out';
+  $('#lucky').disabled = !left;
+}
+document.querySelectorAll('.teams button').forEach(b => b.onclick = () => {
+  team = b.dataset.team; document.querySelectorAll('.teams button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  pos = 0; vel = 0; sel = -1;
+});
+$('#custom').onclick = () => openSheet(sel + 1);
+$('#lucky').onclick = () => openSheet(null);
+
+/* ---------- customiser ---------- */
+const order = { number: null, name: '', size: '', front: false };
+const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+$('#sizes').innerHTML = SIZES.map(s => `<button type="button" data-s="${s}" aria-pressed="false">${s}</button>`).join('');
+$('#sizes').onclick = e => { const b = e.target.closest('button'); if (!b) return; order.size = b.dataset.s; $('#sizes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); sum(); };
+function renderNums() {
+  $('#nums').innerHTML = Array.from({ length: 24 }, (_, i) => { const n = i + 1, st = board[team + n]; return `<button type="button" data-n="${n}" ${st ? 'disabled' : ''} aria-pressed="${order.number === n}">${n}</button>`; }).join('');
+}
+$('#nums').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; order.number = +b.dataset.n; setMode(); };
+function setMode() {
+  const pick = order.number != null;
+  $('#optPick').setAttribute('aria-pressed', String(pick)); $('#optRand').setAttribute('aria-pressed', String(!pick));
+  $('#pickT').textContent = pick ? `Lock in #${order.number}` : 'Pick your number';
+  $('#nums').style.display = pick ? 'grid' : 'none'; renderNums(); drawPreview(); sum();
+}
+$('#optPick').onclick = () => { if (order.number == null) { const free = Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !board[team + n]); order.number = free.includes(sel + 1) ? sel + 1 : free[0] ?? null; } setMode(); };
+$('#optRand').onclick = () => { order.number = null; setMode(); };
+$('#nameSw').onclick = () => { const on = $('#nameSw').getAttribute('aria-pressed') !== 'true'; $('#nameSw').setAttribute('aria-pressed', String(on)); $('#bn').hidden = !on; if (on) $('#bn').focus(); else { $('#bn').value = ''; order.name = ''; } drawPreview(); sum(); };
+$('#bn').oninput = () => { const v = $('#bn').value.toUpperCase().replace(/[^A-Z .'-]/g, '').slice(0, 12); $('#bn').value = v; order.name = v.trim(); drawPreview(); sum(); };
+$('#flip').onclick = () => { order.front = !order.front; $('#flip').textContent = order.front ? 'Show back' : 'Show front'; drawPreview(); };
+function drawPreview(c = $('#pv'), num = order.number, name = order.name, front = order.front, tm = team) {
+  const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+  const gr = g.createRadialGradient(300, 260, 20, 300, 300, 340); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 700);
+  g.save(); g.translate(300, 40); drawHanger(g, 0, 0, 440); g.restore();
+  g.save(); g.translate(80, 95); drawJersey(g, tm, { w: 440, h: 515, number: num, name: front ? '' : (name && $('#nameSw').getAttribute('aria-pressed') === 'true' ? name : ''), back: !front }); g.restore();
+}
+function price() { return 100 + (order.number != null ? 50 : 0) + (order.name && $('#nameSw').getAttribute('aria-pressed') === 'true' ? 25 : 0); }
+function sum() {
+  const p = price(), nm = order.name && $('#nameSw').getAttribute('aria-pressed') === 'true';
+  $('#sum').innerHTML = `<div><span>${TEAMS[team].name} jersey${order.size ? ' · ' + order.size : ''}</span><span>$100</span></div>` +
+    (order.number != null ? `<div><span>Lock in #${order.number}</span><span>$50</span></div>` : `<div><span>Random number</span><span>Included</span></div>`) +
+    (nm ? `<div><span>Name: ${order.name}</span><span>$25</span></div>` : '') + `<div class="tot"><span>Total</span><span>$${p}</span></div>`;
+  $('#pay').textContent = `Pay $${p} · Checkout`;
+}
+function openSheet(n) {
+  order.number = n; order.front = false; $('#flip').textContent = 'Show front';
+  $('#sTitle').textContent = `${TEAMS[team].name} jersey`; $('#err2').textContent = '';
+  setMode(); $('#sheet').classList.add('on');
+}
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $('#sheet').classList.remove('on'));
+$('#pay').onclick = async () => {
+  const err = $('#err2'), nm = $('#nameSw').getAttribute('aria-pressed') === 'true';
+  if (!order.size) return err.textContent = 'Pick a size.';
+  if (nm && !order.name) return err.textContent = 'Add the name for the back, or switch it off.';
+  const fn = $('#fn').value.trim(), em = $('#em').value.trim(), mo = $('#mo').value.trim();
+  if (!/[a-z].*[a-z]/i.test(fn)) return err.textContent = 'Add your full name.';
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)) return err.textContent = 'Add a valid email.';
+  if (mo.replace(/\D/g, '').length < 8) return err.textContent = 'Add a valid mobile number.';
+  if (!$('#tc').checked) return err.textContent = 'Tick the terms to continue.';
+  err.textContent = ''; $('#pay').disabled = true; $('#pay').textContent = 'Opening checkout…';
+  store.set('yc_shop_last', JSON.stringify({ team, number: order.number, name: nm ? order.name : '' }));
+  try {
+    const r = await shop({ action: 'checkout', order: { team, number: order.number, size: order.size, backName: nm ? order.name : null, fullName: fn, email: em, mobile: mo, terms: true, pass: store.get('yc_shop_pass') || '' } });
+    if (r.ok && r.url) { location.href = r.url; return; }
+    err.textContent = r.error === 'not_configured' ? 'Payments are not switched on yet.' : (r.error || 'Something went wrong. Try again.');
+    loadBoard();
+  } catch (e) { err.textContent = 'Couldn’t reach checkout. Check your signal and try again.'; }
+  $('#pay').disabled = false; sum();
+};
+
+/* ---------- data ---------- */
+async function loadBoard() {
+  try { const rows = await rpc('yc_jersey_board'); board = {}; (rows || []).forEach(r => board[r.team + r.number] = r.state); for (const k in cache) delete cache[k]; updateBar(); if ($('#sheet').classList.contains('on')) renderNums(); } catch (e) {}
+}
+async function afterReturn() {
+  const q = new URLSearchParams(location.search), s = q.get('paid');
+  if (q.get('cancelled')) { toast('Checkout cancelled. Your number has been released.'); history.replaceState(null, '', location.pathname); shop({ action: 'reconcile' }).catch(() => {}); }
+  if (!s) return;
+  history.replaceState(null, '', location.pathname);
+  $('#reveal').classList.add('on'); $('#rvT').textContent = 'Checking payment…'; $('#rvS').textContent = '';
+  let last = {}; try { last = JSON.parse(store.get('yc_shop_last') || '{}'); } catch (e) {}
+  const rv = $('#rv'); drawPreview(rv, null, last.name, false, last.team || 'mudguts');
+  for (let i = 0; i < 6; i++) {
+    const r = await shop({ action: 'confirm', session: s }).catch(() => ({}));
+    if (r.ok) {
+      team = r.team; let k = 0; const spin = setInterval(() => { drawPreview(rv, k < 14 ? 1 + Math.floor(Math.random() * 24) : r.number, r.back_name || '', false, r.team); if (++k > 14) clearInterval(spin); }, 90);
+      $('#rvT').textContent = `You're #${r.number}!`;
+      $('#rvS').textContent = `${TEAMS[r.team].name} jersey, size ${r.size}${r.back_name ? ', with ' + r.back_name + ' on the back' : ''}. It's locked in. Your confirmation email is on its way.`;
+      loadBoard(); return;
+    }
+    await new Promise(res => setTimeout(res, 1500));
+  }
+  $('#rvT').textContent = 'Almost there'; $('#rvS').textContent = 'We haven’t seen your payment come through yet. If you paid, your confirmation email will arrive shortly.';
+}
+$('#rvB').onclick = () => $('#reveal').classList.remove('on');
+
+/* ---------- gate ---------- */
+async function unlock(p) { try { return await rpc('yc_shop_ok', { p_pass: p }); } catch (e) { return false; } }
+function enter() { $('#gate').remove(); $('#app').hidden = false; resize(); updateBar(); requestAnimationFrame(frame); loadBoard(); setInterval(loadBoard, 15000); afterReturn(); }
+$('#gateForm').onsubmit = async e => {
+  e.preventDefault(); const p = $('#pass').value.trim();
+  if (await unlock(p)) { store.set('yc_shop_pass', p); enter(); }
+  else { $('#gateErr').textContent = 'That’s not it.'; $('#gateForm').classList.remove('shake'); void $('#gateForm').offsetWidth; $('#gateForm').classList.add('shake'); }
+};
+(async () => { const p = store.get('yc_shop_pass'); if (p && await unlock(p)) enter(); else $('#pass').focus(); })();
+(document.fonts && document.fonts.ready || Promise.resolve()).then(redrawAll);
+</script>
+</body></html>
