@@ -47,7 +47,7 @@ header img{height:28px;display:block}.lineups{background:none;border:0;box-shado
 /* number scrubber: drag along it to jump straight to any number */
 .scrub{position:relative;display:flex;align-items:stretch;height:46px;margin:0 12px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;z-index:5}
 .scrub i{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;font:400 13px/1 var(--d);color:var(--mute);font-style:normal;min-width:0;transition:color .15s}
-.scrub i.x{color:rgba(255,240,215,.22);text-decoration:line-through}
+.scrub i.gone{color:rgba(255,240,215,.22);text-decoration:line-through}
 .scrub i.on{color:#101611}
 .scrub .knob{position:absolute;top:3px;bottom:3px;left:0;border-radius:999px;background:var(--cream);box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .12s ease-out;pointer-events:none}
 .scrub.drag .knob{transition:none}
@@ -454,7 +454,7 @@ cv.addEventListener('wheel', e => { e.preventDefault(); vel += (e.deltaY + e.del
 // scrubber
 let scrubbing = false;
 function renderScrub() {
-  const el = $('#scrub'); el.innerHTML = RACK.map((n, i) => `<i data-i="${i}" class="${board[team + n] ? 'x' : ''}">${n}</i>`).join('') + '<span class="knob"></span><span class="pop"></span>';
+  const el = $('#scrub'); el.innerHTML = RACK.map((n, i) => `<i data-i="${i}" class="${board[team + n] ? 'gone' : ''}">${n}</i>`).join('') + '<span class="knob"></span><span class="pop"></span>';
   placeKnob();
 }
 function placeKnob() {
