@@ -584,7 +584,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     } catch (e) { console.warn('yc board', e); }
     drawBoard(); dirty = true; setStats(); if (mode === 'list') listView();
     if (mode === 'team') for (const el of root.querySelectorAll('.yg-tm[data-team]')) { const id = el.dataset.team, f = el.querySelector('.f'); if (f) f.textContent = `${POSITIONS.filter(p => p.team === id && p.state === 'free').length} spots left`; }
-    if (mode === 'field' && curTeam && curTeam !== 'both') $('.yg-k').textContent = `${TEAMS[curTeam].name} · ${POSITIONS.filter(p => p.team === curTeam && p.state === 'free').length} spots left`;
+    if (mode === 'field' && curTeam && curTeam !== 'both') $('.yg-k').textContent = `${y27 ? 'Yappers Cup 2027 · ' : ''}${TEAMS[curTeam].name} · ${POSITIONS.filter(p => p.team === curTeam && p.state === 'free').length} spots left`;
   }
   function setStats() {
     const n = POSITIONS.filter(p => p.state !== 'free').length;
