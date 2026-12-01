@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Locker Room · Jersey pre-sale · Yappers Cup</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0f0c">
+<title>Locker Room · Footy jumper pre-sale · Yappers Cup</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b0f0c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -69,7 +69,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
   <form class="box" id="gateForm" autocomplete="off">
     <img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
     <h1>The locker room</h1>
-    <p>Jersey pre-sale. Every guernsey locks in your spot for 2027.</p>
+    <p>Footy jumper pre-sale. Every footy jumper locks in your spot for 2027.</p>
     <input id="pass" maxlength="12" placeholder="•••" aria-label="Passcode" autocapitalize="characters">
     <button type="submit">Let me in</button>
     <div class="err" id="gateErr"></div>
@@ -77,12 +77,12 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
 </div>
 
 <div id="app" hidden>
-  <header><a href="/"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/lockup-small.webp" alt="Yappers Cup"></a><span class="tag">Jersey pre-sale</span></header>
+  <header><a href="/"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/lockup-small.webp" alt="Yappers Cup"></a><span class="tag">Footy jumper pre-sale</span></header>
   <div class="teams">
     <button data-team="mudguts" aria-pressed="true"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</button>
     <button data-team="pissants" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</button>
   </div>
-  <div id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Drag to browse · Tap a jersey</div>
+  <div id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Drag to browse · Tap a footy jumper</div>
     <button class="arrow l" id="prevB" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow r" id="nextB" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="bar">
     <div class="num" id="barNum">1</div>
@@ -96,8 +96,8 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
     <button class="x" data-close aria-label="Close">×</button>
     <div class="prev"><canvas id="pv" width="600" height="800"></canvas><button class="flip" id="flip">Show front</button></div>
     <div>
-      <h2 class="t" id="sTitle">Mudguts jersey</h2><p class="sub">2026 pre-sale. Take a random number from 1 to 24, or pick any number from 0 to 99. No two on the same team.</p>
-      <div class="perk"><b>Includes your spot in Yappers Cup 2027</b><span>Buy a guernsey and you're locked in to play next year.</span></div>
+      <h2 class="t" id="sTitle">Mudguts footy jumper</h2><p class="sub">2026 pre-sale. Take a random number from 1 to 24, or pick any number from 0 to 99. No two on the same team.</p>
+      <div class="perk"><b>Includes your spot in Yappers Cup 2027</b><span>Buy a footy jumper and you're locked in to play next year.</span></div>
       <div class="grp"><div class="l">Your number</div>
         <button class="opt" id="optPick"><span class="r"></span><div><b id="pickT">Lock in #7</b><span>Any number from 0 to 99, e.g. 69</span></div><span class="p">+$50</span></button>
         <div id="pickBox"><div class="nums" id="nums"></div><div class="cust"><span>Or any number</span><input id="cn" type="tel" inputmode="numeric" maxlength="2" placeholder="0–99" autocomplete="off"><em id="cnMsg"></em></div></div>
@@ -110,7 +110,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
       <div class="grp"><div class="l">Size</div><div class="sizes" id="sizes"></div></div>
       <div class="grp"><div class="l">Your details</div>
         <input id="fn" type="text" placeholder="Full name" autocomplete="name"><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="mo" type="tel" placeholder="Mobile" autocomplete="tel">
-        <label class="terms"><input type="checkbox" id="tc"><span>I accept the <a href="/terms.html" target="_blank">terms &amp; conditions</a>. Pre-sale jerseys are made to order.</span></label>
+        <label class="terms"><input type="checkbox" id="tc"><span>I accept the <a href="/terms.html" target="_blank">terms &amp; conditions</a>. Pre-sale footy jumpers are made to order.</span></label>
       </div>
       <div class="sum" id="sum"></div>
       <button class="btn pay" id="pay">Checkout</button><div class="err2" id="err2"></div>
@@ -130,7 +130,7 @@ const shop = body => fetch(SB + '/functions/v1/yc-shop', { method: 'POST', heade
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const toast = (t, ms = 3200) => { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', ms); };
 
-/* ---------- jersey artwork ---------- */
+/* ---------- footy jumper artwork ---------- */
 const TEAMS = {
   mudguts: { name: 'Mudguts', body: '#9E2B1C', bodyD: '#6E1A10', yoke: '#1F6B3A', yokeD: '#134726', trim: '#134726', num: '#FFF0D7', out: '#2a0d07' },
   pissants: { name: 'Pissants', body: '#1D3E8C', bodyD: '#11265A', stripe: '#E2600F', stripeD: '#A8460A', trim: '#E2600F', num: '#FFF0D7', out: '#0b1633' },
@@ -142,6 +142,27 @@ const JA = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@d59d1d5df
 const JIMG = {}; let jReady = 0;
 ['mudguts-back', 'pissants-back', 'mudguts-front', 'pissants-front', 'mudguts-back-shade', 'pissants-back-shade'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { if (++jReady === 6) redrawAll(); }; i.src = JA + n + '.webp'; JIMG[n] = i; });
 const RATIO = 900 / 590;
+const WOOD = new Image(); WOOD.crossOrigin = 'anonymous'; WOOD.src = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@97812026c021da4f504483ef36a46b0f81a1000f/yappers-cup/assets/lockers/bench-wood.jpg';
+function drawBench(g) {
+  // two worn timber planks seen slightly from above, with a front edge and steel legs
+  const x0 = W * .03, bw = W * .94, top = H * .9, pl = Math.max(11, H * .022), gap = Math.max(2, pl * .18), edge = Math.max(6, pl * .7);
+  g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(x0 + 6, top + pl * 2 + gap + edge, bw - 12, 10);
+  g.fillStyle = '#1c1f1d'; for (const lx of [x0 + bw * .07, x0 + bw * .93 - 12]) g.fillRect(lx, top + pl * 2 + gap + edge - 2, 12, H - top);
+  const plank = (y, h, shade, off) => {
+    g.save(); g.beginPath(); g.rect(x0, y, bw, h); g.clip();
+    if (WOOD.complete && WOOD.naturalWidth) { const k = h / WOOD.naturalHeight * 1.6; const pat = g.createPattern(WOOD, 'repeat'); pat.setTransform(new DOMMatrix([k, 0, 0, k, x0 - off, y - h * .3])); g.fillStyle = pat; } else g.fillStyle = '#a8673a';
+    g.fillRect(x0, y, bw, h);
+    g.fillStyle = `rgba(0,0,0,${shade})`; g.fillRect(x0, y, bw, h);
+    const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, 'rgba(255,235,200,.18)'); gr.addColorStop(.25, 'rgba(255,235,200,0)'); gr.addColorStop(1, 'rgba(0,0,0,.25)'); g.fillStyle = gr; g.fillRect(x0, y, bw, h);
+    g.restore();
+  };
+  plank(top, pl, .28, 0);
+  g.fillStyle = '#0d0a07'; g.fillRect(x0, top + pl, bw, gap);
+  plank(top + pl + gap, pl, .18, 700);
+  plank(top + pl * 2 + gap, edge, .55, 300);
+  const sh = g.createLinearGradient(x0, 0, x0 + bw, 0); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(.15, 'rgba(0,0,0,0)'); sh.addColorStop(.85, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.55)');
+  g.fillStyle = sh; g.fillRect(x0, top, bw, pl * 2 + gap + edge);
+}
 const LK = {}; ['mudguts', 'pissants'].forEach(t => { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@1fcce3c9027abaec267eeabf58119602ba618884/yappers-cup/assets/lockers/lockers-' + t + '.jpg'; LK[t] = i; });
 function drawJerseyPhoto(g, team, o) {
   const w = o.w, h = o.h, base = JIMG[team + (o.back ? '-back' : '-front')];
@@ -259,6 +280,13 @@ function jerseyImg(tm, n, state, lvl) {
   drawJersey(c.getContext('2d'), tm, { w: 360, h: c.height, number: n, back: true, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
   return cache[k] = c;
 }
+function jerseyFront(tm, n, state, lvl) {
+  const k = 'F' + tm + state + lvl; if (cache[k]) return cache[k];
+  const c = document.createElement('canvas'); c.width = 360; c.height = Math.round(360 * RATIO);
+  drawJersey(c.getContext('2d'), tm, { w: 360, h: c.height, number: n, back: false, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
+  return cache[k] = c;
+}
+let lastItems = [];
 function redrawAll() { for (const k in cache) delete cache[k]; drawPreview(); }
 function resize() { DPR = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; }
 addEventListener('resize', resize);
@@ -275,8 +303,7 @@ function room(g, now) {
     g.fillStyle = 'rgba(8,10,8,.42)'; g.fillRect(0, 0, W, H);
     gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(8,10,8,.75)'); gr.addColorStop(.3, 'rgba(8,10,8,0)'); gr.addColorStop(.8, 'rgba(8,10,8,0)'); gr.addColorStop(1, 'rgba(8,10,8,.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     gr = g.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .2, W / 2, H * .45, Math.max(W, H) * .75); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    const by = H * .93; gr = g.createLinearGradient(0, by - 10, 0, by + 10); gr.addColorStop(0, '#a87442'); gr.addColorStop(1, '#5c3a1b'); g.fillStyle = gr; g.fillRect(W * .04, by - 10, W * .92, 18);
-    g.fillStyle = '#2a1a0c'; g.fillRect(W * .1, by + 8, 10, H - by); g.fillRect(W * .9 - 10, by + 8, 10, H - by);
+    drawBench(g);
   } else {
   // lockers
   const lw = Math.max(70, Math.min(110, W / 9)), top = H * .06, bot = H * .86, off = ((-pos * 18) % lw + lw) % lw;
@@ -306,28 +333,41 @@ function frame(now) {
   if (!dragging) { vel *= .9; pos += vel; const tgt = Math.round(pos); if (Math.abs(vel) < .02) pos += (Math.max(0, Math.min(23, tgt)) - pos) * .16; if (pos < -0.4) pos += (-0.4 - pos) * .3; if (pos > 23.4) pos += (23.4 - pos) * .3; }
   const near = Math.max(0, Math.min(23, Math.round(pos))); if (near !== sel) { sel = near; updateBar(); }
   const ry = room(g, now);
-  const sp = Math.min(W * .3, 200), baseW = Math.min(W < 600 ? W * .6 : W * .4, H * .72 / RATIO, 300), t = (now - t0) / 1000;
+  const baseW = Math.min(W < 600 ? W * .6 : W * .4, H * .72 / RATIO, 300), t = (now - t0) / 1000;
   const items = [];
   for (let i = 0; i < 24; i++) {
-    const d = i - pos; if (Math.abs(d) > 7) continue;
-    const ad = Math.abs(d), s = 1 / (1 + ad * .28), x = W / 2 + Math.sign(d) * (1 - Math.exp(-ad * .55)) * sp * 2.4, turn = Math.max(.32, Math.cos(Math.min(1.2, ad * .55)));
-    items.push({ i, d, ad, s, x, turn });
+    const d = i - pos; if (Math.abs(d) > 11) continue;
+    const ad = Math.abs(d), sg = Math.sign(d), w = baseW * (1 / (1 + Math.min(ad, 1) * .12));
+    // packed rail: the picked jumper faces you, neighbours turn side-on and bunch up
+    const off = ad < 1 ? ad * w * .6 : w * .6 + (ad - 1) * w * .17;
+    // left of centre: back turns away; right of centre: swings round to show the front
+    const ang = d <= 0 ? Math.max(-1.36, d * 1.15) : Math.min(Math.PI - 1.36, d * 2.0);
+    items.push({ i, d, ad, w, x: W / 2 + sg * off, ang });
   }
   items.sort((a, b) => b.ad - a.ad);
+  lastItems = [];
   for (const it of items) {
-    const n = it.i + 1, st = board[team + n] || '', w = baseW * it.s, h = w * RATIO, wt = w * it.turn;
-    const sway = Math.sin(t * 1.3 + it.i) * .015 + Math.max(-.12, Math.min(.12, -vel * .5)) * (1 - Math.min(1, it.ad * .3));
+    const n = it.i + 1, st = board[team + n] || '', w = it.w, h = w * RATIO;
+    const c = Math.cos(it.ang), front = c < 0, pw = Math.max(2, w * Math.abs(c)), taper = .14 * Math.abs(Math.sin(it.ang));
+    const sway = Math.sin(t * 1.3 + it.i) * .01 + Math.max(-.1, Math.min(.1, -vel * .4)) * (1 - Math.min(1, it.ad * .4));
+    const lvl = Math.min(4, Math.round(it.ad * .6 + Math.abs(Math.sin(it.ang)) * 1.4));
+    const img = front ? jerseyFront(team, n, st, lvl) : jerseyImg(team, n, st, lvl);
     g.save(); g.translate(it.x, ry); g.rotate(sway);
-    g.globalAlpha = Math.max(0, 1 - it.ad * .12);
-    // soft shadow on the lockers
-    const sg = g.createRadialGradient(wt * .06, h * .6 + w * .13, 0, wt * .06, h * .6 + w * .13, wt * .62); sg.addColorStop(0, 'rgba(0,0,0,.32)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = sg; g.fillRect(-wt, w * .1, wt * 2.2, h * 1.2);
-    g.drawImage(jerseyImg(team, n, st, Math.min(4, Math.round(it.ad))), -wt / 2, w * .1, wt, h);
-    if (st) { // tag
+    if (it.ad < .6) { const sh = g.createRadialGradient(pw * .06, h * .6 + w * .1, 0, pw * .06, h * .6 + w * .1, pw * .62); sh.addColorStop(0, 'rgba(0,0,0,.32)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(-pw, w * .07, pw * 2.2, h * 1.2); }
+    // draw as vertical strips; the far edge is shorter, which sells the turn
+    const N = it.ad < .05 ? 1 : 18, farRight = (it.ang > 0) !== front, iw = img.width, ih = img.height;
+    for (let k = 0; k < N; k++) {
+      const u0 = k / N, u1 = (k + 1) / N, um = (u0 + u1) / 2;
+      const sc = 1 - taper * (farRight ? um : 1 - um);
+      const dh = h * sc, dy = w * .07 + (h - dh) * .5;
+      g.drawImage(img, u0 * iw, 0, iw / N, ih, -pw / 2 + u0 * pw - .3, dy, pw / N + .6, dh);
+    }
+    if (st && it.ad < 1.5) { // tag
       g.rotate(-.12); g.fillStyle = st === 'sold' ? '#CD2A2D' : '#d9a441'; const tw = w * .34, th = w * .12; g.fillRect(-tw / 2, w * .5, tw, th);
       g.fillStyle = '#FFF0D7'; g.font = `${th * .62}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(st === 'sold' ? 'SOLD' : 'ON HOLD', 0, w * .5 + th / 2);
     }
     g.restore();
+    lastItems.push({ i: it.i, x0: it.x - Math.max(pw, 14) / 2, x1: it.x + Math.max(pw, 14) / 2 });
   }
   requestAnimationFrame(frame);
 }
@@ -338,9 +378,10 @@ cv.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastX = e.
 cv.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX, now = performance.now(); moved += Math.abs(dx); const k = -dx / Math.min(W * .3, 200) * .45; pos += k; vel = k / Math.max(1, now - lastT) * 16; lastX = e.clientX; lastT = now; });
 cv.addEventListener('pointerup', e => {
   dragging = false; cv.classList.remove('drag');
-  if (moved < 6) { // tap: centre jersey opens, side jersey slides in
+  if (moved < 6) { // tap: centre footy jumper opens, side footy jumper slides in
     const r = cv.getBoundingClientRect(), x = e.clientX - r.left, dx = x - W / 2;
-    if (Math.abs(dx) < Math.min(W < 600 ? W * .64 : W * .46, 320) * .32) openSheet(sel + 1); else { vel = 0; pos = Math.max(0, Math.min(23, Math.round(pos) + Math.sign(dx))); }
+    const hit = lastItems.slice().reverse().find(o => x >= o.x0 && x <= o.x1);
+    if (hit && hit.i === sel) openSheet(sel + 1); else if (hit) { vel = 0; pos = hit.i; } else { vel = 0; pos = Math.max(0, Math.min(23, Math.round(pos) + Math.sign(dx))); }
   }
 });
 cv.addEventListener('wheel', e => { e.preventDefault(); vel += (e.deltaY + e.deltaX) * .0009; }, { passive: false });
@@ -386,7 +427,7 @@ function setMode() {
   $('#optPick').setAttribute('aria-pressed', String(pick)); $('#optRand').setAttribute('aria-pressed', String(!pick));
   $('#pickT').textContent = pick && order.number != null ? `Lock in #${order.number}` : 'Pick your number';
   $('#pickBox').style.display = pick ? 'block' : 'none';
-  // luck of the draw is the plain jersey: no name on the back
+  // luck of the draw is the plain footy jumper: no name on the back
   $('#nameGrp').style.display = pick ? '' : 'none';
   if (!pick && $('#nameSw').getAttribute('aria-pressed') === 'true') { $('#nameSw').setAttribute('aria-pressed', 'false'); $('#bn').hidden = true; $('#bn').value = ''; order.name = ''; } renderNums(); drawPreview(); sum();
 }
@@ -404,14 +445,14 @@ function drawPreview(c = $('#pv'), num = order.number, name = ($('#nameSw').getA
 function price() { return 100 + (order.pick ? 50 : 0) + (order.name && $('#nameSw').getAttribute('aria-pressed') === 'true' ? 25 : 0); }
 function sum() {
   const p = price(), nm = order.name && $('#nameSw').getAttribute('aria-pressed') === 'true';
-  $('#sum').innerHTML = `<div><span>${TEAMS[team].name} jersey${order.size ? ' · ' + order.size : ''}</span><span>$100</span></div>` +
+  $('#sum').innerHTML = `<div><span>${TEAMS[team].name} footy jumper${order.size ? ' · ' + order.size : ''}</span><span>$100</span></div>` +
     (order.pick ? `<div><span>Lock in ${order.number != null ? '#' + order.number : 'your number'}</span><span>$50</span></div>` : `<div><span>Random number</span><span>Included</span></div>`) +
     (nm ? `<div><span>Name: ${order.name}</span><span>$25</span></div>` : '') + `<div><span>Spot in Yappers Cup 2027</span><span>Included</span></div>` + `<div class="tot"><span>Total</span><span>$${p}</span></div>`;
   $('#pay').textContent = `Pay $${p} · Checkout`;
 }
 function openSheet(n) {
   order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cnMsg').textContent = ''; order.front = false; $('#flip').textContent = 'Show front';
-  $('#sTitle').textContent = `${TEAMS[team].name} jersey`; $('#err2').textContent = '';
+  $('#sTitle').textContent = `${TEAMS[team].name} footy jumper`; $('#err2').textContent = '';
   setMode(); $('#sheet').classList.add('on');
 }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $('#sheet').classList.remove('on'));
@@ -453,7 +494,7 @@ async function afterReturn() {
     if (r.ok) {
       team = r.team; let k = 0; const spin = setInterval(() => { drawPreview(rv, k < 14 ? 1 + Math.floor(Math.random() * 24) : r.number, r.back_name || '', false, r.team); if (++k > 14) clearInterval(spin); }, 90);
       $('#rvT').textContent = `You're #${r.number}!`;
-      $('#rvS').textContent = `${TEAMS[r.team].name} jersey, size ${r.size}${r.back_name ? ', with ' + r.back_name + ' on the back' : ''}. It's locked in, and so is your spot in Yappers Cup 2027. Your confirmation email is on its way.`;
+      $('#rvS').textContent = `${TEAMS[r.team].name} footy jumper, size ${r.size}${r.back_name ? ', with ' + r.back_name + ' on the back' : ''}. It's locked in, and so is your spot in Yappers Cup 2027. Your confirmation email is on its way.`;
       loadBoard(); return;
     }
     await new Promise(res => setTimeout(res, 1500));
