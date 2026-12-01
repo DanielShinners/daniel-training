@@ -91,8 +91,8 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
     <img class="wm" src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
     <h1>Pick your locker room</h1>
     <div class="pkRow">
-      <button class="pkCard" data-go="mudguts"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@21893055fc21d0d9859e431f8d31bad48bdf38fc/yappers-cup/assets/jerseys/mudguts-front.webp" alt="Mudguts footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</span></button>
-      <button class="pkCard" data-go="pissants"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@21893055fc21d0d9859e431f8d31bad48bdf38fc/yappers-cup/assets/jerseys/pissants-front.webp" alt="Pissants footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</span></button>
+      <button class="pkCard" data-go="mudguts"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@581518dbd21b1b95b2db873e809a61051f6aea32/yappers-cup/assets/jerseys/mudguts-front.webp" alt="Mudguts footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</span></button>
+      <button class="pkCard" data-go="pissants"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@581518dbd21b1b95b2db873e809a61051f6aea32/yappers-cup/assets/jerseys/pissants-front.webp" alt="Pissants footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</span></button>
     </div>
   </div>
 </div>
@@ -159,7 +159,7 @@ const TEAMS = {
 const IMGS = {};
 ['shield-mudguts', 'shield-pissants', 'monogram-red'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { redrawAll(); }; i.src = A + n + '.webp'; IMGS[n] = i; });
 const FONT = "Anton, Impact, 'Arial Narrow Bold', sans-serif";
-const JA = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@21893055fc21d0d9859e431f8d31bad48bdf38fc/yappers-cup/assets/jerseys/';
+const JA = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@581518dbd21b1b95b2db873e809a61051f6aea32/yappers-cup/assets/jerseys/';
 const JIMG = {}; let jReady = 0;
 ['mudguts-back', 'pissants-back', 'mudguts-front', 'pissants-front', 'mudguts-back-shade', 'pissants-back-shade'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { if (++jReady === 6) redrawAll(); }; i.src = JA + n + '.webp'; JIMG[n] = i; });
 const RATIO = 900 / 590;
