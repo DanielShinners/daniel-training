@@ -468,20 +468,25 @@ function setView(v) { if (v === false) v = 'back'; if (v === true) v = 'front'; 
 document.querySelectorAll('#flip button').forEach(b => b.onclick = () => { if (b.dataset.v === order.view) return; setView(b.dataset.v); drawPreview(); });
 /* 360: the jumper turns slowly on its own; drag sideways to spin it */
 const SP = { a: 0, v: .011, drag: false, lx: 0, lt: 0, raf: 0, B: null, F: null, key: '' };
+const SIDE = {}; ['mudguts', 'pissants'].forEach(t => { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = `https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4a8ff1a3e3ea08c641ca0d28416c104b8a836beb/yappers-cup/assets/jerseys/${t}-side.webp`; SIDE[t] = i; });
+const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
 function spinPaint() {
-  const c = $('#pv'), g = c.getContext('2d'), jw = 455, jh = Math.round(455 * RATIO), a = SP.a;
+  const c = $('#pv'), g = c.getContext('2d'), jw = 455, jh = Math.round(455 * RATIO), a = SP.a, top = (800 - jh) / 2;
   g.clearRect(0, 0, 600, 800);
   const gr = g.createRadialGradient(300, 300, 20, 300, 340, 380); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 800);
-  const cs = Math.cos(a), sn = Math.sin(a), img = cs >= 0 ? SP.B : SP.F, pw = Math.max(4, jw * Math.abs(cs)), N = 30, taper = .09 * Math.abs(sn);
+  const cs = Math.cos(a), sn = Math.sin(a), face = cs >= 0 ? SP.B : SP.F, side = SIDE[team];
+  const sideOk = side && side.complete && side.naturalWidth, sh = jh * 852 / 900, sTop = top + jh * 24 / 900;
+  const faceW = jw * .95, sideW = sideOk ? sh * side.naturalWidth / side.naturalHeight : faceW * .55;
+  // projected width of a rounded body: full face at 0/180°, side profile at 90/270°
+  const W = Math.sqrt((faceW * cs) ** 2 + (sideW * sn) ** 2), ws = sideOk ? smooth(.8, .93, Math.abs(sn)) : 0;
   const o = SP.o || (SP.o = document.createElement('canvas')); o.width = 600; o.height = 800; const x = o.getContext('2d');
-  const farRight = (sn > 0) === (cs >= 0), top = (800 - jh) / 2;
-  for (let k = 0; k < N; k++) {
-    const u0 = k / N, um = (k + .5) / N, sc = 1 - taper * (farRight ? um : 1 - um), dh = jh * sc;
-    x.drawImage(img, u0 * img.width, 0, img.width / N, img.height, 300 - pw / 2 + u0 * pw - .4, top + (jh - dh) / 2, pw / N + .8, dh);
-  }
+  // side profile sits underneath at full strength and the flat face fades off it, so nothing goes see-through
+  if (ws > 0) { x.save(); x.translate(300, 0); if (sn < 0) x.scale(-1, 1); x.drawImage(side, -W / 2, sTop, W, sh); x.restore(); }
+  if (ws < 1) { x.globalAlpha = 1 - ws; const fw = jw * W / faceW; x.drawImage(face, 300 - fw / 2, top, fw, jh); }
+  x.globalAlpha = 1;
   // light falls off towards the edge that is turning away
-  x.globalCompositeOperation = 'source-atop'; const lg = x.createLinearGradient(300 - pw / 2, 0, 300 + pw / 2, 0), d = .45 * Math.abs(sn);
-  lg.addColorStop(0, `rgba(0,0,0,${farRight ? 0 : d})`); lg.addColorStop(1, `rgba(0,0,0,${farRight ? d : 0})`); x.fillStyle = lg; x.fillRect(0, 0, 600, 800);
+  x.globalCompositeOperation = 'source-atop'; const farRight = (sn > 0) === (cs >= 0), d = .32 * Math.abs(sn) * (1 - ws * .6);
+  const lg = x.createLinearGradient(300 - W / 2, 0, 300 + W / 2, 0); lg.addColorStop(0, `rgba(0,0,0,${farRight ? 0 : d})`); lg.addColorStop(1, `rgba(0,0,0,${farRight ? d : 0})`); x.fillStyle = lg; x.fillRect(0, 0, 600, 800);
   g.drawImage(o, 0, 0);
 }
 function spinLoop(t) {
