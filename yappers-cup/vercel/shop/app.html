@@ -24,6 +24,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pkB{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:260px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:10px 22px;font:400 clamp(16px,4.4vw,22px) var(--d);text-transform:uppercase;letter-spacing:.03em;color:var(--cream);transition:background .2s,color .2s,border-color .2s}
 .pkB img{width:clamp(24px,6vw,32px)}
 .pkCard:hover .pkJ,.pkCard:focus-visible .pkJ{transform:translateY(-6px) scale(1.02)}.pkCard:hover .pkB,.pkCard:focus-visible .pkB{background:var(--cream);color:#101611;border-color:var(--cream)}
+#find{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.75);padding:20px}#find[hidden]{display:none}
+.fbox{position:relative;width:min(420px,100%);background:#141b15;border:1px solid var(--line);border-radius:20px;padding:30px 24px 24px;text-align:center}
+.fbox h2{font:400 32px/1 var(--d);text-transform:uppercase;margin:0 0 10px}.fbox p{color:var(--mute);margin:0 0 18px}
+.fbox input{width:100%;box-sizing:border-box;background:#0e1510;border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:14px 16px;font:16px Archivo,system-ui,sans-serif;margin-bottom:12px}
+.fbox .btn{width:100%}.fbox .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer}
+.fbox .fmsg{margin:12px 0 0;min-height:1.4em;color:#9fd39a}.fbox .fmsg.bad{color:#ff9b85}
+.pkFind{margin-top:clamp(18px,4vh,34px);background:none;border:0;color:var(--mute);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}.pkFind u{color:var(--cream)}
 #gate .err{color:#ff9b85;min-height:1.5em;margin-top:10px}.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 /* layout */
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
@@ -94,8 +101,18 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
       <button class="pkCard" data-go="mudguts"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@e7534293b5a017b334017ad4631af0af60c8e001/yappers-cup/assets/jerseys/mudguts-front.webp" alt="Mudguts footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</span></button>
       <button class="pkCard" data-go="pissants"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@e7534293b5a017b334017ad4631af0af60c8e001/yappers-cup/assets/jerseys/pissants-front.webp" alt="Pissants footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</span></button>
     </div>
+    <button type="button" class="pkFind" id="pkFind">Already got a footy jumper? <u>Pick your 2027 position</u></button>
   </div>
 </div>
+
+<div id="find" hidden><form class="fbox" id="findForm" novalidate>
+  <button type="button" class="x" id="findX" aria-label="Close">×</button>
+  <h2>Pick your 2027 position</h2>
+  <p>Enter the email you used to buy your footy jumper. We'll send you a link to pick your spot.</p>
+  <input type="email" id="findEmail" placeholder="you@example.com" autocomplete="email" required>
+  <button class="btn" type="submit" id="findB">Send me the link</button>
+  <p class="fmsg" id="findMsg" role="alert"></p>
+</form></div>
 
 <div id="app" hidden>
   <header><a href="/"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/lockup-small.webp" alt="Yappers Cup"></a><span class="tag">Footy jumper pre-sale</span></header>
@@ -585,6 +602,7 @@ function enter() {
   $('#gate').remove();
   const pq = new URLSearchParams(location.search).get('pos');
   if (pq) { history.replaceState(null, '', location.pathname); openRoom('mudguts'); return openPositions(pq); }
+  if (new URLSearchParams(location.search).get('find')) { history.replaceState(null, '', location.pathname); $('#pick').hidden = false; return openFind(); }
   if (new URLSearchParams(location.search).get('paid')) return openRoom(JSON.parse(store.get('yc_shop_last') || '{}').team || 'mudguts');
   $('#pick').hidden = false;
 }
@@ -598,7 +616,24 @@ $('#gateForm').onsubmit = async e => {
   if (await unlock(p)) { store.set('yc_shop_pass', p); enter(); }
   else { $('#gateErr').textContent = 'That’s not it.'; $('#gateForm').classList.remove('shake'); void $('#gateForm').offsetWidth; $('#gateForm').classList.add('shake'); }
 };
-(async () => { const p = store.get('yc_shop_pass'); if (p && await unlock(p)) enter(); else $('#pass').focus(); })();
+(async () => {
+  const q = new URLSearchParams(location.search);
+  if (q.get('pos') || q.get('find') || q.get('paid')) return enter();   // links from emails and Stripe skip the passcode
+  const p = store.get('yc_shop_pass'); if (p && await unlock(p)) enter(); else $('#pass').focus();
+})();
+/* ---------- already bought? get a link to pick your position ---------- */
+function openFind() { $('#find').hidden = false; $('#findMsg').textContent = ''; setTimeout(() => $('#findEmail').focus(), 50); }
+$('#pkFind').onclick = openFind; $('#findX').onclick = () => $('#find').hidden = true;
+$('#find').onclick = e => { if (e.target.id === 'find') $('#find').hidden = true; };
+$('#findForm').onsubmit = async e => {
+  e.preventDefault(); const em = $('#findEmail').value.trim(), m = $('#findMsg'), b = $('#findB');
+  if (!/^\S+@\S+\.\S+$/.test(em)) { m.className = 'fmsg bad'; m.textContent = 'Add the email you used at checkout.'; return; }
+  b.disabled = true; b.textContent = 'Sending…';
+  const r = await shop({ action: 'poslink', email: em }).catch(() => ({ ok: false }));
+  b.disabled = false; b.textContent = 'Send me the link';
+  if (r && r.ok) { m.className = 'fmsg'; m.textContent = 'If that email bought a footy jumper, the link is on its way. Check your inbox.'; }
+  else { m.className = 'fmsg bad'; m.textContent = 'That didn’t send. Try again in a sec.'; }
+};
 (document.fonts && document.fonts.ready || Promise.resolve()).then(redrawAll);
 </script>
 </body></html>
