@@ -80,6 +80,7 @@ html.yg-open, html.yg-open body { overflow: hidden; }
 .yg-li { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; margin-top: 4px; border: 1px solid #E2CCA8; border-radius: 6px; background: #fff; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; text-align: left; }
 .yg-li:hover { border-color: var(--ink); }
 .yg-li em { font-style: normal; font-family: var(--display); font-size: 15px; letter-spacing: .03em; color: var(--red); }
+.yg-price b { white-space: nowrap; }
 .yg-li.free em { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #2f8a4e; }
 .yg-li.held, .yg-li.taken { opacity: .55; cursor: default; }
 .yg-li.held em, .yg-li.taken em { color: var(--ink); }
