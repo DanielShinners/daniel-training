@@ -115,7 +115,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
 <div id="sheet"><div class="scrim" data-close></div>
   <div class="panel">
     <button class="x" data-close aria-label="Close">×</button>
-    <div class="prev"><canvas id="pv" width="600" height="800"></canvas><div class="seg" id="flip" role="group" aria-label="Jumper view"><button type="button" data-v="back" aria-pressed="true">Back</button><button type="button" data-v="front" aria-pressed="false">Front</button><button type="button" data-v="spin" aria-pressed="false">360°</button></div></div>
+    <div class="prev"><canvas id="pv" width="600" height="800"></canvas><div class="seg" id="flip" role="group" aria-label="Jumper view"><button type="button" data-v="back" aria-pressed="true">Back</button><button type="button" data-v="front" aria-pressed="false">Front</button></div></div>
     <div>
       <h2 class="t" id="sTitle">Mudguts footy jumper</h2><p class="sub">2027 pre-sale. Take a random number from 1 to 24, or pick any number from 0 to 99. No two on the same team.</p>
       <div class="perk"><b>Includes your spot in Yappers Cup 2027</b><span>Buy a footy jumper and you're locked in to play next year.</span></div>
@@ -539,7 +539,7 @@ function sum() {
 }
 function openSheet(n) {
   if (n != null && board[team + n]) { const nm = names[team + n]; toast(board[team + n] === 'sold' ? `#${n} is sold${nm ? ' to ' + nm : ''}. Pick another number.` : `#${n} is on hold. Pick another number.`); return; }
-  order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; SP.a = 0; SP.v = .011; setView('spin');
+  order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; setView('back');
   $('#sTitle').textContent = `${TEAMS[team].name} footy jumper`; $('#err2').textContent = '';
   setMode(); $('#sheet').classList.add('on');
 }
