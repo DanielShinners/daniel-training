@@ -44,6 +44,16 @@ header img{height:28px;display:block}.lineups{background:none;border:0;box-shado
 .hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);font:800 11px Archivo,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);pointer-events:none;transition:opacity .6s;white-space:nowrap}
 .arrow{position:absolute;top:44%;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,240,215,.25);background:rgba(11,15,12,.55);font:400 22px var(--d);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
 .arrow.l{left:12px}.arrow.r{right:12px}
+/* number scrubber: drag along it to jump straight to any number */
+.scrub{position:relative;display:flex;align-items:stretch;height:46px;margin:0 12px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;z-index:5}
+.scrub i{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;font:400 13px/1 var(--d);color:var(--mute);font-style:normal;min-width:0;transition:color .15s}
+.scrub i.x{color:rgba(255,240,215,.22);text-decoration:line-through}
+.scrub i.on{color:#101611}
+.scrub .knob{position:absolute;top:3px;bottom:3px;left:0;border-radius:999px;background:var(--cream);box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .12s ease-out;pointer-events:none}
+.scrub.drag .knob{transition:none}
+.scrub .pop{position:absolute;bottom:calc(100% + 8px);left:0;width:56px;margin-left:-28px;text-align:center;font:400 34px/1.2 var(--d);background:var(--cream);color:#101611;border-radius:12px;padding:4px 0;opacity:0;transform:translateY(6px);transition:opacity .12s,transform .12s;pointer-events:none}
+.scrub.drag .pop{opacity:1;transform:none}
+@media(max-width:600px){.scrub i{font-size:11px}.scrub i:nth-child(even):not(.on){font-size:0}.scrub i:nth-child(even):not(.on)::after{content:"";width:3px;height:3px;border-radius:50%;background:currentColor}}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;padding-bottom:max(14px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(11,15,12,1),rgba(11,15,12,.85));border-top:1px solid var(--line);z-index:5}
 .bar .num{font:400 44px/1 var(--d)}.bar .meta{flex:1;min-width:0}.bar .meta b{display:block;font:400 18px/1.1 var(--d);text-transform:uppercase;letter-spacing:.03em}.bar .meta span{font-size:13px;line-height:1.35;color:var(--mute);display:block}
 @media(max-width:600px){.bar{flex-wrap:wrap;gap:8px 14px}.bar>div:last-child{width:100%;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;text-align:left!important}.bar>div:last-child br{display:none}.bar .num{font-size:38px}}
@@ -123,6 +133,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
   </div>
   <div id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Drag to browse · Tap a footy jumper</div>
     <button class="arrow l" id="prevB" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow r" id="nextB" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="scrub" id="scrub" role="slider" aria-label="Jump to a number" tabindex="0"></div>
   <div class="bar">
     <div class="num" id="barNum">1</div>
     <div class="meta"><b id="barT">Mudguts #1</b><span id="barS">Available · $100, +$50 to lock in this number</span></div>
@@ -315,7 +326,7 @@ const POSN = { FPL: 'Forward pocket', FF: 'Full forward', FPR: 'Forward pocket',
 const posName = id => { if (!id) return ''; const c = id.split('-')[1] || ''; return POSN[c] || (/^I\d$/.test(c) ? 'Interchange' : c); };
 let POSS = {};
 let RACK = Array.from({ length: 24 }, (_, i) => i + 1);
-function buildRack() { const ex = Object.keys(board).filter(k => k.startsWith(team)).map(k => +k.slice(team.length)).filter(n => n === 0 || n > 24); RACK = [...new Set([...Array.from({ length: 24 }, (_, i) => i + 1), ...ex])].sort((a, b) => a - b); }
+function buildRack() { const ex = Object.keys(board).filter(k => k.startsWith(team)).map(k => +k.slice(team.length)).filter(n => n === 0 || n > 24); RACK = [...new Set([...Array.from({ length: 24 }, (_, i) => i + 1), ...ex])].sort((a, b) => a - b); if (typeof renderScrub === 'function' && document.getElementById('scrub')) renderScrub(); }
 let W = 0, H = 0, DPR = 1, team = 'mudguts', board = {}, names = {}, sel = 0, pos = 0, vel = 0, target = 0, dragging = false, lastX = 0, lastT = 0, moved = 0, t0 = performance.now();
 const cache = {};
 function jerseyImg(tm, n, state, lvl) {
@@ -376,7 +387,7 @@ function room(g, now) {
 function frame(now) {
   const g = ctx; g.setTransform(DPR, 0, 0, DPR, 0, 0);
   // physics
-  if (!dragging) { vel *= .9; pos += vel; const tgt = Math.round(pos); if (Math.abs(vel) < .02) pos += (Math.max(0, Math.min(RACK.length - 1, tgt)) - pos) * .16; if (pos < -0.4) pos += (-0.4 - pos) * .3; if (pos > RACK.length - .6) pos += (RACK.length - .6 - pos) * .3; }
+  if (!dragging && !scrubbing) { vel *= .945; pos += vel; const tgt = Math.round(pos); if (Math.abs(vel) < .02) pos += (Math.max(0, Math.min(RACK.length - 1, tgt)) - pos) * .16; if (pos < -0.4) pos += (-0.4 - pos) * .3; if (pos > RACK.length - .6) pos += (RACK.length - .6 - pos) * .3; }
   const near = Math.max(0, Math.min(RACK.length - 1, Math.round(pos))); if (near !== sel) { sel = near; updateBar(); }
   const ry = room(g, now);
   const baseW = Math.min(W < 600 ? W * .6 : W * .4, H * .72 / RATIO, 300), t = (now - t0) / 1000;
@@ -425,23 +436,47 @@ function frame(now) {
 
 /* input */
 function px(e) { return e.touches ? e.touches[0].clientX : e.clientX; }
-cv.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); $('#hint').style.opacity = 0; });
-cv.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX, now = performance.now(); moved += Math.abs(dx); const k = -dx / Math.min(W * .3, 200) * .45; pos += k; vel = k / Math.max(1, now - lastT) * 16; lastX = e.clientX; lastT = now; });
+let samples = [], stopTap = false;
+cv.addEventListener('pointerdown', e => { stopTap = Math.abs(vel) > .04; dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; samples = [[lastT, pos]]; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); $('#hint').style.opacity = 0; });
+cv.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX, now = performance.now(); moved += Math.abs(dx); pos += -dx / (W < 600 ? 62 : 95); lastX = e.clientX; lastT = now; samples.push([now, pos]); while (samples.length > 2 && now - samples[0][0] > 90) samples.shift(); });
 cv.addEventListener('pointerup', e => {
   dragging = false; cv.classList.remove('drag');
+  // flick: carry on at the speed of the last ~90ms of the drag, then glide to a stop
+  const a = samples[0], b = samples[samples.length - 1]; if (a && b && performance.now() - b[0] < 60 && b[0] > a[0]) vel = Math.max(-1.4, Math.min(1.4, (b[1] - a[1]) / (b[0] - a[0]) * 16));
+  if (moved < 6 && stopTap) return; // touching a spinning rack just stops it
   if (moved < 6) { // tap: centre footy jumper opens, side footy jumper slides in
     const r = cv.getBoundingClientRect(), x = e.clientX - r.left, dx = x - W / 2;
     const hit = lastItems.slice().reverse().find(o => x >= o.x0 && x <= o.x1);
     if (hit && hit.i === sel) openSheet(RACK[sel]); else if (hit) { vel = 0; pos = hit.i; } else { vel = 0; pos = Math.max(0, Math.min(RACK.length - 1, Math.round(pos) + Math.sign(dx))); }
   }
 });
-cv.addEventListener('wheel', e => { e.preventDefault(); vel += (e.deltaY + e.deltaX) * .0009; }, { passive: false });
+cv.addEventListener('wheel', e => { e.preventDefault(); vel += (e.deltaY + e.deltaX) * .0015; }, { passive: false });
+// scrubber
+let scrubbing = false;
+function renderScrub() {
+  const el = $('#scrub'); el.innerHTML = RACK.map((n, i) => `<i data-i="${i}" class="${board[team + n] ? 'x' : ''}">${n}</i>`).join('') + '<span class="knob"></span><span class="pop"></span>';
+  placeKnob();
+}
+function placeKnob() {
+  const el = $('#scrub'), k = el.querySelector('.knob'), p = el.querySelector('.pop'); if (!k) return;
+  const w = el.clientWidth / RACK.length, i = Math.max(0, Math.min(RACK.length - 1, sel));
+  k.style.width = Math.max(w, 26) + 'px'; const x = (i + .5) * w; k.style.transform = `translateX(${x - Math.max(w, 26) / 2}px)`;
+  p.style.left = x + 'px'; p.textContent = RACK[i] ?? '';
+  el.querySelectorAll('i').forEach((t, j) => t.classList.toggle('on', j === i)); el.setAttribute('aria-valuenow', RACK[i] ?? '');
+}
+function scrubTo(e) { const r = $('#scrub').getBoundingClientRect(); const i = Math.max(0, Math.min(RACK.length - 1, Math.floor((e.clientX - r.left) / r.width * RACK.length))); vel = 0; pos = i; $('#hint').style.opacity = 0; }
+$('#scrub').addEventListener('pointerdown', e => { scrubbing = true; $('#scrub').classList.add('drag'); $('#scrub').setPointerCapture(e.pointerId); scrubTo(e); });
+$('#scrub').addEventListener('pointermove', e => { if (scrubbing) scrubTo(e); });
+const endScrub = () => { scrubbing = false; $('#scrub').classList.remove('drag'); };
+$('#scrub').addEventListener('pointerup', endScrub); $('#scrub').addEventListener('pointercancel', endScrub);
+$('#scrub').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+addEventListener('resize', placeKnob);
 addEventListener('keydown', e => { if ($('#sheet').classList.contains('on') || $('#app').hidden) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'Enter') openSheet(RACK[sel]); });
 function step(d) { vel = 0; pos = Math.max(0, Math.min(RACK.length - 1, Math.round(pos) + d)); }
 $('#prevB').onclick = () => step(-1); $('#nextB').onclick = () => step(1);
 
 function updateBar() {
-  const n = RACK[sel], st = board[team + n];
+  const n = RACK[sel], st = board[team + n]; placeKnob();
   $('#barNum').textContent = n; $('#barT').textContent = `${TEAMS[team].name} #${n}`;
   const nm = names[team + n];
   const pn = posName(POSS[team + n]);

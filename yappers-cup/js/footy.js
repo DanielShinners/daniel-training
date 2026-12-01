@@ -63,7 +63,7 @@ export function startFooty() {
       c.strokeStyle = '#140808'; c.lineWidth = 4; c.beginPath(); c.ellipse(cx, TH / 2, 90, 165, 0, 0, Math.PI * 2); c.stroke();
       along(cx, TH / 2, () => {
         c.font = '12px Archivo, Arial, sans-serif';
-        c.fillText('OFFICIAL MATCH BALL', 0, -52); c.fillText('SUNDAY 29 NOVEMBER 2026', 0, -34);
+        c.fillText('OFFICIAL MATCH BALL', 0, -52); c.fillText('MUDGUTS V PISSANTS', 0, -34);
         c.font = '28px Anton, Impact, sans-serif'; c.fillText('MUDGUTS v PISSANTS', 0, 4);
         c.font = '12px Archivo, Arial, sans-serif'; c.fillText('PROUDLY SUPPORTING', 0, 34);
         if (MO.complete && MO.naturalWidth) { const h = 26, w = h * MO.naturalWidth / MO.naturalHeight; c.globalCompositeOperation = 'source-over'; c.filter = 'brightness(0) opacity(.92)'; c.drawImage(MO, -w / 2, 44, w, h); c.filter = 'none'; }

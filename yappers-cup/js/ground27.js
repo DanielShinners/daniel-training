@@ -62,6 +62,7 @@ const money = n => '$' + Math.round(n).toLocaleString('en-AU');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rpc = (fn, body) => fetch(`${SUPA}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
   .then(r => r.ok ? r.json() : r.text().then(t => Promise.reject(new Error(t))));
+const photo27 = body => fetch(`${SUPA}/functions/v1/yc-photo27`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
 const pay = body => fetch(`${SUPA}/functions/v1/yc-pay`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
 function centreText(c, text, x, y) {
   c.textAlign = 'left'; c.textBaseline = 'alphabetic';
@@ -602,7 +603,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     mode = 'team'; curTeam = null; picked = null; hideSheet(); idle = true; $('.yg-crest').hidden = true;
     { const lb = $('.yg-tools [data-a="list"]'); if (lb) lb.hidden = false; }
     $('.yg-tools').hidden = true; $('.yg-legend').hidden = true;
-    setHead('Yappers Cup · Sunday 29 November', 'Choose your team', `Then pick your spot on the ground. Every position is a donation to Movember.`);
+    setHead('Yappers Cup 2027', 'Choose your team', `Then pick your spot on the ground. Every position is a donation to Movember.`);
     const pick = $('.yg-pick'); pick.hidden = false;
     const free = id => POSITIONS.filter(p => p.team === id && p.state === 'free').length;
     pick.innerHTML = Object.entries(TEAMS).map(([id, T]) => `<button type="button" class="yg-tm" data-team="${id}" style="--tc:${T.ui}"><img src="${T.shield}" alt=""><span class="n">${T.name}</span><span class="l">${T.line}</span><span class="f">${free(id)} spots left</span></button>`).join('<span class="yg-vs">vs</span>')
@@ -642,7 +643,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     $('.yg-pick').hidden = true; $('.yg-legend').hidden = true; $('.yg-crest').hidden = true;
     $('.yg-tools').hidden = false; $('.yg-tools [data-a="list"]').hidden = true;
     $('.yg-team').innerHTML = `Mudguts vs Pissants<em>Back to the teams</em>`;
-    setHead('Sunday 29 November · Gosch\'s Paddock', 'The match-ups', `Who's lined up on who. Mudguts on the left of each pair, attacking ${portrait() ? 'down' : 'right'}. Tap a pair for the head to head.`);
+    setHead('Yappers Cup 2026', 'The match-ups', `Who's lined up on who. Mudguts on the left of each pair, attacking ${portrait() ? 'down' : 'right'}. Tap a pair for the head to head.`);
     placeTools();
     fly({ tx: 0, tz: 0, d: fitD() * 0.92, pitch: 1.08, yaw: homeYaw() }, 1500);
   }
@@ -781,7 +782,31 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     y27.position = r.position; await load();
     showSheet(`<p class="yg-sk">You're in · Yappers Cup 2027</p><h3>${esc(TEAMS[p.team].name)} ${esc(p.label.toLowerCase())}</h3>
       <p class="yg-note">That's yours for next year, ${esc(y27.first || 'legend')}. Your name's on the 2027 team sheet. Want a different spot later? Come back and pick again.</p>
-      <div class="yg-btns"><button type="button" class="yg-btn" data-a="close">Done</button><button type="button" class="yg-btn ghost" data-a="field">See the team sheet</button></div>`);
+      <div class="yg-btns"><button type="button" class="yg-btn" data-a="photo27">${p.photo ? 'Change your photo' : 'Add your photo'}</button><button type="button" class="yg-btn ghost" data-a="field">See the team sheet</button></div>`);
+  }
+  // 2027: the jumper owner's headshot, shown on their guernsey and the team sheet. It's kept on the jumper, so it moves with them.
+  function photoSheet27() {
+    const P = y27.position && POSITIONS.find(q => q.id === y27.position), T = TEAMS[y27.team];
+    const render = photo => {
+      showSheet(`<p class="yg-sk">Yappers Cup 2027 · ${T.name}${P ? ' · ' + esc(P.label) : ''}</p><h3>${photo ? 'Your team sheet photo' : 'Add your photo'}</h3>
+        <p class="yg-note">${photo ? 'Looking sharp. It\'s on your spot and the 2027 team sheet.' : `Put a face to the name, ${esc(y27.first || 'legend')}. A clear headshot works best, like a profile pic.`}</p>
+        <div class="yg-photo big"><span class="yg-ph${photo ? ' has' : ''}" style="${photo ? `background-image:url('${esc(photo)}')` : ''}">${photo ? '' : '+'}</span></div>
+        <p class="yg-err" role="alert"></p>
+        <div class="yg-btns"><label class="yg-btn">${photo ? 'Change photo' : 'Take or choose photo'}<input type="file" accept="image/*" hidden></label>${photo ? '<button type="button" class="yg-btn ghost" data-x="remove">Remove</button>' : ''}<button type="button" class="yg-btn ghost" data-a="field">${photo ? 'Done' : 'Skip for now'}</button></div>`);
+      const inp = sheet.querySelector('input[type=file]'), err = sheet.querySelector('.yg-err');
+      inp.onchange = async () => {
+        const file = inp.files[0]; if (!file) return;
+        err.textContent = 'Uploading…';
+        try {
+          const r = await photo27({ jersey: y27.jersey, image: await withTimeout(squarePhoto(file), 20000) });
+          if (!r.ok) { err.textContent = r.error || 'Couldn\'t save that photo. Try again.'; return; }
+          if (P) P.photo = r.photo; dirty = true; render(r.photo);
+        } catch (_) { err.textContent = 'That photo didn\'t work. Try another.'; }
+      };
+      const rm = sheet.querySelector('[data-x=remove]');
+      if (rm) rm.onclick = async () => { const r = await photo27({ jersey: y27.jersey, remove: true }).catch(() => ({ ok: false })); if (r.ok) { if (P) P.photo = ''; dirty = true; render(null); } };
+    };
+    render(P ? P.photo : '');
   }
   function backToField() {
     picked = null; mode = 'field'; hideSheet();
@@ -800,6 +825,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     else if (a === 'field') backToField();
     else if (a === 'claim' && picked) claimForm(picked);
     else if (a === 'claim27' && picked && y27) claim27(picked, b);
+    else if (a === 'photo27' && y27 && y27.jersey) photoSheet27();
     else if (a === 'shop27' && y27) { const t = b.dataset.t; close(); if (y27.onShop) y27.onShop(t); }
     else if (a === 'back' && picked) select(picked);
   });
@@ -816,7 +842,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
   if (y27) {
     setTimeout(() => chooseTeam(y27.team), 50); await load();
     const mine = y27.position && POSITIONS.find(q => q.id === y27.position);
-    if (mine) setTimeout(() => showSheet(`<p class="yg-sk">Yappers Cup 2027 · ${TEAMS[y27.team].name}</p><h3>You're the ${esc(mine.label.toLowerCase())}</h3><p class="yg-note">That spot's reserved for you. Tap another open guernsey if you want to move.</p><div class="yg-btns"><button type="button" class="yg-btn" data-a="field">Look around</button><button type="button" class="yg-btn ghost" data-a="close">Done</button></div>`), 600);
+    if (mine) setTimeout(() => showSheet(`<p class="yg-sk">Yappers Cup 2027 · ${TEAMS[y27.team].name}</p><h3>You're the ${esc(mine.label.toLowerCase())}</h3><p class="yg-note">That spot's reserved for you. Tap another open guernsey if you want to move.</p><div class="yg-btns"><button type="button" class="yg-btn" data-a="field">Look around</button><button type="button" class="yg-btn ghost" data-a="photo27">${mine.photo ? 'Change your photo' : 'Add your photo'}</button></div>`), 600);
     return { close };
   }
   if (paidId || cancelled || qs.has('photo')) history.replaceState(null, '', location.pathname + location.hash);
@@ -830,7 +856,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
         await load(); const T = TEAMS[r.team], pos = POSITIONS.find(q => q.id === r.position);
         curTeam = r.team; chooseTeam(r.team); if (pos) setTimeout(() => fly({ tx: pos.x, tz: pos.z, d: portrait() ? 125 : 150, pitch: 0.98 }, 1200), 300);
         showSheet(`<p class="yg-sk">You're in · ${T.name}</p><h3>${esc(r.name)}, ${esc(pos ? pos.label : r.pos)}</h3>
-          <p class="yg-note">Your name's on the team sheet. Stripe has emailed your receipt. See you at Gosch's Paddock on Sunday 29 November, 12:30pm for a 1pm bounce.</p>
+          <p class="yg-note">Your name's on the team sheet. Stripe has emailed your receipt. See you on match day.</p>
           <div class="yg-btns"><button type="button" class="yg-btn" data-a="field">See the team sheet</button>${saved.token && saved.pos === r.position ? `<button type="button" class="yg-btn ghost" data-x="photo">${pos && pos.photo ? 'Change your photo' : 'Add your photo'}</button>` : ''}</div>`);
         const pb = sheet.querySelector('[data-x=photo]'); if (pb) pb.onclick = () => photoSheet(r.position, saved.token);
       } else if (n < 4) setTimeout(() => tryConfirm(n + 1), 1500);
