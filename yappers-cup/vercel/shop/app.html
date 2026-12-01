@@ -80,6 +80,13 @@ h2.t{font:400 34px/1 var(--d);text-transform:uppercase;margin:0 0 4px}.sub{color
 .perk{background:rgba(205,42,45,.12);border:1px solid rgba(205,42,45,.45);border-radius:12px;padding:10px 14px;margin:-4px 0 4px}.perk b{display:block;font:400 18px/1.15 var(--d);text-transform:uppercase;letter-spacing:.02em}.perk span{font-size:13px;color:var(--mute)}
 .cust{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mute)}.cust input,#cn{width:96px!important;flex:none;margin:0;text-align:center;font:400 20px var(--d);padding:8px}.cust{flex-wrap:wrap}.cust em{font-style:normal;color:#ff9b85;font-weight:600;flex-basis:100%}.cust em.ok{color:#9fd39a}#cn.bad{border-color:#ff6b55!important;box-shadow:0 0 0 3px rgba(255,107,85,.18)}
 .nums button[aria-pressed=true]{background:var(--cream);color:#101611}.nums button:disabled{opacity:.25;text-decoration:line-through;cursor:default}
+.sglink{background:none;border:0;padding:0;font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+#sg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(5,7,6,.72);backdrop-filter:blur(4px)}#sg[hidden]{display:none}
+#sg .card{position:relative;width:100%;max-width:440px;max-height:100%;overflow:auto;background:#131a14;border:1px solid var(--line);border-radius:16px;padding:22px 18px 18px}
+#sg h3{margin:0 0 4px;font:400 28px/1 var(--d);text-transform:uppercase;letter-spacing:.02em}#sg p{margin:0 0 14px;font-size:13px;color:var(--mute)}
+#sg table{width:100%;border-collapse:collapse;font-size:14px}#sg th{font:800 11px Archivo,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 6px 8px}
+#sg td{padding:9px 6px;border-top:1px solid var(--line);white-space:nowrap}#sg td:first-child{font:400 18px/1 var(--d);color:var(--cream)}
+#sg ul{margin:14px 0 0;padding-left:18px;font-size:13px;color:var(--mute);display:grid;gap:6px}#sg ul b{color:var(--cream)}
 .sizes{display:flex;gap:6px;flex-wrap:wrap}.sizes button{flex:1;min-width:48px;background:#0e1510;border:1px solid var(--line);border-radius:10px;padding:10px 0;font:400 17px var(--d)}.sizes button[aria-pressed=true]{background:var(--cream);color:#101611}
 input[type=text],input[type=email],input[type=tel]{width:100%;background:#0e1510;border:1px solid var(--line);border-radius:12px;color:var(--cream);font:inherit;padding:12px 14px;outline:none;margin-bottom:8px}
 input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:.08em;text-transform:uppercase}
@@ -141,6 +148,19 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
   </div>
 </div>
 
+<div id="sg" hidden role="dialog" aria-modal="true" aria-labelledby="sgT"><div class="card">
+  <button type="button" class="x" id="sgX" aria-label="Close size guide">✕</button>
+  <h3 id="sgT">Size guide</h3><p>A general guide based on average Australian men's sizes.</p>
+  <table><thead><tr><th>Size</th><th>Chest</th><th>Height</th><th>Weight</th></tr></thead><tbody>
+  <tr><td>S</td><td>90–96 cm</td><td>165–172 cm</td><td>60–70 kg</td></tr>
+  <tr><td>M</td><td>96–102 cm</td><td>172–178 cm</td><td>70–80 kg</td></tr>
+  <tr><td>L</td><td>102–108 cm</td><td>178–184 cm</td><td>80–90 kg</td></tr>
+  <tr><td>XL</td><td>108–114 cm</td><td>182–188 cm</td><td>90–100 kg</td></tr>
+  <tr><td>2XL</td><td>114–120 cm</td><td>185–192 cm</td><td>100–112 kg</td></tr>
+  <tr><td>3XL</td><td>120–128 cm</td><td>188 cm+</td><td>112 kg+</td></tr>
+  </tbody></table>
+  <ul><li><b>Measure your chest</b> around the fullest part, under the arms. It matters more than height or weight.</li><li><b>Between sizes?</b> Go up for a relaxed fit, down for a snug one.</li><li><b>Women:</b> it's a men's cut, so most will want one size down from usual.</li></ul>
+</div></div>
 <div id="sheet"><div class="scrim" data-close></div>
   <div class="panel">
     <button class="x" data-close aria-label="Close">×</button>
@@ -157,7 +177,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
         <div class="tog"><button class="sw" id="nameSw" aria-pressed="false" aria-label="Add a name"></button><span style="font-size:14px;color:var(--mute)">Add a name above the number</span></div>
         <input id="bn" type="text" maxlength="12" placeholder="Up to 12 letters" hidden autocomplete="off">
       </div>
-      <div class="grp"><div class="l">Size</div><div class="sizes" id="sizes"></div></div>
+      <div class="grp"><div class="l"><span>Size</span><button type="button" class="sglink" id="sgOpen">Size guide</button></div><div class="sizes" id="sizes"></div></div>
       <div class="grp"><div class="l">Your details</div>
         <input id="fn" type="text" placeholder="Full name" autocomplete="name"><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="mo" type="tel" placeholder="Mobile" autocomplete="tel">
         <label class="terms"><input type="checkbox" id="tc"><span>I accept the <a href="/terms.html" target="_blank">terms &amp; conditions</a>. Pre-sale footy jumpers are made to order.</span></label>
@@ -497,6 +517,10 @@ $('#lucky').onclick = () => openSheet(null);
 const order = { number: null, name: '', size: '', front: false, view: 'back' };
 const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
 $('#sizes').innerHTML = SIZES.map(s => `<button type="button" data-s="${s}" aria-pressed="false">${s}</button>`).join('');
+$('#sgOpen').onclick = () => { $('#sg').hidden = false; };
+$('#sgX').onclick = () => { $('#sg').hidden = true; };
+$('#sg').onclick = e => { if (e.target.id === 'sg') $('#sg').hidden = true; };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sg').hidden) { e.stopPropagation(); $('#sg').hidden = true; } }, true);
 $('#sizes').onclick = e => { const b = e.target.closest('button'); if (!b) return; order.size = b.dataset.s; $('#sizes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); sum(); };
 function renderNums() {
   $('#nums').innerHTML = Array.from({ length: 24 }, (_, i) => { const n = i + 1, st = board[team + n]; return `<button type="button" data-n="${n}" ${st ? 'disabled' : ''} aria-pressed="${order.number === n}">${n}</button>`; }).join('');
