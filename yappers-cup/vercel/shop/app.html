@@ -339,9 +339,10 @@ function frame(now) {
     const d = i - pos; if (Math.abs(d) > 11) continue;
     const ad = Math.abs(d), sg = Math.sign(d), w = baseW * (1 / (1 + Math.min(ad, 1) * .12));
     // packed rail: the picked jumper faces you, neighbours turn side-on and bunch up
-    const off = ad < 1 ? ad * w * .6 : w * .6 + (ad - 1) * w * .17;
+    // right side sits a little more open so the fronts read
+    const off = d <= 0 ? (ad < 1 ? ad * w * .6 : w * .6 + (ad - 1) * w * .17) : (ad < 1 ? ad * w * .78 : w * .78 + (ad - 1) * w * .3);
     // left of centre: back turns away; right of centre: swings round to show the front
-    const ang = d <= 0 ? Math.max(-1.36, d * 1.15) : Math.min(Math.PI - 1.36, d * 2.0);
+    const ang = d <= 0 ? Math.max(-1.36, d * 1.15) : Math.min(Math.PI - .9, d * 2.3);
     items.push({ i, d, ad, w, x: W / 2 + sg * off, ang });
   }
   items.sort((a, b) => b.ad - a.ad);
