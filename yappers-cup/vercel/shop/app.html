@@ -50,7 +50,7 @@ h2.t{font:400 34px/1 var(--d);text-transform:uppercase;margin:0 0 4px}.sub{color
 .opt:disabled{opacity:.45}
 .nums{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:4px 0 8px}.nums button{background:#0e1510;border:1px solid var(--line);border-radius:8px;padding:7px 0;font:400 16px var(--d)}
 .perk{background:rgba(205,42,45,.12);border:1px solid rgba(205,42,45,.45);border-radius:12px;padding:10px 14px;margin:-4px 0 4px}.perk b{display:block;font:400 18px/1.15 var(--d);text-transform:uppercase;letter-spacing:.02em}.perk span{font-size:13px;color:var(--mute)}
-.cust{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mute)}.cust input,#cn{width:96px!important;flex:none;margin:0;text-align:center;font:400 20px var(--d);padding:8px}.cust em{font-style:normal;color:#ff9b85}
+.cust{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mute)}.cust input,#cn{width:96px!important;flex:none;margin:0;text-align:center;font:400 20px var(--d);padding:8px}.cust{flex-wrap:wrap}.cust em{font-style:normal;color:#ff9b85;font-weight:600;flex-basis:100%}.cust em.ok{color:#9fd39a}#cn.bad{border-color:#ff6b55!important;box-shadow:0 0 0 3px rgba(255,107,85,.18)}
 .nums button[aria-pressed=true]{background:var(--cream);color:#101611}.nums button:disabled{opacity:.25;text-decoration:line-through;cursor:default}
 .sizes{display:flex;gap:6px;flex-wrap:wrap}.sizes button{flex:1;min-width:48px;background:#0e1510;border:1px solid var(--line);border-radius:10px;padding:10px 0;font:400 17px var(--d)}.sizes button[aria-pressed=true]{background:var(--cream);color:#101611}
 input[type=text],input[type=email],input[type=tel]{width:100%;background:#0e1510;border:1px solid var(--line);border-radius:12px;color:var(--cream);font:inherit;padding:12px 14px;outline:none;margin-bottom:8px}
@@ -437,13 +437,16 @@ $('#sizes').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 function renderNums() {
   $('#nums').innerHTML = Array.from({ length: 24 }, (_, i) => { const n = i + 1, st = board[team + n]; return `<button type="button" data-n="${n}" ${st ? 'disabled' : ''} aria-pressed="${order.number === n}">${n}</button>`; }).join('');
 }
-$('#nums').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; order.number = +b.dataset.n; $('#cn').value = ''; $('#cnMsg').textContent = ''; setMode(); };
+$('#nums').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; order.number = +b.dataset.n; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; setMode(); };
 $('#cn').oninput = () => {
   const v = $('#cn').value.replace(/\D/g, '').slice(0, 2); $('#cn').value = v; const msg = $('#cnMsg');
-  if (v === '') { msg.textContent = ''; return; }
+  if (v === '') { msg.textContent = ''; $('#cn').classList.remove('bad'); order.number = null; setMode(); return; }
   const n = +v;
-  if (board[team + n]) { msg.textContent = `#${n} is taken`; order.number = null; }
-  else { msg.textContent = ''; order.number = n; }
+  const st = board[team + n];
+  $('#cn').classList.toggle('bad', !!st);
+  if (st) { msg.textContent = st === 'sold' ? `#${n} is already taken. Try another.` : `#${n} is on hold while someone checks out. Try another.`; order.number = null; }
+  else { msg.textContent = n > 24 || n === 0 ? `#${n} is free` : ''; order.number = n; }
+  msg.classList.toggle('ok', !st);
   setMode();
 };
 function setMode() {
@@ -456,7 +459,7 @@ function setMode() {
   if (!pick && $('#nameSw').getAttribute('aria-pressed') === 'true') { $('#nameSw').setAttribute('aria-pressed', 'false'); $('#bn').hidden = true; $('#bn').value = ''; order.name = ''; } renderNums(); drawPreview(); sum();
 }
 $('#optPick').onclick = () => { order.pick = true; if (order.number == null) { const free = Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !board[team + n]); order.number = free.includes(sel + 1) ? sel + 1 : free[0] ?? null; } setMode(); };
-$('#optRand').onclick = () => { order.pick = false; order.number = null; $('#cn').value = ''; $('#cnMsg').textContent = ''; setMode(); };
+$('#optRand').onclick = () => { order.pick = false; order.number = null; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; setMode(); };
 $('#nameSw').onclick = () => { const on = $('#nameSw').getAttribute('aria-pressed') !== 'true'; $('#nameSw').setAttribute('aria-pressed', String(on)); $('#bn').hidden = !on; if (on) $('#bn').focus(); else { $('#bn').value = ''; order.name = ''; } drawPreview(); sum(); };
 $('#bn').oninput = () => { const v = $('#bn').value.toUpperCase().replace(/[^A-Z .'-]/g, '').slice(0, 12); $('#bn').value = v; order.name = v.trim(); drawPreview(); sum(); };
 function setView(f) { order.front = f; document.querySelectorAll('#flip button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'front') === f))); }
@@ -485,7 +488,7 @@ function sum() {
   $('#pay').textContent = `Pay $${p} · Checkout`;
 }
 function openSheet(n) {
-  pvAng = 0; order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cnMsg').textContent = ''; setView(false);
+  pvAng = 0; order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; setView(false);
   $('#sTitle').textContent = `${TEAMS[team].name} footy jumper`; $('#err2').textContent = '';
   setMode(); $('#sheet').classList.add('on');
 }
