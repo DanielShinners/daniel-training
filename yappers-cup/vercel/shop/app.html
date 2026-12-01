@@ -91,7 +91,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
 <div id="sheet"><div class="scrim" data-close></div>
   <div class="panel">
     <button class="x" data-close aria-label="Close">×</button>
-    <div class="prev"><canvas id="pv" width="600" height="700"></canvas><button class="flip" id="flip">Show front</button></div>
+    <div class="prev"><canvas id="pv" width="600" height="800"></canvas><button class="flip" id="flip">Show front</button></div>
     <div>
       <h2 class="t" id="sTitle">Mudguts jersey</h2><p class="sub">2026 pre-sale. Every jersey has a number from 1 to 24, and no two are the same.</p>
       <div class="grp"><div class="l">Your number</div>
@@ -114,7 +114,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
   </div>
 </div>
 
-<div id="reveal"><canvas id="rv" width="600" height="700"></canvas><h1 id="rvT">You're in</h1><p id="rvS"></p><button class="btn ghost" id="rvB">Back to the locker room</button></div>
+<div id="reveal"><canvas id="rv" width="600" height="800"></canvas><h1 id="rvT">You're in</h1><p id="rvS"></p><button class="btn ghost" id="rvB">Back to the locker room</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -134,6 +134,31 @@ const TEAMS = {
 const IMGS = {};
 ['shield-mudguts', 'shield-pissants', 'monogram-red'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { redrawAll(); }; i.src = A + n + '.webp'; IMGS[n] = i; });
 const FONT = "Anton, Impact, 'Arial Narrow Bold', sans-serif";
+const JA = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@940b4b5dc89c719cbfe021806a63e4843d4d39ba/yappers-cup/assets/jerseys/';
+const JIMG = {}; let jReady = 0;
+['mudguts-back', 'pissants-back', 'mudguts-front', 'pissants-front', 'mudguts-back-shade', 'pissants-back-shade'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { if (++jReady === 6) redrawAll(); }; i.src = JA + n + '.webp'; JIMG[n] = i; });
+const RATIO = 900 / 590;
+function drawJerseyPhoto(g, team, o) {
+  const w = o.w, h = o.h, base = JIMG[team + (o.back ? '-back' : '-front')];
+  g.drawImage(base, 0, 0, w, h);
+  if (o.back) {
+    const mk = () => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+    const t = mk(), x = t.getContext('2d');
+    x.fillStyle = '#F6EAD2'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    const name = o.name, num = o.number == null ? '?' : String(o.number);
+    const wide = (txt, by) => { x.save(); x.translate(w * .5, by); x.scale(1.32, 1); x.fillText(txt, 0, 0); x.restore(); };
+    if (name) {
+      let fs = h * .05; x.font = `${fs}px ${FONT}`; while (x.measureText(name).width > w * .58 && fs > 8) { fs -= .5; x.font = `${fs}px ${FONT}`; }
+      x.fillText(name, w * .5, h * .262);
+      x.font = `${h * .22}px ${FONT}`; wide(num, h * .5);
+    } else { x.font = `${h * .27}px ${FONT}`; wide(num, h * .52); }
+    // fabric shading only inside the print
+    const sh = mk(), y = sh.getContext('2d'); y.drawImage(JIMG[team + '-back-shade'], 0, 0, w, h); y.globalCompositeOperation = 'destination-in'; y.drawImage(t, 0, 0);
+    x.globalCompositeOperation = 'multiply'; x.drawImage(sh, 0, 0);
+    g.drawImage(t, 0, 0);
+  }
+  if (o.dim) { g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(6,9,7,${o.dim})`; g.fillRect(0, 0, w, h); g.restore(); }
+}
 
 function guernseyPath(g, w, h) {
   // sleeveless AFL guernsey, origin top-left of a w x h box
@@ -153,6 +178,7 @@ function guernseyPath(g, w, h) {
 }
 function drawJersey(c, team, o) {
   // o: { w, h, number, name, back:true, dim:0..1 }
+  if (jReady === 6) return drawJerseyPhoto(c, team, o);
   const T = TEAMS[team], w = o.w, h = o.h, g = c;
   const body = guernseyPath(g, w, h);
   g.save(); g.clip(body);
@@ -224,8 +250,8 @@ let W = 0, H = 0, DPR = 1, team = 'mudguts', board = {}, sel = 0, pos = 0, vel =
 const cache = {};
 function jerseyImg(tm, n, state, lvl) {
   const k = tm + n + state + lvl; if (cache[k]) return cache[k];
-  const c = document.createElement('canvas'); c.width = 360; c.height = 420;
-  drawJersey(c.getContext('2d'), tm, { w: 360, h: 420, number: n, back: true, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
+  const c = document.createElement('canvas'); c.width = 360; c.height = Math.round(360 * RATIO);
+  drawJersey(c.getContext('2d'), tm, { w: 360, h: c.height, number: n, back: true, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
   return cache[k] = c;
 }
 function redrawAll() { for (const k in cache) delete cache[k]; drawPreview(); }
@@ -262,7 +288,7 @@ function frame(now) {
   if (!dragging) { vel *= .9; pos += vel; const tgt = Math.round(pos); if (Math.abs(vel) < .02) pos += (Math.max(0, Math.min(23, tgt)) - pos) * .16; if (pos < -0.4) pos += (-0.4 - pos) * .3; if (pos > 23.4) pos += (23.4 - pos) * .3; }
   const near = Math.max(0, Math.min(23, Math.round(pos))); if (near !== sel) { sel = near; updateBar(); }
   const ry = room(g, now);
-  const sp = Math.min(W * .3, 200), baseW = Math.min(W < 600 ? W * .64 : W * .46, H * .7 / 1.17, 320), t = (now - t0) / 1000;
+  const sp = Math.min(W * .3, 200), baseW = Math.min(W < 600 ? W * .6 : W * .4, H * .72 / RATIO, 300), t = (now - t0) / 1000;
   const items = [];
   for (let i = 0; i < 24; i++) {
     const d = i - pos; if (Math.abs(d) > 7) continue;
@@ -271,7 +297,7 @@ function frame(now) {
   }
   items.sort((a, b) => b.ad - a.ad);
   for (const it of items) {
-    const n = it.i + 1, st = board[team + n] || '', w = baseW * it.s, h = w * 1.17, wt = w * it.turn;
+    const n = it.i + 1, st = board[team + n] || '', w = baseW * it.s, h = w * RATIO, wt = w * it.turn;
     const sway = Math.sin(t * 1.3 + it.i) * .015 + Math.max(-.12, Math.min(.12, -vel * .5)) * (1 - Math.min(1, it.ad * .3));
     g.save(); g.translate(it.x, ry); g.rotate(sway);
     g.globalAlpha = Math.max(0, 1 - it.ad * .12);
@@ -279,7 +305,7 @@ function frame(now) {
     const sg = g.createRadialGradient(wt * .06, h * .6 + w * .13, 0, wt * .06, h * .6 + w * .13, wt * .62); sg.addColorStop(0, 'rgba(0,0,0,.32)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = sg; g.fillRect(-wt, w * .1, wt * 2.2, h * 1.2);
     drawHanger(g, 0, -w * .02, wt);
-    g.drawImage(jerseyImg(team, n, st, Math.min(4, Math.round(it.ad))), -wt / 2, w * .13, wt, h);
+    g.drawImage(jerseyImg(team, n, st, Math.min(4, Math.round(it.ad))), -wt / 2, w * .1, wt, h);
     if (st) { // tag
       g.rotate(-.12); g.fillStyle = st === 'sold' ? '#CD2A2D' : '#d9a441'; const tw = w * .34, th = w * .12; g.fillRect(-tw / 2, w * .5, tw, th);
       g.fillStyle = '#FFF0D7'; g.font = `${th * .62}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(st === 'sold' ? 'SOLD' : 'ON HOLD', 0, w * .5 + th / 2);
@@ -341,11 +367,12 @@ $('#optRand').onclick = () => { order.number = null; setMode(); };
 $('#nameSw').onclick = () => { const on = $('#nameSw').getAttribute('aria-pressed') !== 'true'; $('#nameSw').setAttribute('aria-pressed', String(on)); $('#bn').hidden = !on; if (on) $('#bn').focus(); else { $('#bn').value = ''; order.name = ''; } drawPreview(); sum(); };
 $('#bn').oninput = () => { const v = $('#bn').value.toUpperCase().replace(/[^A-Z .'-]/g, '').slice(0, 12); $('#bn').value = v; order.name = v.trim(); drawPreview(); sum(); };
 $('#flip').onclick = () => { order.front = !order.front; $('#flip').textContent = order.front ? 'Show back' : 'Show front'; drawPreview(); };
-function drawPreview(c = $('#pv'), num = order.number, name = order.name, front = order.front, tm = team) {
+function drawPreview(c = $('#pv'), num = order.number, name = ($('#nameSw').getAttribute('aria-pressed') === 'true' ? order.name : ''), front = order.front, tm = team) {
   const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
-  const gr = g.createRadialGradient(300, 260, 20, 300, 300, 340); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 700);
-  g.save(); g.translate(300, 40); drawHanger(g, 0, 0, 440); g.restore();
-  g.save(); g.translate(80, 95); drawJersey(g, tm, { w: 440, h: 515, number: num, name: front ? '' : (name && $('#nameSw').getAttribute('aria-pressed') === 'true' ? name : ''), back: !front }); g.restore();
+  const gr = g.createRadialGradient(300, 300, 20, 300, 340, 380); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 800);
+  g.save(); g.translate(300, 22); drawHanger(g, 0, 0, 440); g.restore();
+  const jw = 455, jh = Math.round(455 * RATIO); const off = document.createElement('canvas'); off.width = jw; off.height = jh;
+  drawJersey(off.getContext('2d'), tm, { w: jw, h: jh, number: num, name: front ? '' : name, back: !front }); g.drawImage(off, 300 - jw / 2, 70);
 }
 function price() { return 100 + (order.number != null ? 50 : 0) + (order.name && $('#nameSw').getAttribute('aria-pressed') === 'true' ? 25 : 0); }
 function sum() {
