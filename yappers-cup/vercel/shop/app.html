@@ -117,7 +117,7 @@ input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:
     <button class="x" data-close aria-label="Close">×</button>
     <div class="prev"><canvas id="pv" width="600" height="800"></canvas><div class="seg" id="flip" role="group" aria-label="Jumper view"><button type="button" data-v="back" aria-pressed="true">Back</button><button type="button" data-v="front" aria-pressed="false">Front</button><button type="button" data-v="spin" aria-pressed="false">360</button></div></div>
     <div>
-      <h2 class="t" id="sTitle">Mudguts footy jumper</h2><p class="sub">2026 pre-sale. Take a random number from 1 to 24, or pick any number from 0 to 99. No two on the same team.</p>
+      <h2 class="t" id="sTitle">Mudguts footy jumper</h2><p class="sub">2027 pre-sale. Take a random number from 1 to 24, or pick any number from 0 to 99. No two on the same team.</p>
       <div class="perk"><b>Includes your spot in Yappers Cup 2027</b><span>Buy a footy jumper and you're locked in to play next year.</span></div>
       <div class="grp"><div class="l">Your number</div>
         <button class="opt" id="optPick"><span class="r"></span><div><b id="pickT">Lock in #7</b><span>Any number from 0 to 99, e.g. 69</span></div><span class="p">+$50</span></button>
@@ -267,7 +267,7 @@ function drawJersey(c, team, o) {
       const fs = h * .34; g.font = `${fs}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.lineWidth = fs * .09; g.strokeStyle = T.out; g.strokeText('?', cx, ny); g.fillStyle = T.num; g.fillText('?', cx, ny);
     }
     // small YC at the nape
-    g.fillStyle = 'rgba(255,240,215,.55)'; g.font = `${h * .028}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('YAPPERS CUP · 2026', cx, h * .095);
+    g.fillStyle = 'rgba(255,240,215,.55)'; g.font = `${h * .028}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('YAPPERS CUP · 2027', cx, h * .095);
   } else {
     const sh = IMGS['shield-' + team]; if (sh && sh.complete && sh.naturalWidth) { const sw = w * .2; g.drawImage(sh, w * .64 - sw / 2, h * .2, sw, sw * sh.naturalHeight / sh.naturalWidth); }
     g.fillStyle = T.num; g.font = `${h * .03}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('MOVEMBER', w * .36, h * .23);
