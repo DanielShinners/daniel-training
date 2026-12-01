@@ -665,7 +665,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
         <p class="yg-blurb">${esc(blurbFor(p.code))}</p>
         <div class="yg-price"><b>Open</b><span>for Yappers Cup 2027</span></div>
         <ol class="yg-steps"><li><b>Buy a ${TEAMS[p.team].name} footy jumper</b> in the locker room. Every jumper comes with a spot in 2027.</li><li><b>Confirm your position</b> straight after you pay. Pick ${esc(p.label.toLowerCase())} if it's still open.</li><li><b>Your name goes on the 2027 team sheet.</b></li></ol>
-        <div class="yg-btns"><button type="button" class="yg-btn" data-a="shop27" data-team="${p.team}">Shop now</button><button type="button" class="yg-btn ghost" data-a="field">Back</button></div>`);
+        <div class="yg-btns"><button type="button" class="yg-btn" data-a="shop27" data-t="${p.team}">Shop now</button><button type="button" class="yg-btn ghost" data-a="field">Back</button></div>`);
       return;
     }
     if (y27) {
@@ -800,7 +800,7 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     else if (a === 'field') backToField();
     else if (a === 'claim' && picked) claimForm(picked);
     else if (a === 'claim27' && picked && y27) claim27(picked, b);
-    else if (a === 'shop27' && y27) { const t = b.dataset.team; close(); if (y27.onShop) y27.onShop(t); }
+    else if (a === 'shop27' && y27) { const t = b.dataset.t; close(); if (y27.onShop) y27.onShop(t); }
     else if (a === 'back' && picked) select(picked);
   });
   const onKey = e => { if (e.key === 'Escape') { if (!sheet.hidden && mode !== 'team') backToField(); else close(); } };
