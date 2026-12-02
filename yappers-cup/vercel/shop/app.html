@@ -654,7 +654,7 @@ async function afterReturn() {
 $('#rvB').onclick = () => $('#reveal').classList.remove('on');
 $('#rvP').onclick = () => { $('#reveal').classList.remove('on'); openPositions($('#rvP').dataset.j); };
 /* ---------- 2027 positions: the same ground as the 2026 team picker ---------- */
-const G27 = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@5bc01a85819dbdd198e814b1273db7d3174e41d6/yappers-cup/';
+const G27 = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@de32816e0d47a1ee99c79c85532b6e7cb4ab77a9/yappers-cup/';
 async function loadG27() {
   if (!document.querySelector('link[data-g27]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = G27 + 'css/ground.css'; l.dataset.g27 = 1; document.head.appendChild(l); await new Promise(r => { l.onload = r; l.onerror = r; }); }
   window.YC_CONFIG = { supabaseUrl: SB, supabaseKey: KEY, assetBase: G27 };
