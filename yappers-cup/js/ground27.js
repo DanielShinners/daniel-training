@@ -779,7 +779,9 @@ export async function openGround({ team, onClose, y27 = null } = {}) {
     const err = sheet.querySelector('.yg-err'); btn.disabled = true; btn.textContent = 'Reserving…';
     const r = await rpc('yc_claim_2027', { p_jersey: y27.jersey, p_position: p.id }).catch(() => ({ ok: false }));
     if (!r.ok) { if (err) err.textContent = r.error || 'That didn\'t go through. Try again.'; btn.disabled = false; btn.textContent = 'Try again'; load(); return; }
-    y27.position = r.position; await load();
+    y27.position = r.position;
+    fetch(`${SUPA}/functions/v1/yc-shop`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'posmail', jersey: y27.jersey }) }).catch(() => {});
+    await load();
     showSheet(`<p class="yg-sk">You're in · Yappers Cup 2027</p><h3>${esc(TEAMS[p.team].name)} ${esc(p.label.toLowerCase())}</h3>
       <p class="yg-note">That's yours for next year, ${esc(y27.first || 'legend')}. Your name's on the 2027 team sheet. Want a different spot later? Come back and pick again.</p>
       <div class="yg-btns"><button type="button" class="yg-btn" data-a="photo27">${p.photo ? 'Change your photo' : 'Add your photo'}</button><button type="button" class="yg-btn ghost" data-a="field">See the team sheet</button></div>`);
