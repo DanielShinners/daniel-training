@@ -10,7 +10,7 @@
 <body><p>Opening the locker room…</p>
 <noscript><h1>Yappers Cup 2027 locker room</h1><p>Grab a Mudguts or Pissants footy jumper and lock in your spot in Yappers Cup 2027. Spots from $100, all profits to Movember. Turn on JavaScript to shop.</p></noscript>
 <script>
-fetch('https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@3a7da9016ea414b4947ba6f48fefbbd895e90a82/yappers-cup/vercel/shop/app.html')
+fetch('https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@e0b40ea8e9df7900513451aaefcef1343734df15/yappers-cup/vercel/shop/app.html')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
   .then(h => { document.open(); document.write(h); document.close(); })
   .catch(() => { document.querySelector('p').textContent = 'Couldn\'t load. Check your signal and refresh.'; });
