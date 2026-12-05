@@ -701,7 +701,11 @@ $('#gateForm').onsubmit = async e => {
 (async () => {
   const q = new URLSearchParams(location.search);
   if (q.get('pos') || q.get('find') || q.get('paid') || q.get('lineups')) return enter();   // links from emails and Stripe skip the passcode
-  const p = store.get('yc_shop_pass') || ''; if (await unlock(p)) enter(); else { $('#gate').hidden = false; $('#pass').focus(); }   // shop is open: no passcode needed
+  const p = store.get('yc_shop_pass') || '';
+  // the shop is open, so show the locker rooms straight away and check the passcode in the background;
+  // if a passcode is ever switched back on, the next load shows the gate first
+  if (!store.get('yc_gate_on')) { enter(); unlock(p).then(ok => { if (!ok) { store.set('yc_gate_on', '1'); location.reload(); } }); return; }
+  if (await unlock(p)) { store.set('yc_gate_on', ''); enter(); } else { $('#gate').hidden = false; $('#pass').focus(); }
 })();
 /* ---------- already bought? get a link to pick your position ---------- */
 function openFind() { $('#find').hidden = false; $('#findMsg').textContent = ''; setTimeout(() => $('#findEmail').focus(), 50); }
