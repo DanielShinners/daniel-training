@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Locker room · Yappers Cup 2027 footy jumpers</title><meta name="description" content="The Yappers Cup locker room. Grab your Mudguts or Pissants footy jumper, pick your number and name, and lock in your spot in Yappers Cup 2027 for Movember."><link rel="canonical" href="https://yapperscup.com/shop/"><meta name="theme-color" content="#0b0f0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0f0c;--ink2:#131a14;--card:#18221a;--line:#2b3a2e;--cream:#FFF0D7;--mute:rgba(255,240,215,.62);--red:#CD2A2D;--d:Anton,Impact,'Arial Narrow Bold',sans-serif;--display:var(--d);--body:Archivo,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.d{font-family:var(--d);text-transform:uppercase;letter-spacing:.02em;font-weight:400}
+/* gate (only shown if a passcode is ever switched back on) */
+#gate[hidden]{display:none}
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#24301f 0%,#0b0f0c 70%);padding:24px}
+#gate .box{width:min(360px,100%);text-align:center}#gate img{width:220px;max-width:70%;margin-bottom:18px}
+#gate h1{font:400 44px/1 var(--d);text-transform:uppercase;margin:0 0 6px}#gate p{color:var(--mute);margin:0 0 22px}
+#gate input{width:100%;text-align:center;font:400 34px/1 var(--d);letter-spacing:.3em;text-transform:uppercase;background:#0e1510;border:1px solid var(--line);color:var(--cream);border-radius:14px;padding:14px;outline:none}
+#gate input:focus{border-color:var(--cream)}#gate button{margin-top:12px;width:100%;background:var(--red);color:var(--cream);border:0;border-radius:4px;padding:15px;font:400 19px/1 var(--d);text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+#pick{position:fixed;inset:0;z-index:40;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#24301f 0%,#0b0f0c 70%);display:flex;justify-content:center;padding:28px 16px}
+#pick[hidden]{display:none}.pk{width:min(880px,100%);text-align:center;margin:auto 0}.pk .wm{width:170px;max-width:50%;margin-bottom:10px}
+.pk h1{font:400 clamp(30px,7vw,52px)/1 var(--d);text-transform:uppercase;margin:0 0 clamp(18px,4vh,36px)}
+.pkRow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2.5vw,40px)}
+.pkCard{background:none;border:0;padding:0;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.5vh,22px)}
+.pkJ{display:block;width:100%;padding:clamp(4px,1.5vw,30px) clamp(0px,1vw,24px) 0;border-radius:22px;background:radial-gradient(ellipse at 50% 45%,rgba(255,240,215,.08),rgba(255,240,215,0) 65%);transition:transform .3s}
+.pkJ{position:relative}.pkJ::after{content:"";position:absolute;left:18%;right:18%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));z-index:0}
+.pkJ img{position:relative;z-index:1;display:block;width:100%;max-height:56vh;object-fit:contain}
+.pkB{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:260px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:10px 22px;font:400 clamp(16px,4.4vw,22px) var(--d);text-transform:uppercase;letter-spacing:.03em;color:var(--cream);transition:background .2s,color .2s,border-color .2s}
+.pkB img{width:clamp(24px,6vw,32px)}
+.pkCard:hover .pkJ,.pkCard:focus-visible .pkJ{transform:translateY(-6px) scale(1.02)}.pkCard:hover .pkB,.pkCard:focus-visible .pkB{background:var(--cream);color:#101611;border-color:var(--cream)}
+#find{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.75);padding:20px}#find[hidden]{display:none}
+.fbox{position:relative;width:min(420px,100%);background:#141b15;border:1px solid var(--line);border-radius:20px;padding:44px 24px 24px;text-align:center}
+.fbox h2{font:400 32px/1 var(--d);text-transform:uppercase;margin:0 0 10px;padding:0 34px}.fbox p{color:var(--mute);margin:0 0 18px}
+.fbox input{width:100%;box-sizing:border-box;background:#0e1510;border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:14px 16px;font:16px Archivo,system-ui,sans-serif;margin-bottom:12px}
+.fbox .btn{width:100%}.fbox .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer}
+.fbox .fmsg{margin:12px 0 0;min-height:1.4em;color:#9fd39a}.fbox .fmsg.bad{color:#ff9b85}
+.pkFind{margin-top:clamp(18px,4vh,34px);background:none;border:0;color:var(--mute);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}.pkFind u{color:var(--cream)}
+#gate .err{color:#ff9b85;min-height:1.5em;margin-top:10px}.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* layout */
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));z-index:5}
+header img{height:28px;display:block}.lineups{background:none;border:0;box-shadow:inset 0 0 0 2px var(--cream);border-radius:4px;padding:9px 14px;font:400 15px/1 var(--d);letter-spacing:.05em;text-transform:uppercase;color:var(--cream);cursor:pointer}.lineups:hover{background:var(--cream);color:#101611}@media(max-width:600px){header .tag{display:none}}header .tag{font:400 15px var(--d);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.teams{display:flex;gap:12px;justify-content:center;padding:0 18px 6px;z-index:5}
+.teams button{display:flex;align-items:center;justify-content:center;gap:14px;min-width:min(200px,42vw);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:10px 30px 10px 22px;font:400 18px var(--d);text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.teams button img{width:28px}.teams button[aria-pressed=true]{background:var(--cream);color:#101611;border-color:var(--cream)}
+#stage{flex:1;position:relative;min-height:0}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#cv.drag{cursor:grabbing}
+.hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);font:800 11px Archivo,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.arrow{position:absolute;top:44%;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,240,215,.25);background:rgba(11,15,12,.55);font:400 22px var(--d);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.arrow.l{left:12px}.arrow.r{right:12px}
+/* number scrubber: drag along it to jump straight to any number */
+.scrub{position:relative;display:flex;align-items:stretch;height:46px;margin:0 12px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;z-index:5}
+.scrub i{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;font:400 13px/1 var(--d);color:var(--mute);font-style:normal;min-width:0;transition:color .15s}
+.scrub i.gone{color:rgba(255,240,215,.22);text-decoration:line-through}
+.scrub i.on{color:#101611}
+.scrub .knob{position:absolute;top:3px;bottom:3px;left:0;border-radius:999px;background:var(--cream);box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .12s ease-out;pointer-events:none}
+.scrub.drag .knob{transition:none}
+.scrub .pop{position:absolute;bottom:calc(100% + 8px);left:0;width:56px;margin-left:-28px;text-align:center;font:400 34px/1.2 var(--d);background:var(--cream);color:#101611;border-radius:12px;padding:4px 0;opacity:0;transform:translateY(6px);transition:opacity .12s,transform .12s;pointer-events:none}
+.scrub.drag .pop{opacity:1;transform:none}
+@media(max-width:600px){.scrub i{font-size:11px}.scrub i:nth-child(even):not(.on){font-size:0}.scrub i:nth-child(even):not(.on)::after{content:"";width:3px;height:3px;border-radius:50%;background:currentColor}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;padding-bottom:max(14px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(11,15,12,1),rgba(11,15,12,.85));border-top:1px solid var(--line);z-index:5}
+.bar .num{font:400 44px/1 var(--d)}.bar .meta{flex:1;min-width:0}.bar .meta b{display:block;font:400 18px/1.1 var(--d);text-transform:uppercase;letter-spacing:.03em}.bar .meta span{font-size:13px;line-height:1.35;color:var(--mute);display:block}
+@media(max-width:600px){.bar{flex-wrap:wrap;gap:8px 14px}.bar>div:last-child{width:100%;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;text-align:left!important}.bar>div:last-child br{display:none}.bar .num{font-size:38px}}
+.btn{background:var(--red);color:var(--cream);border:0;border-radius:4px;padding:13px 24px;font:400 19px/1 var(--d);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;cursor:pointer;transition:transform .15s,background .15s}.btn:not(:disabled):hover{background:#b52326;transform:translateY(-2px)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--cream)}.btn.ghost:not(:disabled):hover{background:var(--cream);color:#101611}.btn:disabled{opacity:.45;cursor:default}.btn.soldPill,.btn.soldPill:disabled{opacity:1;border-radius:99px;padding:9px 22px;font-size:16px;background:#CD2A2D;box-shadow:0 0 0 1px rgba(255,240,215,.15)}
+.lucky{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:4px 0 0}
+/* sheet */
+#sheet{position:fixed;inset:0;z-index:20;display:none}#sheet.on{display:block}
+#sheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(4px)}
+#sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:94%;overflow:auto;background:var(--ink2);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:900px){#sheet .panel{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:880px;max-height:92vh;border-radius:22px;border:1px solid var(--line);animation:none;display:grid;grid-template-columns:360px 1fr;gap:28px;padding:28px}}
+@media(min-width:900px){.prev{position:sticky;top:0;align-self:start}}
+.x{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:20px;line-height:1;z-index:2}
+.prev{display:flex;flex-direction:column;align-items:center}.prev canvas{width:min(300px,72vw);height:auto;display:block}.prev canvas.spin{cursor:grab;touch-action:pan-y}
+.seg{display:flex;gap:4px;margin:14px 0 30px;padding:4px;border:1px solid var(--line);border-radius:99px;background:rgba(0,0,0,.35)}.seg button{min-width:min(96px,24vw);padding:10px 18px;border:0;border-radius:99px;background:none;font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}.seg button[aria-pressed=true]{background:#FFF0D7;color:#101611}
+h2.t{font:400 34px/1 var(--d);text-transform:uppercase;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
+.grp{margin:16px 0 0}.grp>.l{font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#0e1510;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.opt .r{width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);flex:none}.opt[aria-pressed=true]{border-color:var(--cream)}.opt[aria-pressed=true] .r{border:6px solid var(--cream)}
+.opt b{display:block;font:400 18px/1.1 var(--d);text-transform:uppercase;letter-spacing:.02em}.opt span{font-size:13px;color:var(--mute)}.opt .p{margin-left:auto;font:400 18px var(--d);white-space:nowrap}
+.opt:disabled{opacity:.45}
+.nums{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:4px 0 8px}.nums button{background:#0e1510;border:1px solid var(--line);border-radius:8px;padding:7px 0;font:400 16px var(--d)}
+.perk{background:rgba(205,42,45,.12);border:1px solid rgba(205,42,45,.45);border-radius:12px;padding:10px 14px;margin:-4px 0 4px}.perk b{display:block;font:400 18px/1.15 var(--d);text-transform:uppercase;letter-spacing:.02em}.perk span{font-size:13px;color:var(--mute)}
+.cust{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mute)}.cust input,#cn{width:96px!important;flex:none;margin:0;text-align:center;font:400 20px var(--d);padding:8px}.cust{flex-wrap:wrap}.cust em{font-style:normal;color:#ff9b85;font-weight:600;flex-basis:100%}.cust em.ok{color:#9fd39a}#cn.bad{border-color:#ff6b55!important;box-shadow:0 0 0 3px rgba(255,107,85,.18)}
+.nums button[aria-pressed=true]{background:var(--cream);color:#101611}.nums button:disabled{opacity:.25;text-decoration:line-through;cursor:default}
+.sglink{background:none;border:0;padding:0;font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--red)}
+#sg{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(5,7,6,.72);backdrop-filter:blur(4px)}#sg[hidden]{display:none}
+#sg .card{position:relative;width:100%;max-width:440px;max-height:100%;overflow:auto;background:#131a14;border:1px solid var(--line);border-radius:16px;padding:22px 18px 18px}
+#sg h3{margin:0 0 4px;font:400 28px/1 var(--d);text-transform:uppercase;letter-spacing:.02em}#sg p{margin:0 0 14px;font-size:13px;color:var(--mute)}
+#sg table{width:100%;border-collapse:collapse;font-size:14px}#sg th{font:800 11px Archivo,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 6px 8px}
+#sg td{padding:9px 6px;border-top:1px solid var(--line);white-space:nowrap}#sg td:first-child{font:400 18px/1 var(--d);color:var(--cream)}
+#sg ul{margin:14px 0 0;padding-left:18px;font-size:13px;color:var(--mute);display:grid;gap:6px}#sg ul b{color:var(--cream)}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}.sizes button{flex:1;min-width:48px;background:#0e1510;border:1px solid var(--line);border-radius:10px;padding:10px 0;font:400 17px var(--d)}.sizes button[aria-pressed=true]{background:var(--cream);color:#101611}
+input[type=text],input[type=email],input[type=tel]{width:100%;background:#0e1510;border:1px solid var(--line);border-radius:12px;color:var(--cream);font:inherit;padding:12px 14px;outline:none;margin-bottom:8px}
+input:focus{border-color:var(--cream)}#bn{font:400 20px var(--d);letter-spacing:.08em;text-transform:uppercase}
+.tog{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sw{width:46px;height:28px;border-radius:99px;background:#2b3a2e;border:0;position:relative;flex:none}.sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--cream);transition:left .2s}.sw[aria-pressed=true]{background:var(--red)}.sw[aria-pressed=true]::after{left:21px}
+.terms{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);margin:8px 0}.terms input{margin-top:3px;accent-color:#CD2A2D}.terms a{color:var(--cream)}
+.sum{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mute)}.sum div{display:flex;justify-content:space-between;padding:2px 0}.sum .tot{color:var(--cream);font:400 26px var(--d);padding-top:6px}
+.pay{width:100%;margin-top:12px;padding:16px}.err2{color:#ff9b85;text-align:center;min-height:1.4em;margin-top:8px;font-size:14px}
+/* reveal */
+#reveal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at 50% 30%,#26331f 0%,#0b0f0c 70%);padding:24px}
+#reveal.on{display:flex}#rvP{margin:4px 0 10px}#reveal canvas{width:min(320px,70vw);height:auto}#reveal h1{font:400 48px/1 var(--d);text-transform:uppercase;margin:10px 0 6px}#reveal p{color:var(--mute);max-width:420px;margin:0 auto 18px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--cream);color:#101611;border-radius:99px;padding:10px 18px;font-weight:600;font-size:14px;z-index:60;display:none}
+</style></head>
+<body>
+<div id="gate" hidden>
+  <form class="box" id="gateForm" autocomplete="off">
+    <img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
+    <h1>The locker room</h1>
+    <p>Footy jumper pre-sale. Every footy jumper locks in your spot for 2027.</p>
+    <input id="pass" maxlength="12" placeholder="•••" aria-label="Passcode" autocapitalize="characters">
+    <button type="submit">Let me in</button>
+    <div class="err" id="gateErr"></div>
+  </form>
+</div>
+
+<div id="pick" hidden>
+  <div class="pk">
+    <img class="wm" src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/wordmark-cream.webp" alt="Yappers Cup">
+    <h1>Pick your locker room</h1>
+    <div class="pkRow">
+      <button class="pkCard" data-go="mudguts"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@e7534293b5a017b334017ad4631af0af60c8e001/yappers-cup/assets/jerseys/mudguts-front.webp" alt="Mudguts footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</span></button>
+      <button class="pkCard" data-go="pissants"><span class="pkJ"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@e7534293b5a017b334017ad4631af0af60c8e001/yappers-cup/assets/jerseys/pissants-front.webp" alt="Pissants footy jumper"></span><span class="pkB"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</span></button>
+    </div>
+    <button type="button" class="pkFind" id="pkFind">Already got a footy jumper? <u>Pick your 2027 position</u></button>
+  </div>
+</div>
+
+<div id="find" hidden><form class="fbox" id="findForm" novalidate>
+  <button type="button" class="x" id="findX" aria-label="Close">×</button>
+  <h2>Pick your 2027 position</h2>
+  <p>Enter the email you used to buy your footy jumper. We'll send you a link to pick your spot.</p>
+  <input type="email" id="findEmail" placeholder="you@example.com" autocomplete="email" required>
+  <button class="btn" type="submit" id="findB">Send me the link</button>
+  <p class="fmsg" id="findMsg" role="alert"></p>
+</form></div>
+
+<div id="app" hidden>
+  <header><a href="/"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/lockup-small.webp" alt="Yappers Cup"></a><span class="tag">Footy jumper pre-sale</span><button type="button" class="lineups" id="lineupsB">2027 lineups</button></header>
+  <div class="teams">
+    <button data-team="mudguts" aria-pressed="true"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-mudguts.webp" alt="">Mudguts</button>
+    <button data-team="pissants" aria-pressed="false"><img src="https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/shield-pissants.webp" alt="">Pissants</button>
+  </div>
+  <div id="stage"><canvas id="cv"></canvas><div class="hint" id="hint">Drag to browse · Tap a footy jumper</div>
+    <button class="arrow l" id="prevB" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow r" id="nextB" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="scrub" id="scrub" role="slider" aria-label="Jump to a number" tabindex="0"></div>
+  <div class="bar">
+    <div class="num" id="barNum">1</div>
+    <div class="meta"><b id="barT">Mudguts #1</b><span id="barS">Available · $100, +$50 to lock in this number</span></div>
+    <div style="text-align:right"><button class="btn" id="custom">Customise</button><br><button class="lucky" id="lucky">or get a random number</button></div>
+  </div>
+</div>
+
+<div id="sg" hidden role="dialog" aria-modal="true" aria-labelledby="sgT"><div class="card">
+  <button type="button" class="x" id="sgX" aria-label="Close size guide">✕</button>
+  <h3 id="sgT">Size guide</h3><p>A general guide based on average Australian men's sizes.</p>
+  <table><thead><tr><th>Size</th><th>Chest</th><th>Height</th><th>Weight</th></tr></thead><tbody>
+  <tr><td>S</td><td>90–96 cm</td><td>165–172 cm</td><td>60–70 kg</td></tr>
+  <tr><td>M</td><td>96–102 cm</td><td>172–178 cm</td><td>70–80 kg</td></tr>
+  <tr><td>L</td><td>102–108 cm</td><td>178–184 cm</td><td>80–90 kg</td></tr>
+  <tr><td>XL</td><td>108–114 cm</td><td>182–188 cm</td><td>90–100 kg</td></tr>
+  <tr><td>2XL</td><td>114–120 cm</td><td>185–192 cm</td><td>100–112 kg</td></tr>
+  <tr><td>3XL</td><td>120–128 cm</td><td>188 cm+</td><td>112 kg+</td></tr>
+  </tbody></table>
+  <ul><li><b>Measure your chest</b> around the fullest part, under the arms. It matters more than height or weight.</li><li><b>Between sizes?</b> Go up for a relaxed fit, down for a snug one.</li><li><b>Women:</b> it's a men's cut, so most will want one size down from usual.</li></ul>
+</div></div>
+<div id="sheet"><div class="scrim" data-close></div>
+  <div class="panel">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div class="prev"><canvas id="pv" width="600" height="800"></canvas><div class="seg" id="flip" role="group" aria-label="Jumper view"><button type="button" data-v="back" aria-pressed="true">Back</button><button type="button" data-v="front" aria-pressed="false">Front</button><button type="button" data-v="spin" aria-pressed="false">360°</button></div></div>
+    <div>
+      <h2 class="t" id="sTitle">Mudguts footy jumper</h2><p class="sub">2027 pre-sale. Take a random number from 1 to 24, or pick any number from 0 to 99. No two on the same team.</p>
+      <div class="perk"><b>Includes your spot in Yappers Cup 2027</b><span>Buy a footy jumper and you're locked in to play next year.</span></div>
+      <div class="grp"><div class="l">Your number</div>
+        <button class="opt" id="optPick"><span class="r"></span><div><b id="pickT">Lock in #7</b><span>Any number from 0 to 99, e.g. 69</span></div><span class="p">+$50</span></button>
+        <div id="pickBox"><div class="nums" id="nums"></div><div class="cust"><span>Or any number</span><input id="cn" type="tel" inputmode="numeric" maxlength="2" placeholder="0–99" autocomplete="off"><em id="cnMsg"></em></div></div>
+        <button class="opt" id="optRand"><span class="r"></span><div><b>Luck of the draw</b><span>A random number from 1 to 24. No customising.</span></div><span class="p">Included</span></button>
+      </div>
+      <div class="grp" id="nameGrp"><div class="l"><span>Name on the back</span><span>+$25</span></div>
+        <div class="tog"><button class="sw" id="nameSw" aria-pressed="false" aria-label="Add a name"></button><span style="font-size:14px;color:var(--mute)">Add a name above the number</span></div>
+        <input id="bn" type="text" maxlength="12" placeholder="Up to 12 letters" hidden autocomplete="off">
+      </div>
+      <div class="grp"><div class="l"><span>Size</span><button type="button" class="sglink" id="sgOpen">Size guide</button></div><div class="sizes" id="sizes"></div></div>
+      <div class="grp"><div class="l">Your details</div>
+        <input id="fn" type="text" placeholder="Full name" autocomplete="name"><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="mo" type="tel" placeholder="Mobile" autocomplete="tel">
+        <label class="terms"><input type="checkbox" id="tc"><span>I accept the <a href="/terms.html" target="_blank">terms &amp; conditions</a>. Pre-sale footy jumpers are made to order.</span></label>
+      </div>
+      <div class="sum" id="sum"></div>
+      <button class="btn pay" id="pay">Checkout</button><div class="err2" id="err2"></div>
+    </div>
+  </div>
+</div>
+
+<div id="reveal"><canvas id="rv" width="600" height="800"></canvas><h1 id="rvT">You're in</h1><p id="rvS"></p><button class="btn" id="rvP" hidden>Pick your 2027 position</button><button class="btn ghost" id="rvB">Back to the locker room</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB = 'https://dsbfhvmcxafqeawwgcrf.supabase.co', KEY = 'sb_publishable_dy0wvwCT1tU3OlyepK5I0w_jknlpVB2';
+const A = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4550a7e1b2ba1c8dec67a15480c2e6299a38a725/yappers-cup/assets/';
+const $ = s => document.querySelector(s);
+const rpc = (fn, body) => fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then(r => r.json());
+const shop = body => fetch(SB + '/functions/v1/yc-shop', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const toast = (t, ms = 3200) => { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', ms); };
+
+/* ---------- footy jumper artwork ---------- */
+const TEAMS = {
+  mudguts: { name: 'Mudguts', body: '#9E2B1C', bodyD: '#6E1A10', yoke: '#1F6B3A', yokeD: '#134726', trim: '#134726', num: '#FFF0D7', out: '#2a0d07' },
+  pissants: { name: 'Pissants', body: '#1D3E8C', bodyD: '#11265A', stripe: '#E2600F', stripeD: '#A8460A', trim: '#E2600F', num: '#FFF0D7', out: '#0b1633' },
+};
+const IMGS = {};
+['shield-mudguts', 'shield-pissants', 'monogram-red'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { redrawAll(); }; i.src = A + n + '.webp'; IMGS[n] = i; });
+const FONT = "Anton, Impact, 'Arial Narrow Bold', sans-serif";
+const JA = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@e7534293b5a017b334017ad4631af0af60c8e001/yappers-cup/assets/jerseys/';
+const JIMG = {}; let jReady = 0;
+['mudguts-back', 'pissants-back', 'mudguts-front', 'pissants-front', 'mudguts-back-shade', 'pissants-back-shade'].forEach(n => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { if (++jReady === 6) redrawAll(); }; i.src = JA + n + '.webp'; JIMG[n] = i; });
+const RATIO = 900 / 590;
+const WOOD = new Image(); WOOD.crossOrigin = 'anonymous'; WOOD.src = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@97812026c021da4f504483ef36a46b0f81a1000f/yappers-cup/assets/lockers/bench-wood.jpg';
+function drawBench(g) {
+  // two worn timber planks seen slightly from above, with a front edge and steel legs
+  const x0 = W * .03, bw = W * .94, top = H * .9, pl = Math.max(11, H * .022), gap = Math.max(2, pl * .18), edge = Math.max(6, pl * .7);
+  g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(x0 + 6, top + pl * 2 + gap + edge, bw - 12, 10);
+  g.fillStyle = '#1c1f1d'; for (const lx of [x0 + bw * .07, x0 + bw * .93 - 12]) g.fillRect(lx, top + pl * 2 + gap + edge - 2, 12, H - top);
+  const plank = (y, h, shade, off) => {
+    g.save(); g.beginPath(); g.rect(x0, y, bw, h); g.clip();
+    if (WOOD.complete && WOOD.naturalWidth) { const k = h / WOOD.naturalHeight * 1.6; const pat = g.createPattern(WOOD, 'repeat'); pat.setTransform(new DOMMatrix([k, 0, 0, k, x0 - off, y - h * .3])); g.fillStyle = pat; } else g.fillStyle = '#a8673a';
+    g.fillRect(x0, y, bw, h);
+    g.fillStyle = `rgba(0,0,0,${shade})`; g.fillRect(x0, y, bw, h);
+    const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, 'rgba(255,235,200,.18)'); gr.addColorStop(.25, 'rgba(255,235,200,0)'); gr.addColorStop(1, 'rgba(0,0,0,.25)'); g.fillStyle = gr; g.fillRect(x0, y, bw, h);
+    g.restore();
+  };
+  plank(top, pl, .28, 0);
+  g.fillStyle = '#0d0a07'; g.fillRect(x0, top + pl, bw, gap);
+  plank(top + pl + gap, pl, .18, 700);
+  plank(top + pl * 2 + gap, edge, .55, 300);
+  const sh = g.createLinearGradient(x0, 0, x0 + bw, 0); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(.15, 'rgba(0,0,0,0)'); sh.addColorStop(.85, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.55)');
+  g.fillStyle = sh; g.fillRect(x0, top, bw, pl * 2 + gap + edge);
+}
+const LK = {}; ['mudguts', 'pissants'].forEach(t => { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@1fcce3c9027abaec267eeabf58119602ba618884/yappers-cup/assets/lockers/lockers-' + t + '.jpg'; LK[t] = i; });
+function drawJerseyPhoto(g, team, o) {
+  const w = o.w, h = o.h, base = JIMG[team + (o.back ? '-back' : '-front')];
+  g.drawImage(base, 0, 0, w, h);
+  if (o.back) {
+    const mk = () => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+    const t = mk(), x = t.getContext('2d');
+    x.fillStyle = '#F6EAD2'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    const name = o.name, num = o.number == null ? '?' : String(o.number);
+    const wide = (txt, by) => { x.save(); x.translate(w * .5, by); x.scale(1.32, 1); x.fillText(txt, 0, 0); x.restore(); };
+    if (name) {
+      let fs = h * .05; x.font = `${fs}px ${FONT}`; while (x.measureText(name).width > w * .58 && fs > 8) { fs -= .5; x.font = `${fs}px ${FONT}`; }
+      x.fillText(name, w * .5, h * .262);
+      x.font = `${h * .22}px ${FONT}`; wide(num, h * .5);
+    } else { x.font = `${h * .27}px ${FONT}`; wide(num, h * .52); }
+    // fabric shading only inside the print
+    const sh = mk(), y = sh.getContext('2d'); y.drawImage(JIMG[team + '-back-shade'], 0, 0, w, h); y.globalCompositeOperation = 'destination-in'; y.drawImage(t, 0, 0);
+    x.globalCompositeOperation = 'multiply'; x.drawImage(sh, 0, 0);
+    g.drawImage(t, 0, 0);
+  }
+  if (o.dim) { g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(6,9,7,${o.dim})`; g.fillRect(0, 0, w, h); g.restore(); }
+}
+
+function guernseyPath(g, w, h) {
+  // sleeveless AFL guernsey, origin top-left of a w x h box
+  const p = new Path2D();
+  const nw = w * .17, sh = w * .5 - nw;
+  p.moveTo(w * .5 - nw, h * .03);
+  p.quadraticCurveTo(w * .5, h * .1, w * .5 + nw, h * .03);           // neck
+  p.lineTo(w * .86, h * .07); p.quadraticCurveTo(w * .95, h * .1, w * .96, h * .16);   // right shoulder
+  p.quadraticCurveTo(w * .84, h * .24, w * .86, h * .38);              // right armhole
+  p.quadraticCurveTo(w * .9, h * .7, w * .88, h * .97);                // right side
+  p.quadraticCurveTo(w * .5, h * 1.0, w * .12, h * .97);               // hem
+  p.quadraticCurveTo(w * .1, h * .7, w * .14, h * .38);                // left side
+  p.quadraticCurveTo(w * .16, h * .24, w * .04, h * .16);              // left armhole
+  p.quadraticCurveTo(w * .05, h * .1, w * .14, h * .07);
+  p.closePath();
+  return p;
+}
+function drawJersey(c, team, o) {
+  // o: { w, h, number, name, back:true, dim:0..1 }
+  if (jReady === 6) return drawJerseyPhoto(c, team, o);
+  const T = TEAMS[team], w = o.w, h = o.h, g = c;
+  const body = guernseyPath(g, w, h);
+  g.save(); g.clip(body);
+  // base
+  if (team === 'mudguts') {
+    g.fillStyle = T.body; g.fillRect(0, 0, w, h);
+    g.fillStyle = T.yoke;
+    g.beginPath();
+    if (o.back) { g.moveTo(0, 0); g.lineTo(w, 0); g.lineTo(w, h * .2); g.quadraticCurveTo(w * .5, h * .25, 0, h * .2); }
+    else { g.moveTo(0, 0); g.lineTo(w, 0); g.lineTo(w, h * .18); g.lineTo(w * .5, h * .5); g.lineTo(0, h * .18); }
+    g.closePath(); g.fill();
+  } else {
+    g.fillStyle = T.body; g.fillRect(0, 0, w, h);
+    g.fillStyle = T.stripe;
+    for (const x of [.27, .5, .73]) g.fillRect(w * x - w * .045, 0, w * .09, h);
+  }
+  // fabric shading: side falloff, folds, mesh
+  let gr = g.createLinearGradient(0, 0, w, 0);
+  gr.addColorStop(0, 'rgba(0,0,0,.45)'); gr.addColorStop(.18, 'rgba(0,0,0,.05)'); gr.addColorStop(.5, 'rgba(255,255,255,.07)'); gr.addColorStop(.82, 'rgba(0,0,0,.05)'); gr.addColorStop(1, 'rgba(0,0,0,.5)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,.08)'); gr.addColorStop(.6, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.35)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (const [x, a] of [[.3, .12], [.62, .1], [.45, .08]]) { gr = g.createLinearGradient(w * (x - .06), 0, w * (x + .06), 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, `rgba(0,0,0,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(w * (x - .06), h * .45, w * .12, h * .55); }
+  g.globalAlpha = .05; g.fillStyle = '#000'; const st = Math.max(3, w / 90); for (let y = 0; y < h; y += st) for (let x = (y / st) % 2 ? st / 2 : 0; x < w; x += st) g.fillRect(x, y, st * .45, st * .45); g.globalAlpha = 1;
+  // print
+  const cx = w * .5;
+  if (o.back) {
+    let ny = h * .34;
+    if (o.name) {
+      let fs = h * .075; g.font = `${fs}px ${FONT}`; while (g.measureText(o.name).width > w * .62 && fs > 10) { fs -= 1; g.font = `${fs}px ${FONT}`; }
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+      g.lineWidth = fs * .16; g.strokeStyle = T.out; g.strokeText(o.name, cx, h * .33); g.fillStyle = T.num; g.fillText(o.name, cx, h * .33);
+      ny = h * .37;
+    }
+    if (o.number != null) {
+      const fs = h * (o.name ? .38 : .42); g.font = `${fs}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.lineJoin = 'round';
+      g.lineWidth = fs * .09; g.strokeStyle = T.out; g.strokeText(String(o.number), cx, ny); g.fillStyle = T.num; g.fillText(String(o.number), cx, ny);
+    } else {
+      const fs = h * .34; g.font = `${fs}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.lineWidth = fs * .09; g.strokeStyle = T.out; g.strokeText('?', cx, ny); g.fillStyle = T.num; g.fillText('?', cx, ny);
+    }
+    // small YC at the nape
+    g.fillStyle = 'rgba(255,240,215,.55)'; g.font = `${h * .028}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('YAPPERS CUP · 2027', cx, h * .095);
+  } else {
+    const sh = IMGS['shield-' + team]; if (sh && sh.complete && sh.naturalWidth) { const sw = w * .2; g.drawImage(sh, w * .64 - sw / 2, h * .2, sw, sw * sh.naturalHeight / sh.naturalWidth); }
+    g.fillStyle = T.num; g.font = `${h * .03}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('MOVEMBER', w * .36, h * .23);
+    g.font = `${h * .17}px ${FONT}`; g.textBaseline = 'top'; g.lineWidth = h * .012; g.strokeStyle = T.out;
+    if (o.number != null) { g.strokeText(String(o.number), w * .36, h * .3); g.fillText(String(o.number), w * .36, h * .3); }
+  }
+  if (o.dim) { g.fillStyle = `rgba(6,9,7,${o.dim})`; g.fillRect(0, 0, w, h); }
+  g.restore();
+  // trim on neck & armholes
+  g.save(); g.lineWidth = Math.max(2, w * .018); g.strokeStyle = T.trim; g.stroke(body); g.restore();
+}
+function drawHanger(g, cx, top, w) {
+  g.save(); g.lineCap = 'round';
+  // hook
+  g.strokeStyle = '#b9b2a4'; g.lineWidth = Math.max(1.5, w * .018);
+  g.beginPath(); g.moveTo(cx, top + w * .1); g.lineTo(cx, top + w * .02); g.arc(cx + w * .035, top + w * .02, w * .035, Math.PI, Math.PI * 1.9); g.stroke();
+  // wooden bar
+  const gr = g.createLinearGradient(0, top + w * .08, 0, top + w * .16); gr.addColorStop(0, '#c48a52'); gr.addColorStop(1, '#7a4f26');
+  g.strokeStyle = gr; g.lineWidth = Math.max(3, w * .04);
+  g.beginPath(); g.moveTo(cx - w * .43, top + w * .2); g.quadraticCurveTo(cx, top + w * .04, cx + w * .43, top + w * .2); g.stroke();
+  g.restore();
+}
+
+/* ---------- locker room scene ---------- */
+const cv = $('#cv'), ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
+const POSN = { FPL: 'Forward pocket', FF: 'Full forward', FPR: 'Forward pocket', HFFL: 'Half-forward flank', CHF: 'Centre half-forward', HFFR: 'Half-forward flank', WL: 'Wing', C: 'Centre', WR: 'Wing', RK: 'Ruck', RR: 'Ruck rover', R: 'Rover', HBFL: 'Half-back flank', CHB: 'Centre half-back', HBFR: 'Half-back flank', BPL: 'Back pocket', FB: 'Full back', BPR: 'Back pocket' };
+const posName = id => { if (!id) return ''; const c = id.split('-')[1] || ''; return POSN[c] || (/^I\d$/.test(c) ? 'Interchange' : c); };
+let POSS = {};
+let RACK = Array.from({ length: 24 }, (_, i) => i + 1);
+function buildRack() { const ex = Object.keys(board).filter(k => k.startsWith(team)).map(k => +k.slice(team.length)).filter(n => n === 0 || n > 24); RACK = [...new Set([...Array.from({ length: 24 }, (_, i) => i + 1), ...ex])].sort((a, b) => a - b); if (typeof renderScrub === 'function' && document.getElementById('scrub')) renderScrub(); }
+let W = 0, H = 0, DPR = 1, team = 'mudguts', board = {}, names = {}, sel = 0, pos = 0, vel = 0, target = 0, dragging = false, lastX = 0, lastT = 0, moved = 0, t0 = performance.now();
+const cache = {};
+function jerseyImg(tm, n, state, lvl) {
+  const k = tm + n + state + lvl; if (cache[k]) return cache[k];
+  const R = lvl ? 360 : 640;   // the jumper in focus is drawn sharp; the bunched-up ones stay light
+  const c = document.createElement('canvas'); c.width = R; c.height = Math.round(R * RATIO);
+  drawJersey(c.getContext('2d'), tm, { w: R, h: c.height, number: n, name: state === 'sold' ? (names[tm + n] || '') : '', back: true, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
+  return cache[k] = c;
+}
+function jerseyFront(tm, n, state, lvl) {
+  const k = 'F' + tm + state + lvl; if (cache[k]) return cache[k];
+  const R = lvl ? 360 : 640;
+  const c = document.createElement('canvas'); c.width = R; c.height = Math.round(R * RATIO);
+  drawJersey(c.getContext('2d'), tm, { w: R, h: c.height, number: n, back: false, dim: Math.min(.75, (state ? .5 : 0) + lvl * .12) });
+  return cache[k] = c;
+}
+let lastItems = [];
+function redrawAll() { for (const k in cache) delete cache[k]; drawPreview(); }
+function resize() { DPR = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; ctx.imageSmoothingQuality = 'high'; }
+addEventListener('resize', resize);
+
+function room(g, now) {
+  // back wall
+  let gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#141a14'); gr.addColorStop(.75, '#0e130f'); gr.addColorStop(1, '#090c0a'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const bgi = LK[team];
+  if (bgi && bgi.complete && bgi.naturalWidth) {
+    // photo lockers, tiled and scrolling a little slower than the rack
+    const sc = H * 1.02 / bgi.naturalHeight, tw = bgi.naturalWidth * sc, th = bgi.naturalHeight * sc;
+    let ox = ((-pos * 26) % tw + tw) % tw - tw;
+    for (let x = ox; x < W; x += tw) g.drawImage(bgi, x, H - th, tw + .5, th);
+    g.fillStyle = 'rgba(8,10,8,.42)'; g.fillRect(0, 0, W, H);
+    gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(8,10,8,.75)'); gr.addColorStop(.3, 'rgba(8,10,8,0)'); gr.addColorStop(.8, 'rgba(8,10,8,0)'); gr.addColorStop(1, 'rgba(8,10,8,.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    gr = g.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .2, W / 2, H * .45, Math.max(W, H) * .75); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    drawBench(g);
+  } else {
+  // lockers
+  const lw = Math.max(70, Math.min(110, W / 9)), top = H * .06, bot = H * .86, off = ((-pos * 18) % lw + lw) % lw;
+  for (let x = -lw + off; x < W + lw; x += lw) {
+    g.fillStyle = '#1a221b'; g.fillRect(x + 3, top, lw - 6, bot - top);
+    g.fillStyle = 'rgba(255,255,255,.025)'; g.fillRect(x + 3, top, lw - 6, 3);
+    g.fillStyle = 'rgba(0,0,0,.35)'; for (let i = 0; i < 5; i++) g.fillRect(x + lw * .25, top + 16 + i * 7, lw * .5, 2.5);
+    g.fillStyle = '#3a443b'; g.fillRect(x + lw - 18, top + (bot - top) * .45, 4, 22);
+  }
+  // team name on the wall
+  g.save(); g.globalAlpha = .07; g.fillStyle = '#FFF0D7'; g.font = `${Math.min(W * .22, H * .3)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TEAMS[team].name.toUpperCase(), W / 2, H * .5); g.restore();
+  // warm spot lights
+  for (const x of [.2, .5, .8]) { gr = g.createRadialGradient(W * x, 0, 0, W * x, H * .25, H * .7); gr.addColorStop(0, 'rgba(255,214,150,.20)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  // floor + bench
+  gr = g.createLinearGradient(0, bot, 0, H); gr.addColorStop(0, '#2a1d12'); gr.addColorStop(1, '#120c07'); g.fillStyle = gr; g.fillRect(0, bot, W, H - bot);
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, bot, W, 6);
+  const by = H * .93; gr = g.createLinearGradient(0, by - 10, 0, by + 10); gr.addColorStop(0, '#a87442'); gr.addColorStop(1, '#5c3a1b'); g.fillStyle = gr; g.fillRect(W * .04, by - 10, W * .92, 18);
+  g.fillStyle = '#2a1a0c'; g.fillRect(W * .1, by + 8, 10, H - by); g.fillRect(W * .9 - 10, by + 8, 10, H - by);
+  }
+  // rail
+  const ry = H * .09;
+  return ry;
+}
+function frame(now) {
+  const g = ctx; g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  // physics
+  if (!dragging && !scrubbing) { vel *= .945; pos += vel; const tgt = Math.round(pos); if (Math.abs(vel) < .02) pos += (Math.max(0, Math.min(RACK.length - 1, tgt)) - pos) * .16; if (pos < -0.4) pos += (-0.4 - pos) * .3; if (pos > RACK.length - .6) pos += (RACK.length - .6 - pos) * .3; }
+  const near = Math.max(0, Math.min(RACK.length - 1, Math.round(pos))); if (near !== sel) { sel = near; updateBar(); }
+  const ry = room(g, now);
+  const baseW = Math.min(W < 600 ? W * .6 : W * .4, H * .72 / RATIO, 300), t = (now - t0) / 1000;
+  const items = [];
+  for (let i = 0; i < RACK.length; i++) {
+    const d = i - pos; if (Math.abs(d) > 11) continue;
+    const ad = Math.abs(d), sg = Math.sign(d), w = baseW * (1 / (1 + Math.min(ad, 1) * .12));
+    // packed rail: the picked jumper faces you, neighbours turn side-on and bunch up
+    // right side sits a little more open so the fronts read
+    const off = d <= 0 ? (ad < 1 ? ad * w * .6 : w * .6 + (ad - 1) * w * .17) : (ad < 1 ? ad * w * .78 : w * .78 + (ad - 1) * w * .3);
+    // left of centre: back turns away; right of centre: swings round to show the front
+    const ang = d <= 0 ? Math.max(-1.36, d * 1.15) : Math.min(Math.PI - .9, d * 2.3);
+    items.push({ i, d, ad, w, x: W / 2 + sg * off, ang });
+  }
+  items.sort((a, b) => b.ad - a.ad);
+  lastItems = [];
+  for (const it of items) {
+    const n = RACK[it.i], st = board[team + n] || '', w = it.w, h = w * RATIO;
+    const c = Math.cos(it.ang), front = c < 0, pw = Math.max(2, w * Math.abs(c)), taper = .14 * Math.abs(Math.sin(it.ang));
+    const sway = Math.sin(t * 1.3 + it.i) * .01 + Math.max(-.1, Math.min(.1, -vel * .4)) * (1 - Math.min(1, it.ad * .4));
+    const lvl = Math.min(4, Math.round(it.ad * .6 + Math.abs(Math.sin(it.ang)) * 1.4));
+    const img = front ? jerseyFront(team, n, st, lvl) : jerseyImg(team, n, st, lvl);
+    g.save(); g.translate(it.x, ry); g.rotate(sway);
+    if (it.ad < .6) { const sh = g.createRadialGradient(pw * .06, h * .6 + w * .1, 0, pw * .06, h * .6 + w * .1, pw * .62); sh.addColorStop(0, 'rgba(0,0,0,.32)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sh; g.fillRect(-pw, w * .07, pw * 2.2, h * 1.2); }
+    // draw as vertical strips; the far edge is shorter, which sells the turn
+    const N = it.ad < .05 ? 1 : 18, farRight = (it.ang > 0) !== front, iw = img.width, ih = img.height;
+    for (let k = 0; k < N; k++) {
+      const u0 = k / N, u1 = (k + 1) / N, um = (u0 + u1) / 2;
+      const sc = 1 - taper * (farRight ? um : 1 - um);
+      const dh = h * sc, dy = w * .07 + (h - dh) * .5;
+      g.drawImage(img, u0 * iw, 0, iw / N, ih, -pw / 2 + u0 * pw - .3, dy, pw / N + .6, dh);
+    }
+    if (st && it.ad < 1.5) { // tag
+      const lab = st === 'sold' ? 'SOLD' : 'ON HOLD', th = w * .1; g.font = `${th * .56}px ${FONT}`;
+      const tw = g.measureText(lab).width + th * 1.3, ty = w * .07 + h * .7;
+      g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = th * .4; g.shadowOffsetY = th * .12;
+      g.fillStyle = st === 'sold' ? '#CD2A2D' : '#d9a441'; g.beginPath(); g.roundRect(-tw / 2, ty, tw, th, th / 2); g.fill();
+      g.shadowColor = 'transparent'; g.fillStyle = '#FFF0D7'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lab, 0, ty + th * .54);
+      const pn = st === 'sold' && posName(POSS[team + n]); if (pn) { g.font = `${th * .5}px ${FONT}`; g.fillStyle = 'rgba(255,240,215,.92)'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = th * .5; g.fillText(pn.toUpperCase(), 0, ty + th * 1.75); g.shadowColor = 'transparent'; }
+    }
+    g.restore();
+    lastItems.push({ i: it.i, x0: it.x - Math.max(pw, 14) / 2, x1: it.x + Math.max(pw, 14) / 2 });
+  }
+  requestAnimationFrame(frame);
+}
+
+/* input */
+function px(e) { return e.touches ? e.touches[0].clientX : e.clientX; }
+let samples = [], stopTap = false;
+cv.addEventListener('pointerdown', e => { stopTap = Math.abs(vel) > .04; dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; samples = [[lastT, pos]]; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); $('#hint').style.opacity = 0; });
+cv.addEventListener('pointermove', e => { if (!dragging) return; const dx = e.clientX - lastX, now = performance.now(); moved += Math.abs(dx); pos += -dx / (W < 600 ? 62 : 95); lastX = e.clientX; lastT = now; samples.push([now, pos]); while (samples.length > 2 && now - samples[0][0] > 90) samples.shift(); });
+cv.addEventListener('pointerup', e => {
+  dragging = false; cv.classList.remove('drag');
+  // flick: carry on at the speed of the last ~90ms of the drag, then glide to a stop
+  const a = samples[0], b = samples[samples.length - 1]; if (a && b && performance.now() - b[0] < 60 && b[0] > a[0]) vel = Math.max(-1.4, Math.min(1.4, (b[1] - a[1]) / (b[0] - a[0]) * 16));
+  if (moved < 6 && stopTap) return; // touching a spinning rack just stops it
+  if (moved < 6) { // tap: centre footy jumper opens, side footy jumper slides in
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, dx = x - W / 2;
+    const hit = lastItems.slice().reverse().find(o => x >= o.x0 && x <= o.x1);
+    if (hit && hit.i === sel) openSheet(RACK[sel]); else if (hit) { vel = 0; pos = hit.i; } else { vel = 0; pos = Math.max(0, Math.min(RACK.length - 1, Math.round(pos) + Math.sign(dx))); }
+  }
+});
+cv.addEventListener('wheel', e => { e.preventDefault(); vel += (e.deltaY + e.deltaX) * .0015; }, { passive: false });
+// scrubber
+let scrubbing = false;
+function renderScrub() {
+  const el = $('#scrub'); el.innerHTML = RACK.map((n, i) => `<i data-i="${i}" class="${board[team + n] ? 'gone' : ''}">${n}</i>`).join('') + '<span class="knob"></span><span class="pop"></span>';
+  placeKnob();
+}
+function placeKnob() {
+  const el = $('#scrub'), k = el.querySelector('.knob'), p = el.querySelector('.pop'); if (!k) return;
+  const w = el.clientWidth / RACK.length, i = Math.max(0, Math.min(RACK.length - 1, sel));
+  k.style.width = Math.max(w, 26) + 'px'; const x = (i + .5) * w; k.style.transform = `translateX(${x - Math.max(w, 26) / 2}px)`;
+  p.style.left = x + 'px'; p.textContent = RACK[i] ?? '';
+  el.querySelectorAll('i').forEach((t, j) => t.classList.toggle('on', j === i)); el.setAttribute('aria-valuenow', RACK[i] ?? '');
+}
+function scrubTo(e) { const r = $('#scrub').getBoundingClientRect(); const i = Math.max(0, Math.min(RACK.length - 1, Math.floor((e.clientX - r.left) / r.width * RACK.length))); vel = 0; pos = i; $('#hint').style.opacity = 0; }
+$('#scrub').addEventListener('pointerdown', e => { scrubbing = true; $('#scrub').classList.add('drag'); $('#scrub').setPointerCapture(e.pointerId); scrubTo(e); });
+$('#scrub').addEventListener('pointermove', e => { if (scrubbing) scrubTo(e); });
+const endScrub = () => { scrubbing = false; $('#scrub').classList.remove('drag'); };
+$('#scrub').addEventListener('pointerup', endScrub); $('#scrub').addEventListener('pointercancel', endScrub);
+$('#scrub').addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
+addEventListener('resize', placeKnob);
+addEventListener('keydown', e => { if ($('#sheet').classList.contains('on') || $('#app').hidden) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'Enter') openSheet(RACK[sel]); });
+function step(d) { vel = 0; pos = Math.max(0, Math.min(RACK.length - 1, Math.round(pos) + d)); }
+$('#prevB').onclick = () => step(-1); $('#nextB').onclick = () => step(1);
+
+function updateBar() {
+  const n = RACK[sel], st = board[team + n]; placeKnob();
+  $('#barNum').textContent = n; $('#barT').textContent = `${TEAMS[team].name} #${n}`;
+  const nm = names[team + n];
+  const pn = posName(POSS[team + n]);
+  $('#barS').textContent = st === 'sold' ? `Sold${nm ? ' · ' + nm + ' on the back' : ''}${pn ? ' · 2027: ' + pn : ''}. Pick another number.` : st === 'held' ? 'On hold. Someone is checking out.' : 'Available · $150 to lock in this number';
+  $('#custom').disabled = !!st; $('#custom').textContent = st === 'sold' ? 'Sold' : st ? 'On hold' : `Lock in #${n}`; $('#custom').classList.toggle('soldPill', !!st);
+  const left = Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !board[team + n]).length;
+  $('#lucky').textContent = left ? `or a random number for $100 · ${left} left` : 'Sold out';
+  $('#lucky').disabled = !left;
+}
+document.querySelectorAll('.teams button').forEach(b => b.onclick = () => {
+  team = b.dataset.team; document.querySelectorAll('.teams button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  pos = 0; vel = 0; sel = -1; buildRack();
+});
+$('#custom').onclick = () => openSheet(RACK[sel]);
+$('#lucky').onclick = () => openSheet(null);
+
+/* ---------- customiser ---------- */
+const order = { number: null, name: '', size: '', front: false, view: 'back' };
+const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+$('#sizes').innerHTML = SIZES.map(s => `<button type="button" data-s="${s}" aria-pressed="false">${s}</button>`).join('');
+$('#sgOpen').onclick = () => { $('#sg').hidden = false; };
+$('#sgX').onclick = () => { $('#sg').hidden = true; };
+$('#sg').onclick = e => { if (e.target.id === 'sg') $('#sg').hidden = true; };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sg').hidden) { e.stopPropagation(); $('#sg').hidden = true; } }, true);
+$('#sizes').onclick = e => { const b = e.target.closest('button'); if (!b) return; order.size = b.dataset.s; $('#sizes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); sum(); };
+function renderNums() {
+  $('#nums').innerHTML = Array.from({ length: 24 }, (_, i) => { const n = i + 1, st = board[team + n]; return `<button type="button" data-n="${n}" ${st ? 'disabled' : ''} aria-pressed="${order.number === n}">${n}</button>`; }).join('');
+}
+$('#nums').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; order.number = +b.dataset.n; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; setMode(); };
+$('#cn').oninput = () => {
+  const v = $('#cn').value.replace(/\D/g, '').slice(0, 2); $('#cn').value = v; const msg = $('#cnMsg');
+  if (v === '') { msg.textContent = ''; $('#cn').classList.remove('bad'); order.number = null; setMode(); return; }
+  const n = +v;
+  const st = board[team + n];
+  $('#cn').classList.toggle('bad', !!st);
+  if (st) { msg.textContent = st === 'sold' ? `#${n} is already taken. Try another.` : `#${n} is on hold while someone checks out. Try another.`; order.number = null; }
+  else { msg.textContent = `#${n} is free`; order.number = n; }
+  msg.classList.toggle('ok', !st);
+  setMode();
+};
+function setMode() {
+  const pick = order.pick;
+  $('#optPick').setAttribute('aria-pressed', String(pick)); $('#optRand').setAttribute('aria-pressed', String(!pick));
+  $('#pickT').textContent = pick && order.number != null ? `Lock in #${order.number}` : 'Pick your number';
+  $('#pickBox').style.display = pick ? 'block' : 'none';
+  // luck of the draw is the plain footy jumper: no name on the back
+  $('#nameGrp').style.display = pick ? '' : 'none';
+  if (!pick && $('#nameSw').getAttribute('aria-pressed') === 'true') { $('#nameSw').setAttribute('aria-pressed', 'false'); $('#bn').hidden = true; $('#bn').value = ''; order.name = ''; } renderNums(); drawPreview(); sum();
+}
+$('#optPick').onclick = () => { order.pick = true; if (order.number == null) { const free = Array.from({ length: 24 }, (_, i) => i + 1).filter(n => !board[team + n]); order.number = free.includes(sel + 1) ? sel + 1 : free[0] ?? null; } setMode(); };
+$('#optRand').onclick = () => { order.pick = false; order.number = null; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; setMode(); };
+$('#nameSw').onclick = () => { const on = $('#nameSw').getAttribute('aria-pressed') !== 'true'; $('#nameSw').setAttribute('aria-pressed', String(on)); $('#bn').hidden = !on; if (on) $('#bn').focus(); else { $('#bn').value = ''; order.name = ''; } drawPreview(); sum(); };
+$('#bn').oninput = () => { const v = $('#bn').value.toUpperCase().replace(/[^A-Z .'-]/g, '').slice(0, 12); $('#bn').value = v; order.name = v.trim(); drawPreview(); sum(); };
+function setView(v) { if (v === false) v = 'back'; if (v === true) v = 'front'; order.view = v; order.front = v === 'front'; document.querySelectorAll('#flip button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); $('#pv').classList.toggle('spin', v === 'spin'); }
+document.querySelectorAll('#flip button').forEach(b => b.onclick = () => { if (b.dataset.v === order.view) return; setView(b.dataset.v); drawPreview(); });
+/* 360: the jumper turns slowly on its own; drag sideways to spin it */
+const SP = { a: 0, v: .011, drag: false, lx: 0, lt: 0, raf: 0, B: null, F: null, key: '' };
+function trim(c) {
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let x0 = c.width, x1 = 0;
+  for (let y = Math.floor(c.height * .55); y < c.height * .9; y += 4) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
+  if (x1 <= x0) return c; const o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = c.height; o.getContext('2d').drawImage(c, -x0, 0); return o;
+}
+const SIDE = {}; ['mudguts', 'pissants'].forEach(t => { const i = new Image(); i.crossOrigin = 'anonymous'; i.src = `https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@4a8ff1a3e3ea08c641ca0d28416c104b8a836beb/yappers-cup/assets/jerseys/${t}-side.webp`; SIDE[t] = i; });
+const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+function spinPaint() {
+  // flat 2D turn: the card narrows to its edge and the other side comes round
+  const c = $('#pv'), g = c.getContext('2d'), jw = 455, jh = Math.round(455 * RATIO), a = SP.a, top = (800 - jh) / 2;
+  g.clearRect(0, 0, 600, 800);
+  const gr = g.createRadialGradient(300, 300, 20, 300, 340, 380); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 800);
+  const cs = Math.cos(a), img = cs >= 0 ? SP.B : SP.F, w = jw * Math.abs(cs);
+  if (w < 1) return;
+  g.drawImage(img, 300 - w / 2, top, w, jh);
+}
+function spinLoop(t) {
+  if (order.view !== 'spin' || !$('#sheet').classList.contains('on')) { SP.raf = 0; return; }
+  if (!SP.drag) { SP.v += (.02 - SP.v) * .03; SP.a += SP.v; }
+  spinPaint(); SP.raf = requestAnimationFrame(spinLoop);
+}
+const pvc = $('#pv');
+pvc.addEventListener('pointerdown', e => { if (order.view !== 'spin') return; SP.drag = true; SP.lx = e.clientX; SP.lt = performance.now(); pvc.setPointerCapture(e.pointerId); });
+pvc.addEventListener('pointermove', e => { if (!SP.drag) return; const dx = e.clientX - SP.lx, now = performance.now(), da = dx / pvc.getBoundingClientRect().width * Math.PI * 1.4; SP.a += da; SP.v = da / Math.max(1, now - SP.lt) * 16; SP.lx = e.clientX; SP.lt = now; });
+const spinUp = () => { SP.drag = false; SP.v = Math.max(-.3, Math.min(.3, SP.v)); };
+pvc.addEventListener('pointerup', spinUp); pvc.addEventListener('pointercancel', spinUp);
+function drawPreview(c = $('#pv'), num = order.number, name = ($('#nameSw').getAttribute('aria-pressed') === 'true' ? order.name : ''), front = order.front, tm = team) {
+  if (c === $('#pv') && order.view === 'spin') {
+    const jw = 455, jh = Math.round(455 * RATIO), mk = bk => { const o = document.createElement('canvas'); o.width = jw; o.height = jh; drawJersey(o.getContext('2d'), tm, { w: jw, h: jh, number: num, name: bk ? name : '', back: bk }); return o; };
+    SP.B = mk(true); SP.F = mk(false); if (!SP.raf) SP.raf = requestAnimationFrame(spinLoop); return;
+  }
+  const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+  const gr = g.createRadialGradient(300, 300, 20, 300, 340, 380); gr.addColorStop(0, 'rgba(255,214,150,.18)'); gr.addColorStop(1, 'rgba(255,214,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 600, 800);
+  const jw = 455, jh = Math.round(455 * RATIO); const off = document.createElement('canvas'); off.width = jw; off.height = jh;
+  drawJersey(off.getContext('2d'), tm, { w: jw, h: jh, number: num, name: front ? '' : name, back: !front }); g.drawImage(off, 300 - jw / 2, (800 - jh) / 2);
+}
+function price() { return 100 + (order.pick ? 50 : 0) + (order.name && $('#nameSw').getAttribute('aria-pressed') === 'true' ? 25 : 0); }
+function sum() {
+  const p = price(), nm = order.name && $('#nameSw').getAttribute('aria-pressed') === 'true';
+  $('#sum').innerHTML = `<div><span>${TEAMS[team].name} footy jumper${order.size ? ' · ' + order.size : ''}</span><span>$100</span></div>` +
+    (order.pick ? `<div><span>Lock in ${order.number != null ? '#' + order.number : 'your number'}</span><span>$50</span></div>` : `<div><span>Random number</span><span>Included</span></div>`) +
+    (nm ? `<div><span>Name: ${order.name}</span><span>$25</span></div>` : '') + `<div><span>Spot in Yappers Cup 2027</span><span>Included</span></div>` + `<div class="tot"><span>Total</span><span>$${p}</span></div>`;
+  $('#pay').textContent = `Pay $${p} · Checkout`;
+}
+function openSheet(n) {
+  if (n != null && board[team + n]) { const nm = names[team + n]; toast(board[team + n] === 'sold' ? `#${n} is sold${nm ? ' to ' + nm : ''}. Pick another number.` : `#${n} is on hold. Pick another number.`); return; }
+  order.number = n; order.pick = n != null; $('#cn').value = ''; $('#cn').classList.remove('bad'); $('#cnMsg').textContent = ''; SP.a = 0; SP.v = .02; setView('spin');
+  $('#sTitle').textContent = `${TEAMS[team].name} footy jumper`; $('#err2').textContent = '';
+  setMode(); $('#sheet').classList.add('on');
+}
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $('#sheet').classList.remove('on'));
+$('#pay').onclick = async () => {
+  const err = $('#err2'), nm = $('#nameSw').getAttribute('aria-pressed') === 'true';
+  if (order.pick && order.number == null) return err.textContent = 'Pick your number, or choose luck of the draw.';
+  if (!order.size) return err.textContent = 'Pick a size.';
+  if (nm && !order.name) return err.textContent = 'Add the name for the back, or switch it off.';
+  const fn = $('#fn').value.trim(), em = $('#em').value.trim(), mo = $('#mo').value.trim();
+  if (!/[a-z].*[a-z]/i.test(fn)) return err.textContent = 'Add your full name.';
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)) return err.textContent = 'Add a valid email.';
+  if (mo.replace(/\D/g, '').length < 8) return err.textContent = 'Add a valid mobile number.';
+  if (!$('#tc').checked) return err.textContent = 'Tick the terms to continue.';
+  err.textContent = ''; $('#pay').disabled = true; $('#pay').textContent = 'Opening checkout…';
+  store.set('yc_shop_last', JSON.stringify({ team, number: order.number, name: nm ? order.name : '' }));
+  try {
+    const r = await shop({ action: 'checkout', order: { team, number: order.pick ? order.number : null, size: order.size, backName: nm ? order.name : null, fullName: fn, email: em, mobile: mo, terms: true, pass: store.get('yc_shop_pass') || '' } });
+    if (r.ok && r.url) { location.href = r.url; return; }
+    err.textContent = r.error === 'not_configured' ? 'Payments are not switched on yet.' : (r.error || 'Something went wrong. Try again.');
+    loadBoard();
+  } catch (e) { err.textContent = 'Couldn’t reach checkout. Check your signal and try again.'; }
+  $('#pay').disabled = false; sum();
+};
+
+/* ---------- data ---------- */
+async function loadBoard() {
+  try { const rows = await rpc('yc_jersey_board'); board = {}; names = {}; POSS = {}; (rows || []).forEach(r => { board[r.team + r.number] = r.state; if (r.back_name) names[r.team + r.number] = r.back_name; if (r.pos) POSS[r.team + r.number] = r.pos; });
+  { const cur = RACK[sel]; buildRack(); const ni = RACK.indexOf(cur); if (ni >= 0 && ni !== sel) { pos += ni - sel; sel = ni; } } for (const k in cache) delete cache[k]; updateBar(); if ($('#sheet').classList.contains('on')) renderNums(); } catch (e) {}
+}
+async function afterReturn() {
+  const q = new URLSearchParams(location.search), s = q.get('paid');
+  if (q.get('cancelled')) { toast('Checkout cancelled. Your number has been released.'); history.replaceState(null, '', location.pathname); shop({ action: 'reconcile' }).catch(() => {}); }
+  if (!s) return;
+  history.replaceState(null, '', location.pathname);
+  $('#reveal').classList.add('on'); $('#rvT').textContent = 'Checking payment…'; $('#rvS').textContent = '';
+  let last = {}; try { last = JSON.parse(store.get('yc_shop_last') || '{}'); } catch (e) {}
+  const rv = $('#rv'); drawPreview(rv, null, last.name, false, last.team || 'mudguts');
+  for (let i = 0; i < 6; i++) {
+    const r = await shop({ action: 'confirm', session: s }).catch(() => ({}));
+    if (r.ok) {
+      team = r.team; let k = 0; const spin = setInterval(() => { drawPreview(rv, k < 14 ? 1 + Math.floor(Math.random() * 24) : r.number, r.back_name || '', false, r.team); if (++k > 14) clearInterval(spin); }, 90);
+      $('#rvT').textContent = `You're #${r.number}!`; if (r.id) { $('#rvP').dataset.j = r.id; $('#rvP').hidden = false; store.set('yc_jersey_id', r.id); }
+      $('#rvS').textContent = `${TEAMS[r.team].name} footy jumper, size ${r.size}${r.back_name ? ', with ' + r.back_name + ' on the back' : ''}. It's locked in, and so is your spot in Yappers Cup 2027. Your confirmation email is on its way.`;
+      loadBoard(); return;
+    }
+    await new Promise(res => setTimeout(res, 1500));
+  }
+  $('#rvT').textContent = 'Almost there'; $('#rvS').textContent = 'We haven’t seen your payment come through yet. If you paid, your confirmation email will arrive shortly.';
+}
+$('#rvB').onclick = () => $('#reveal').classList.remove('on');
+$('#rvP').onclick = () => { $('#reveal').classList.remove('on'); openPositions($('#rvP').dataset.j); };
+/* ---------- 2027 positions: the same ground as the 2026 team picker ---------- */
+const G27 = 'https://cdn.jsdelivr.net/gh/DanielShinners/daniel-training@de32816e0d47a1ee99c79c85532b6e7cb4ab77a9/yappers-cup/';
+async function loadG27() {
+  if (!document.querySelector('link[data-g27]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = G27 + 'css/ground.css'; l.dataset.g27 = 1; document.head.appendChild(l); await new Promise(r => { l.onload = r; l.onerror = r; }); }
+  window.YC_CONFIG = { supabaseUrl: SB, supabaseKey: KEY, assetBase: G27 };
+  return import(G27 + 'js/ground27.js');
+}
+async function openLineups() {
+  const m = await loadG27();
+  m.openGround({ y27: { team, onShop: t => { if (t !== team) document.querySelector(`.teams [data-team=${t}]`).click(); } } });
+}
+$('#lineupsB').onclick = openLineups;
+async function openPositions(jersey) {
+  if (!/^[0-9a-f-]{36}$/i.test(jersey || '')) return;
+  const info = await rpc('yc_jersey_2027', { p_jersey: jersey }).catch(() => ({ ok: false }));
+  if (!info || !info.ok) return toast((info && info.error) || 'Couldn’t open the 2027 team sheet. Try again.');
+  store.set('yc_jersey_id', jersey);
+  if (!document.querySelector('link[data-g27]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = G27 + 'css/ground.css'; l.dataset.g27 = 1; document.head.appendChild(l); await new Promise(r => { l.onload = r; l.onerror = r; }); }
+  window.YC_CONFIG = { supabaseUrl: SB, supabaseKey: KEY, assetBase: G27 };
+  const m = await import(G27 + 'js/ground27.js');
+  m.openGround({ y27: { jersey, team: info.team, number: info.number, first: info.first, position: info.position } });
+}
+
+/* ---------- gate ---------- */
+async function unlock(p) { try { return await rpc('yc_shop_ok', { p_pass: p }); } catch (e) { return false; } }
+function enter() {
+  $('#gate').remove();
+  const pq = new URLSearchParams(location.search).get('pos');
+  if (pq) { history.replaceState(null, '', location.pathname); openRoom('mudguts'); return openPositions(pq); }
+  if (new URLSearchParams(location.search).get('lineups')) { history.replaceState(null, '', location.pathname); openRoom('mudguts'); return openLineups(); }
+  if (new URLSearchParams(location.search).get('find')) { history.replaceState(null, '', location.pathname); $('#pick').hidden = false; return openFind(); }
+  if (new URLSearchParams(location.search).get('paid')) return openRoom(JSON.parse(store.get('yc_shop_last') || '{}').team || 'mudguts');
+  $('#pick').hidden = false;
+}
+document.querySelectorAll('.pkCard').forEach(b => b.onclick = () => openRoom(b.dataset.go));
+let roomOpen = false;
+function openRoom(t) {
+  $('#pick').hidden = true; document.querySelector(`.teams [data-team=${t}]`).click();
+  if (roomOpen) return; roomOpen = true; $('#app').hidden = false; resize(); updateBar(); requestAnimationFrame(frame); loadBoard(); setInterval(loadBoard, 15000); afterReturn(); }
+$('#gateForm').onsubmit = async e => {
+  e.preventDefault(); const p = $('#pass').value.trim();
+  if (await unlock(p)) { store.set('yc_shop_pass', p); enter(); }
+  else { $('#gateErr').textContent = 'That’s not it.'; $('#gateForm').classList.remove('shake'); void $('#gateForm').offsetWidth; $('#gateForm').classList.add('shake'); }
+};
+(async () => {
+  const q = new URLSearchParams(location.search);
+  if (q.get('pos') || q.get('find') || q.get('paid') || q.get('lineups')) return enter();   // links from emails and Stripe skip the passcode
+  const p = store.get('yc_shop_pass') || '';
+  // the shop is open, so show the locker rooms straight away and check the passcode in the background;
+  // if a passcode is ever switched back on, the next load shows the gate first
+  if (!store.get('yc_gate_on')) { enter(); unlock(p).then(ok => { if (!ok) { store.set('yc_gate_on', '1'); location.reload(); } }); return; }
+  if (await unlock(p)) { store.set('yc_gate_on', ''); enter(); } else { $('#gate').hidden = false; $('#pass').focus(); }
+})();
+/* ---------- already bought? get a link to pick your position ---------- */
+function openFind() { $('#find').hidden = false; $('#findMsg').textContent = ''; setTimeout(() => $('#findEmail').focus(), 50); }
+$('#pkFind').onclick = openFind; $('#findX').onclick = () => $('#find').hidden = true;
+$('#find').onclick = e => { if (e.target.id === 'find') $('#find').hidden = true; };
+$('#findForm').onsubmit = async e => {
+  e.preventDefault(); const em = $('#findEmail').value.trim(), m = $('#findMsg'), b = $('#findB');
+  if (!/^\S+@\S+\.\S+$/.test(em)) { m.className = 'fmsg bad'; m.textContent = 'Add the email you used at checkout.'; return; }
+  b.disabled = true; b.textContent = 'Sending…';
+  const r = await shop({ action: 'poslink', email: em }).catch(() => ({ ok: false }));
+  b.disabled = false; b.textContent = 'Send me the link';
+  if (r && r.ok) { m.className = 'fmsg'; m.textContent = 'If that email bought a footy jumper, the link is on its way. Check your inbox.'; }
+  else { m.className = 'fmsg bad'; m.textContent = 'That didn’t send. Try again in a sec.'; }
+};
+(document.fonts && document.fonts.ready || Promise.resolve()).then(redrawAll);
+</script>
+</body></html>

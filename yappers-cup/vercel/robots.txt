@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /KJDfgK3T/
+Disallow: /survey/
+Disallow: /scoreboard/
+
+Sitemap: https://yapperscup.com/sitemap.xml
